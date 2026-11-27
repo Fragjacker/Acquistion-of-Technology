@@ -130,6 +130,13 @@ export; removed all `Sampler` blocks to fix.
   `tex2Dlod`, `texCUBElod`, `texCUBEbias` (all present in vanilla).
 - Scalar math verified in vanilla: `atan2(y, x)` (`progress_radial.shader`),
   `clip( c )` discard, `smoothstep(a, b, x)`, `step`, `saturate`, `pow`.
+- **GLSL-only builtins do NOT exist on the PSSL DX path:** `fract(x)` →
+  `frac(x)`, `mod(a, b)` → `fmod(a, b)`, `mix(a, b, t)` → `lerp(a, b, t)`.
+  Failure signature in error.log: `error X3004: undeclared identifier
+  'fract'` + `pdxshaderparser.cpp:1436: Failed adding pixel shader
+  gfx/FX/pdxmesh.shader(<YourShader>)`. Real incident: `AotSphereHex` v1
+  used `fract()` in two spots (tri-point split, scene-transition
+  crossfade); fixed by replacing with `frac()`.
 - `defines_glsl.fxh` shows the compatibility shims (`tex2Dbias`/`tex2Dgrad`
   fall back to `tex2Dlod0` on the GL path) — don't rely on SM5+ features
   (no texture fetch at arbitrary lod + derivatives mixes, no
@@ -193,6 +200,59 @@ A Clausewitz .txt node export (VertexPortal/PixelPortal + constants like
 Reference port: `acquistion_of_technology/portal_cubemap.txt` →
 `aot_fake_portal_shader.fxh` (effect `AotFakePortal`): circular clip,
 ray-box slab "room depth", cubemap interior, animated `atan2` rim.
+
+## Porting a Shadertoy-style GLSL shader (case study: `sphere_hex_shader.txt` → `AotSphereHex`)
+
+`acquistion_of_technology/sphere_hex_shader.txt` is a Shadertoy raymarcher
+(hexagonal SDF tiles on a sphere). Ported to
+`gfx/FX/aot_sphere_hex.fxh` + `AotSphereHex*` effects in pdxmesh.shader.
+Findings:
+
+1. **Shadertoy → PSSL uniform mapping:** `iTime` →
+   `HdrRange_Time_ClipHeight.y` (or `vTime`), `iResolution.xy` →
+   `vResolution.xy`, `iChannel0` (the background star texture) → `DiffuseMap`
+   — the entity's diffuse texture supplies the starfield.
+   **GLSL-only names do NOT port 1:1:** `fract(x)` → `frac(x)`,
+   `mod(a, b)` → `fmod(a, b)`, `mix(a, b, t)` → `lerp(a, b, t)`. PSSL's
+   DX-compiled path has no GLSL shims — `fract` fails with
+   `error X3004: undeclared identifier 'fract'` (hit in practice with
+   `AotSphereHex`). `smoothstep`, `lerp`, `atan`, `floor`, `sign` and the
+   `float2`/`float3` math itself port 1:1; `step` needs argument/semantic
+   care (see below).
+2. **Trim dead code from the source:** the `colours[]` palette + `hexCol` are
+   computed but never used by `main()` — the actual colouring is `iChannel0`
+   sampling + `mix(col, white, i.z)` + tetrahedral-normal lighting. Port only
+   what `main()` uses.
+3. **Tetrahedral normal trick ports verbatim:** `e.xyy * hexSDF(p.ezy)` etc.,
+   with a `+ 0.0005`-style offset for the gradient. Constant-bound loops are
+   fine; still add `[unroll]` if the GL path trips (vanilla does at
+   pdxmesh.shader ~L1413).
+4. **GLSL scalar+vector addition is legal but write it explicitly in HLSL:**
+   `i.xy + 0.001` → `iPoint.xy + float2( 0.001 )` (zero-guard before
+   `normalize`).
+5. **Fixed-point "march" loops:** the source's 32-iteration `t += d * 0.9`
+   with a *constant* `d = 1.0 - length( offset - rot )` (ray origin unrotated,
+   sphere centre rotated) is convergence, not a hit test. Keep it as an
+   `[unroll]` loop (converges to the closed form `t = 9 * max(d,0)`); do not
+   "optimize" it away blindly — it encodes the author's easing.
+6. **Shadertoy output is opaque RGB; PDX needs `PDX_COLOR.a`.** Derive alpha
+   from the natural SDF boundary: `clip` outside, `smoothstep` rim fade
+   inside, then `BlendState = "BlendStateAlphaBlend"`. Keeps the mesh
+   silhouette while reading as a volumetric orb.
+7. **No local `fxc`** in this environment (no Windows SDK on PATH).
+   Compile-correctness is ensured by pattern-matching against the mod's
+   already-working fxh files (same
+   `main( VS_OUTPUT_PDXMESHSTANDARD In ) : PDX_COLOR` signature, `tex2D`,
+   `[unroll]`, swizzles). Stellaris compiles `.fxh` from source at launch
+   (`reloadfx all`), so no precompiled `fx/` output is required for this mod.
+8. **Tuning constants:** `aot_fake_portal_shader.fxh` hardcodes its portal
+   parameters (`RoomDepth`, `EdgeColor`, `EdgeGlow`, `SwirlSpeed`) directly
+   in the pixel shader rather than binding them as uniforms — Stellaris
+   `.entity`/material does not expose custom float sliders, so the reliable
+   way to tune a bespoke effect is to edit the `fxh` constants and re-run
+   `reloadfx all`. Do not reference `uniform` names that don't exist in the
+   file (an earlier draft of this skill wrongly listed `uHexScale` /
+   `uHexSpeed` / `uPortalRadius` for this effect — they are not present).
 
 ## Checklist before shipping a shader change
 

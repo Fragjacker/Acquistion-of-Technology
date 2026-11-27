@@ -87,44 +87,68 @@ def find_acot(steam_root):
     return best
 
 
+def find_vanilla(steam_root):
+    """Return the vanilla game's data root (`common/` + `events/` live there).
+
+    The vanilla game is a SECOND base for this fork: AoT ships full copies of
+    vanilla files (`gfx/FX/pdxmesh.shader`, `common/economic_categories/...`,
+    `common/script_values/...`, ...) whose names do NOT match the ACoT mod's,
+    so the ACoT scan cannot see drift against the game itself.
+    """
+    cand = os.path.join(steam_root, "common", "Stellaris")
+    if os.path.isdir(os.path.join(cand, "common")):
+        return cand
+    return None
+
+
 # ------------------------------------------------------------------- parsing --
-def top_level_blocks(root):
+def top_level_blocks(root, subdirs=None):
     """Return {name: (relpath, [lines])} for COLUMN-0 definitions in `root`.
 
     A definition is a line that starts at column 0 with `name =`. Its extent is
     balanced by counting `{`/`}` from that line. Lines indented under a block
     are content, not definitions.
+
+    `subdirs` restricts the walk (the vanilla game tree is far too big to scan
+    whole; only `common` and `events` hold overridable definitions).
     """
     out = {}
-    for dirpath, _, files in os.walk(root):
-        for fn in sorted(files):
-            if not fn.endswith(".txt"):
-                continue
-            p = os.path.join(dirpath, fn)
-            try:
-                L = open(p, encoding="utf-8", errors="replace").read().splitlines()
-            except OSError:
-                continue
-            rel = os.path.relpath(p, root)
-            i, n = 0, len(L)
-            while i < n:
-                m = KEYLINE.match(L[i])          # KEYLINE has ^ anchor => column 0
-                if m:
-                    rest = m.group(2).lstrip()
-                    is_block = rest.startswith("{") or (
-                        i + 1 < n and L[i + 1].lstrip().startswith("{"))
-                    if is_block:
-                        depth, j, started = 0, i, False
-                        while j < n:
-                            depth += L[j].count("{") - L[j].count("}")
-                            if L[j].count("{"):
-                                started = True
-                            if started and depth <= 0:
-                                break
-                            j += 1
-                        out.setdefault(m.group(1), (rel, L[i:j + 1]))
-                        i = j
-                i += 1
+    if subdirs:
+        roots = [os.path.join(root, sd) for sd in subdirs]
+    else:
+        roots = [root]
+    for r0 in roots:
+        if not os.path.isdir(r0):
+            continue
+        for dirpath, _, files in os.walk(r0):
+            for fn in sorted(files):
+                if not fn.endswith(".txt"):
+                    continue
+                p = os.path.join(dirpath, fn)
+                try:
+                    L = open(p, encoding="utf-8", errors="replace").read().splitlines()
+                except OSError:
+                    continue
+                rel = os.path.relpath(p, root)
+                i, n = 0, len(L)
+                while i < n:
+                    m = KEYLINE.match(L[i])          # KEYLINE has ^ anchor => column 0
+                    if m:
+                        rest = m.group(2).lstrip()
+                        is_block = rest.startswith("{") or (
+                            i + 1 < n and L[i + 1].lstrip().startswith("{"))
+                        if is_block:
+                            depth, j, started = 0, i, False
+                            while j < n:
+                                depth += L[j].count("{") - L[j].count("}")
+                                if L[j].count("{"):
+                                    started = True
+                                if started and depth <= 0:
+                                    break
+                                j += 1
+                            out.setdefault(m.group(1), (rel, L[i:j + 1]))
+                            i = j
+                    i += 1
     return out
 
 
@@ -225,15 +249,21 @@ def classify(o_lines, a_lines):
 
 
 # ---------------------------------------------------------------------- report --
-def collect(ours_root, acot_root):
-    O = top_level_blocks(ours_root)
-    A = top_level_blocks(acot_root)
+def collect(ours_root, base_root, subdirs=None, drop_inline=False):
+    O = top_level_blocks(ours_root, subdirs)
+    A = top_level_blocks(base_root, subdirs)
+    if drop_inline:
+        # `common/inline_scripts/**` bodies are not override targets: their
+        # column-0 lines are script CONTENT, not definitions.
+        keep = lambda kv: "inline_scripts" not in kv[1][0].replace("\\", "/")
+        O = {k: v for k, v in O.items() if keep(v)}
+        A = {k: v for k, v in A.items() if keep(v)}
     overlap = sorted(set(O) & set(A))
     results = {}
     for k in overlap:
         res = classify(O[k][1], A[k][1])
         res["ours_file"] = O[k][0]
-        res["acot_file"] = A[k][0]
+        res["base_file"] = A[k][0]
         results[k] = res
     return O, A, overlap, results
 
