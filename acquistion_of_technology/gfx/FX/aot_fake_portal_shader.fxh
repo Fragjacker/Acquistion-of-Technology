@@ -19,10 +19,10 @@ PixelShader =
 		float4 main( VS_OUTPUT_PDXMESHSTANDARD In ) : PDX_COLOR
 		{
 			// Portal parameters (hardcoded since materials don't expose custom float sliders)
-			float  RoomDepth  = 1.2;
-			float3 EdgeColor  = float3( 0.1, 0.75, 1.0 );
-			float  EdgeGlow   = 3.5;
-			float  SwirlSpeed = 1.5;
+			float  RoomDepth  = 0.1;
+			float3 EdgeColor  = float3( 0.1, 1.0, 1.0 );
+			float  EdgeGlow   = 2.0;
+			float  SwirlSpeed = 3.5;
 
 			// 1. Center UVs from [0, 1] to [-1, 1]
 			float2 centeredUV     = In.vUV0 * 2.0 - 1.0;
@@ -57,8 +57,8 @@ PixelShader =
 
 			// 4. Procedural Swirling Rim using vanilla time
 			float angle   = atan2( centeredUV.y, centeredUV.x );
-			float wave    = sin( angle * 6.0 + HdrRange_Time_ClipHeight.y * SwirlSpeed ) * 0.04;
-			float rimMask = smoothstep( 0.72 + wave, 0.98, distFromCenter );
+			float wave    = sin( angle * 15.0 + HdrRange_Time_ClipHeight.y * SwirlSpeed ) * 0.04;
+			float rimMask = smoothstep( 0.75 + wave, 0.98, distFromCenter );
 
 			float3 finalRGB   = lerp( interiorColor.rgb, EdgeColor * EdgeGlow, rimMask );
 			float  finalAlpha = smoothstep( 1.0, 0.95, distFromCenter );
