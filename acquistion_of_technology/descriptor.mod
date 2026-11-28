@@ -15,5 +15,5 @@ dependencies = {
 }
 name = "Acquisition of Technology"
 picture = "thumbnail.png"
-supported_version = "v4.5.*"
+supported_version = "v4.6.*"
 remote_file_id = "2178603631"

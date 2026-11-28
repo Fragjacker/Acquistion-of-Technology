@@ -193,6 +193,13 @@ building_ae_affluence_center = {
 			"
         AI_FACTORS = ""
     }
+
+    ai_resource_production = {
+        consumer_goods = 6
+        trigger = {
+            always = yes
+        }
+    }
 }
 building_ae_nourishment_center = {
     inline_script = {
@@ -217,6 +224,13 @@ building_ae_nourishment_center = {
 			acot_sr_dark_energy = 20
 			"
         AI_FACTORS = ""
+    }
+
+    ai_resource_production = {
+        food = 10
+        trigger = {
+            always = yes
+        }
     }
 }
 building_ae_dimensional_fabricator = {
@@ -249,6 +263,17 @@ building_ae_dimensional_fabricator = {
 			"
         AI_FACTORS = ""
     }
+
+    ai_resource_production = {
+        minerals = 1000
+        rare_crystals = 50
+        exotic_gases = 50
+        volatile_motes = 50
+        sr_living_metal = 25
+        trigger = {
+            always = yes
+        }
+    }
 }
 building_ae_class_4_singularity = {
     inline_script = {
@@ -276,6 +301,13 @@ building_ae_class_4_singularity = {
 			"
         AI_FACTORS = ""
     }
+
+    ai_resource_production = {
+        energy = 800
+        trigger = {
+            always = yes
+        }
+    }
 }
 building_ae_nano_forge = {
     inline_script = {
@@ -302,6 +334,13 @@ building_ae_nano_forge = {
 			sr_dark_matter = 30
 			"
         AI_FACTORS = ""
+    }
+
+    ai_resource_production = {
+        alloys = 100
+        trigger = {
+            always = yes
+        }
     }
 }
 building_ae_master_archive = {
@@ -337,6 +376,15 @@ building_ae_master_archive = {
 			energy = 20
 			"
         AI_FACTORS = ""
+    }
+
+    ai_resource_production = {
+        physics_research = 400
+        society_research = 400
+        engineering_research = 400
+        trigger = {
+            always = yes
+        }
     }
 }
 building_ae_empyrean_shrine = {
@@ -1419,6 +1467,13 @@ building_acot_ae_alloy_forge = {
             minerals = 10
         }
     }
+
+    ai_resource_production = {
+        alloys = 30
+        trigger = {
+            always = yes
+        }
+    }
 }
 building_acot_ae_transmutor = {
     inline_script = {
@@ -1464,11 +1519,21 @@ building_acot_ae_transmutor = {
 			}
 			"
     }
+
+    ai_resource_production = {
+        volatile_motes = 20
+        exotic_gases = 20
+        rare_crystals = 20
+        trigger = {
+            always = yes
+        }
+    }
 }
 building_acot_ae_mineral_processing_plant = {
     inline_script = {
         script = buildings/production/mineral_processing_plant
         TIER = @ALPHA_TIER
+        EXPONENT = @ALPHA_EXPONENT
         PREREQUISITE = tech_acot_ae_mineral_processing_plant
         UPGRADES_INTO = building_phanon_mineral_processing_plant
         ALLOW = "has_ascended_capital = yes"
@@ -1504,6 +1569,12 @@ building_acot_ae_mineral_processing_plant = {
 			}
 			"
     }
+    ai_resource_production = {
+        minerals = 20
+        trigger = {
+            always = yes
+        }
+    }
 }
 
 ########## ENERGY NEXOUS
@@ -1511,6 +1582,7 @@ building_acot_ae_power_hub = {
     inline_script = {
         script = buildings/production/power_hub
         TIER = @ALPHA_TIER
+        EXPONENT = @ALPHA_EXPONENT
         PREREQUISITE = tech_acot_ae_power_hub
         UPGRADES_INTO = building_phanon_power_hub
         ALLOW = "has_ascended_capital = yes"
@@ -1537,6 +1609,12 @@ building_acot_ae_power_hub = {
 			}
 			"
     }
+    ai_resource_production = {
+        energy = 20
+        trigger = {
+            always = yes
+        }
+    }
 }
 
 ### FOOOD FIDDLEEE ###
@@ -1544,6 +1622,7 @@ building_acot_ae_food_processing_complex = {
     inline_script = {
         script = buildings/production/food_processing_complex
         TIER = @ALPHA_TIER
+        EXPONENT = @ALPHA_EXPONENT
         PREREQUISITE = tech_acot_ae_food_processing
         UPGRADES_INTO = building_phanon_food_processing_complex
         ALLOW = "has_ascended_capital = yes"
@@ -1599,6 +1678,13 @@ building_acot_ae_food_processing_complex = {
 			}
 			"
     }
+
+    ai_resource_production = {
+        food = 10
+        trigger = {
+            always = yes
+        }
+    }
 }
 building_acot_ae_factory = {
     inline_script = {
@@ -1634,6 +1720,13 @@ building_acot_ae_factory = {
 				}
 			}
 			"
+    }
+
+    ai_resource_production = {
+        consumer_goods = 1
+        trigger = {
+            always = yes
+        }
     }
 }
 
@@ -1711,6 +1804,12 @@ building_acot_ae_institute = {
         AI_FACTORS = "
 			"
     }
+
+    triggered_desc = {
+        text = building_acot_ae_institute_tt
+    }
+    show_tech_unlock_if = {
+    }
 }
 
 #####################
@@ -1756,6 +1855,20 @@ building_acot_ae_dark_matter_synthersizer = {
 				}
 			}
 			"
+    }
+
+    destroy_trigger = {
+        OR = {
+            has_modifier = resort_colony
+            has_modifier = slave_colony
+        }
+    }
+    ai_resource_production = {
+        sr_dark_matter = 100
+        acot_sr_dark_energy = 100
+        trigger = {
+            always = yes
+        }
     }
 }
 building_acot_ae_dark_energy_pylon = {
@@ -2127,6 +2240,16 @@ building_acot_ae_resource_silo = {
 			"
     }
 
+
+    triggered_country_modifier = {
+        potential = {
+            exists = owner
+            owner = {
+                is_nomadic = yes
+            }
+        }
+        situation_nomad_economy_max_progress_add = 10000
+    }
 }
 
 building_acot_ae_institute_super = {
@@ -2149,6 +2272,21 @@ building_acot_ae_institute_super = {
                 free_jobs > 0
             }
 			"
+    }
+
+    triggered_planet_modifier = {
+        potential = {
+            exists = owner
+            owner = {
+                is_regular_empire = yes
+            }
+        }
+        modifier = {
+            job_acot_researcher_add = 2000
+            pop_acot_researcher_bonus_workforce_mult = 1
+        }
+    }
+    show_tech_unlock_if = {
     }
 }
 
@@ -2197,6 +2335,12 @@ building_acot_ae_alloygood_amplifier = {
         AI_FACTORS = "
                 weight = 3000
 			"
+    }
+
+    ai_resource_production = {
+        trigger = {
+            always = yes
+        }
     }
 }
 

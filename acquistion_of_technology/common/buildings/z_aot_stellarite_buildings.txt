@@ -553,6 +553,7 @@ building_stellarite_mineral_processing_plant = {
     inline_script = {
         script = buildings/production/mineral_processing_plant
         TIER = @SIGMA_TIER
+        EXPONENT = @SIGMA_EXPONENT
         PREREQUISITE = tech_stellarite_mineral_processing_plant
         UPGRADES_INTO = "always = no"
         ALLOW = "has_stellarite_capital = yes"
@@ -595,6 +596,7 @@ building_stellarite_power_hub = {
     inline_script = {
         script = buildings/production/power_hub
         TIER = @SIGMA_TIER
+        EXPONENT = @SIGMA_EXPONENT
         PREREQUISITE = tech_stellarite_power_hub
         UPGRADES_INTO = "always = no"
         ALLOW = "has_stellarite_capital = yes"
@@ -628,6 +630,7 @@ building_stellarite_food_processing_complex = {
     inline_script = {
         script = buildings/production/food_processing_complex
         TIER = @SIGMA_TIER
+        EXPONENT = @SIGMA_EXPONENT
         PREREQUISITE = tech_stellarite_food_processing
         UPGRADES_INTO = "always = no"
         ALLOW = "has_stellarite_capital = yes"
@@ -1623,6 +1626,22 @@ building_acot_stellarite_generator = {
             }
         }
     }
+
+    building_sets = {
+        industrial
+        factory
+        foundry
+        acot_building_tier_ae
+    }
+    convert_to = {
+        building_acot_stellarite_generator_ae
+    }
+    destroy_trigger = {
+        exists = owner
+        owner = {
+            has_technology = tech_acot_stellarite_generator_ae
+        }
+    }
 }
 building_acot_stellarite_generator_ae = {
     base_buildtime = 750
@@ -1777,6 +1796,22 @@ building_acot_stellarite_generator_ae = {
             }
         }
     }
+
+    building_sets = {
+        industrial
+        factory
+        foundry
+        acot_building_tier_ae
+    }
+    convert_to = {
+        building_stellarite_generator_lvl3
+    }
+    destroy_trigger = {
+        exists = owner
+        owner = {
+            has_technology = tech_stellarite_generator_lvl3
+        }
+    }
 }
 building_stellarite_generator_lvl3 = {
     base_buildtime = 900
@@ -1788,6 +1823,12 @@ building_stellarite_generator_lvl3 = {
             has_technology = tech_stellarite_generator_lvl3
         }
         advanced_resource_generation_building_regulation = yes
+    }
+    building_sets = {
+        industrial
+        factory
+        foundry
+        aot_building_tier_4
     }
     allow = {
         has_stellarite_capital = yes
@@ -1895,7 +1936,7 @@ building_stellarite_generator_lvl3 = {
         }
         produces = {
             trigger = {
-                has_building = building_stellarite_stellarite_nexus
+                has_building = building_phanon_stellarite_nexus
             }
             acot_sr_stellarite = 200
         }
@@ -2076,6 +2117,12 @@ building_acot_stellarite_nexus = {
                 }
             }
             acot_sr_stellarite = 1000
+        }
+    }
+    ai_resource_production = {
+        acot_sr_stellarite = 500
+        trigger = {
+            always = yes
         }
     }
 }
