@@ -1,0 +1,51 @@
+#---------------<  Tier identity layer: one job, one name per installed tier.  >------------------
+# Emitted *inside* a job definition, so it produces the whole swappable_data block.
+# A swap only rewrites name / desc / icon / building_icon, so it is the identity layer:
+# every tier-dependent number belongs to part/tier_resources.txt, not here.
+#
+# CALLER PARAMETERS
+#   CONDITION_STRING      loc key of the requirements text (kept from default for every swap)
+#   ICON, BUILDING_ICON   identity of the default (lowest installed tier) form
+#   NAME_AE/PE/SE         job display key of the tier (loc key becomes job_<name>)
+#   ICON_AE/PE/SE         icon of the tier
+#   BUILDING_ICON_AE/PE/SE  building icon of the tier
+#   GATE_AE/PE/SE         trigger body, scope colony. Pass "always = no" for a tier the
+#                          family does not have, so the swap can never apply.
+# The tier rank doubles as the swap weight, so the highest installed tier always wins.
+swappable_data = {
+    default = {
+        condition_string = $CONDITION_STRING$
+        building_icon = $BUILDING_ICON$
+        icon = $ICON$
+    }
+    swap_type = {
+        name = $NAME_AE$
+        desc = job_$NAME_AE$_desc
+        weight = @ALPHA_TIER
+        trigger = {
+            $GATE_AE$
+        }
+        icon = $ICON_AE$
+        building_icon = $BUILDING_ICON_AE$
+    }
+    swap_type = {
+        name = $NAME_PE$
+        desc = job_$NAME_PE$_desc
+        weight = @PHANON_TIER
+        trigger = {
+            $GATE_PE$
+        }
+        icon = $ICON_PE$
+        building_icon = $BUILDING_ICON_PE$
+    }
+    swap_type = {
+        name = $NAME_SE$
+        desc = job_$NAME_SE$_desc
+        weight = @SIGMA_TIER
+        trigger = {
+            $GATE_SE$
+        }
+        icon = $ICON_SE$
+        building_icon = $BUILDING_ICON_SE$
+    }
+}

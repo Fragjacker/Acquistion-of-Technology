@@ -1,0 +1,64 @@
+#---------------<  Tier economy layer: one tier ladder, four gate blocks, no value tables.  >------
+# Emitted *inside* a job definition, so it produces the whole resources block.
+#
+# VALUE ALGEBRA (only + - * / and the @*_TIER ranks 1..4 are used)
+#   tier N production = PROD_BASE * N                      = PROD_BASE + PROD_BASE * (N - 1)
+#   the unconditional block is the delta baseline, each gated block adds the steps between the
+#   delta rank and that tier's rank, so a colony reads exactly one tier ladder.
+#   Gates are the tier buildings, and those buildings upgrade into one another, so at most
+#   one gate on a colony is true; no NOT cascade and no extra flag is needed.
+#
+# CALLER PARAMETERS
+#   RES_CATEGORY          planet_<...> resources category
+#   RESOURCE              the resource the ladder produces
+#   PROD_BASE             delta tier production
+#   GATE_AE/PE/SE         trigger body, scope colony ("always = no" for an absent tier)
+#   UPKEEP_BASE           unconditional upkeep body
+#   UPKEEP_AE/PE/SE       upkeep body paid only while that tier gate is true
+#   EXTRA_RESOURCES       free-form extra produces/upkeep blocks of the family
+resources = {
+    category = $RES_CATEGORY$
+    produces = {
+        $RESOURCE$ = @[ $PROD_BASE$ * @DELTA_TIER ]
+    }
+    produces = {
+        trigger = {
+            $GATE_AE$
+        }
+        $RESOURCE$ = @[ $PROD_BASE$ * ( @ALPHA_TIER - @DELTA_TIER ) ]
+    }
+    produces = {
+        trigger = {
+            $GATE_PE$
+        }
+        $RESOURCE$ = @[ $PROD_BASE$ * ( @PHANON_TIER - @DELTA_TIER ) ]
+    }
+    produces = {
+        trigger = {
+            $GATE_SE$
+        }
+        $RESOURCE$ = @[ $PROD_BASE$ * ( @SIGMA_TIER - @DELTA_TIER ) ]
+    }
+    upkeep = {
+        $UPKEEP_BASE$
+    }
+    upkeep = {
+        trigger = {
+            $GATE_AE$
+        }
+        $UPKEEP_AE$
+    }
+    upkeep = {
+        trigger = {
+            $GATE_PE$
+        }
+        $UPKEEP_PE$
+    }
+    upkeep = {
+        trigger = {
+            $GATE_SE$
+        }
+        $UPKEEP_SE$
+    }
+    $EXTRA_RESOURCES$
+}

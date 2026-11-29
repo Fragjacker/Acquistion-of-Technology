@@ -1,0 +1,26 @@
+# ------------------------------------------------------------------------------------------------ #
+#                       Colony tier gates used by the merged job system                        #
+# ------------------------------------------------------------------------------------------------ #
+# Scope: colony. Every colony runs exactly one tier's power hub, and the tier power hubs
+# upgrade into one another (ae -> phanon -> stellarite), so at most one of these gates is
+# true on a colony. That makes them the single switch that drives both the job identity
+# swaps (part/tier_swaps.txt) and the tier economy ladders (part/tier_resources.txt):
+# no NOT cascades, no flags, no per-family gate list.
+# Downstream mods can test the same signal to adapt to the merged jobs.
+aot_tier_alpha_trigger = {
+    has_building = building_acot_ae_power_hub
+}
+aot_tier_phanon_trigger = {
+    has_building = building_phanon_power_hub
+}
+aot_tier_sigma_trigger = {
+    has_building = building_stellarite_power_hub
+}
+# Colony runs the delta tier, i.e. none of the higher tiers are installed on it.
+aot_tier_delta_trigger = {
+    NOT = {
+        aot_tier_alpha_trigger = yes
+        aot_tier_phanon_trigger = yes
+        aot_tier_sigma_trigger = yes
+    }
+}
