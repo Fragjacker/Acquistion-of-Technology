@@ -1,11 +1,14 @@
 ###########
-# makes jobs of every level in both individual and gestalt forms
+# Trader family: trade output, with a consumer-goods / energy upkeep pair that depends
+# on whether the owner uses consumer goods at all.
 #
-# REQUIREMENTS:
-# the job fulfills "blank" and drone suffix
-# the acot job must be delta equivalent
+# Emits ONE job per pop form; tier identity via part/tier_swaps, tier economy via
+# part/tier_resources (the conditional upkeep pair rides in EXTRA_RESOURCES), retired
+# tier keys kept as inert part/swap_anchor job keys.
+#
+# Caller parameters: resource, job_name, resource_plural, building_string,
+# planet_category, icon_dm / icon_ae / icon_phanon / icon_stellarite.
 ###########
-
 
 acot_$job_name$ = {
     inline_script = {
@@ -14,153 +17,52 @@ acot_$job_name$ = {
         RESOURCE = $resource_plural$
     }
 
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_acot_dm_$building_string$
-            icon = $icon_dm$
-        }
-    }
-
-    tags = { $resource_plural$ }
-
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_DM_prod_base
-        }
-
-        upkeep = {
-            sr_dark_matter = @aot_$resource$_DM_upkeep_matter
-        }
-
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = yes } }
-            consumer_goods = @aot_$resource$_DM_upkeep_extra
-        }
-
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = no } }
-            energy = @aot_$resource$_DM_upkeep_extra
-        }
-    }
-}
-
-ae_$job_name$ = {
     inline_script = {
-        script = pop_jobs/part/specialist
-        JOB = ae_$job_name$
-        RESOURCE = $resource_plural$
-    }
-
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_acot_ae_$building_string$
-            icon = $icon_ae$
-        }
+        script = pop_jobs/part/tier_swaps
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        NAME_AE = ae_$job_name$
+        NAME_PE = phanon_$job_name$
+        NAME_SE = stellarite_$job_name$
+        ICON = $icon_dm$
+        ICON_AE = $icon_ae$
+        ICON_PE = $icon_phanon$
+        ICON_SE = $icon_stellarite$
+        BUILDING_ICON = building_acot_dm_$building_string$
+        BUILDING_ICON_AE = building_acot_ae_$building_string$
+        BUILDING_ICON_PE = building_phanon_$building_string$
+        BUILDING_ICON_SE = building_stellarite_$building_string$
     }
 
     tags = { $resource_plural$ }
 
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_DE_prod_base
-        }
-
-        upkeep = {
-            sr_dark_matter = @aot_$resource$_DE_upkeep_matter
-            acot_sr_dark_energy = @aot_$resource$_DE_upkeep_energy
-        }
-
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = yes } }
-            consumer_goods = @aot_$resource$_DE_upkeep_extra
-        }
-
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = no } }
-            energy = @aot_$resource$_DE_upkeep_extra
-        }
-    }
-}
-
-phanon_$job_name$ = {
     inline_script = {
-        script = pop_jobs/part/specialist
-        JOB = phanon_$job_name$
+        script = pop_jobs/part/tier_resources
+        RES_CATEGORY = $planet_category$
         RESOURCE = $resource_plural$
-    }
-
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_phanon_$building_string$
-            icon = $icon_phanon$
-        }
-    }
-
-    tags = { $resource_plural$ }
-
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_PE_prod_base
-        }
-
-        upkeep = {
-            aot_sr_runic_power = @aot_$resource$_PE_upkeep_runic
-        }
-
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = yes } }
-            consumer_goods = @aot_$resource$_PE_upkeep_extra
-        }
-
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = no } }
-            energy = @aot_$resource$_PE_upkeep_extra
-        }
-    }
-}
-
-stellarite_$job_name$ = {
-    inline_script = {
-        script = pop_jobs/part/specialist
-        JOB = stellarite_$job_name$
-        RESOURCE = $resource_plural$
-    }
-
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_stellarite_$building_string$
-            icon = $icon_stellarite$
-        }
-    }
-
-    tags = { $resource_plural$ }
-
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_SE_prod_base
-        }
-
-        upkeep = {
-            acot_sr_stellarite = @aot_$resource$_SE_upkeep_stellar
-        }
-
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = yes } }
-            consumer_goods = @aot_$resource$_SE_upkeep_extra
-        }
-
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = no } }
-            energy = @aot_$resource$_SE_upkeep_extra
-        }
+        PROD_BASE = aot_$resource$_prod_base
+        UPKEEP_DELTA_BODY = "
+            sr_dark_matter = @[ aot_$resource$_upk_base * DELTA_TIER ]
+        "
+        UPKEEP_AE_BODY = "
+            sr_dark_matter = @[ aot_$resource$_upk_base * ALPHA_TIER ]
+            acot_sr_dark_energy = @[ aot_$resource$_upk_base * ALPHA_TIER ]
+        "
+        UPKEEP_PE_BODY = "
+            aot_sr_runic_power = @[ aot_$resource$_upk_base * PHANON_TIER ]
+        "
+        UPKEEP_SE_BODY = "
+            acot_sr_stellarite = @[ aot_$resource$_upk_base * SIGMA_TIER ]
+        "
+        EXTRA_RESOURCES = "
+            upkeep = {
+                trigger = { owner? = { country_uses_consumer_goods = yes } }
+                $upkeep_resource$ = @[ aot_$resource$_upk_extra_base * ( DELTA_TIER + 1 ) ]
+            }
+            upkeep = {
+                trigger = { owner? = { country_uses_consumer_goods = no } }
+                energy = @[ aot_$resource$_upk_extra_base * ( DELTA_TIER + 1 ) ]
+            }
+        "
     }
 }
 
@@ -171,152 +73,116 @@ acot_$job_name$_drone = {
         RESOURCE = $resource_plural$
     }
 
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_acot_dm_$building_string$
-            icon = $icon_dm$
-        }
+    inline_script = {
+        script = pop_jobs/part/tier_swaps
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        NAME_AE = ae_$job_name$_drone
+        NAME_PE = phanon_$job_name$_drone
+        NAME_SE = stellarite_$job_name$_drone
+        ICON = $icon_dm$
+        ICON_AE = $icon_ae$
+        ICON_PE = $icon_phanon$
+        ICON_SE = $icon_stellarite$
+        BUILDING_ICON = building_acot_dm_$building_string$
+        BUILDING_ICON_AE = building_acot_ae_$building_string$
+        BUILDING_ICON_PE = building_phanon_$building_string$
+        BUILDING_ICON_SE = building_stellarite_$building_string$
     }
 
     tags = { $resource_plural$ }
 
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_DM_prod_base
-        }
+    inline_script = {
+        script = pop_jobs/part/tier_resources
+        RES_CATEGORY = $planet_category$
+        RESOURCE = $resource_plural$
+        PROD_BASE = aot_$resource$_prod_base
+        UPKEEP_DELTA_BODY = "
+            sr_dark_matter = @[ aot_$resource$_upk_base * DELTA_TIER ]
+        "
+        UPKEEP_AE_BODY = "
+            sr_dark_matter = @[ aot_$resource$_upk_base * ALPHA_TIER ]
+            acot_sr_dark_energy = @[ aot_$resource$_upk_base * ALPHA_TIER ]
+        "
+        UPKEEP_PE_BODY = "
+            aot_sr_runic_power = @[ aot_$resource$_upk_base * PHANON_TIER ]
+        "
+        UPKEEP_SE_BODY = "
+            acot_sr_stellarite = @[ aot_$resource$_upk_base * SIGMA_TIER ]
+        "
+        EXTRA_RESOURCES = "
+            upkeep = {
+                trigger = { owner? = { country_uses_consumer_goods = yes } }
+                $upkeep_resource$ = @[ aot_$resource$_upk_extra_base * ( DELTA_TIER + 1 ) ]
+            }
+            upkeep = {
+                trigger = { owner? = { country_uses_consumer_goods = no } }
+                energy = @[ aot_$resource$_upk_extra_base * ( DELTA_TIER + 1 ) ]
+            }
+        "
+    }
+}
 
-        upkeep = {
-            sr_dark_matter = @aot_$resource$_DM_upkeep_matter
-        }
+###########
+# Swap anchors for the six retired tier keys.
+###########
 
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = yes } }
-            consumer_goods = @aot_$resource$_DM_upkeep_extra
-        }
+ae_$job_name$ = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = specialist
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_acot_ae_$building_string$
+        ICON = $icon_ae$
+    }
+}
 
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = no } }
-            energy = @aot_$resource$_DM_upkeep_extra
-        }
+phanon_$job_name$ = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = specialist
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_$building_string$
+        ICON = $icon_phanon$
+    }
+}
+
+stellarite_$job_name$ = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = specialist
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_$building_string$
+        ICON = $icon_stellarite$
     }
 }
 
 ae_$job_name$_drone = {
     inline_script = {
-        script = pop_jobs/part/complex_drone
-        JOB = ae_$job_name$_drone
-        RESOURCE = $resource_plural$
-    }
-
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_acot_ae_$building_string$
-            icon = $icon_ae$
-        }
-    }
-
-    tags = { $resource_plural$ }
-
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_DE_prod_base
-        }
-
-        upkeep = {
-            sr_dark_matter = @aot_$resource$_DE_upkeep_matter
-            acot_sr_dark_energy = @aot_$resource$_DE_upkeep_energy
-        }
-
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = yes } }
-            consumer_goods = @aot_$resource$_DE_upkeep_extra
-        }
-
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = no } }
-            energy = @aot_$resource$_DE_upkeep_extra
-        }
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_acot_ae_$building_string$
+        ICON = $icon_ae$
     }
 }
 
 phanon_$job_name$_drone = {
     inline_script = {
-        script = pop_jobs/part/complex_drone
-        JOB = phanon_$job_name$_drone
-        RESOURCE = $resource_plural$
-    }
-
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_phanon_$building_string$
-            icon = $icon_phanon$
-        }
-    }
-
-    tags = { $resource_plural$ }
-
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_PE_prod_base
-        }
-
-        upkeep = {
-            aot_sr_runic_power = @aot_$resource$_PE_upkeep_runic
-        }
-
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = yes } }
-            consumer_goods = @aot_$resource$_PE_upkeep_extra
-        }
-
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = no } }
-            energy = @aot_$resource$_PE_upkeep_extra
-        }
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_$building_string$
+        ICON = $icon_phanon$
     }
 }
 
 stellarite_$job_name$_drone = {
     inline_script = {
-        script = pop_jobs/part/complex_drone
-        JOB = stellarite_$job_name$_drone
-        RESOURCE = $resource_plural$
-    }
-
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_stellarite_$building_string$
-            icon = $icon_stellarite$
-        }
-    }
-
-    tags = { $resource_plural$ }
-
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_SE_prod_base
-        }
-
-        upkeep = {
-            acot_sr_stellarite = @aot_$resource$_SE_upkeep_stellar
-        }
-
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = yes } }
-            consumer_goods = @aot_$resource$_SE_upkeep_extra
-        }
-
-        upkeep = {
-            trigger = { owner? = { country_uses_consumer_goods = no } }
-            energy = @aot_$resource$_SE_upkeep_extra
-        }
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_$building_string$
+        ICON = $icon_stellarite$
     }
 }
+

@@ -1,64 +1,87 @@
-#---------------<  Tier economy layer: one tier ladder, four gate blocks, no value tables.  >------
+#---------------<  Tier economy layer: one tier ladder, four gate blocks.  >----------------------
 # Emitted *inside* a job definition, so it produces the whole resources block.
 #
-# VALUE ALGEBRA (only + - * / and the @*_TIER ranks 1..4 are used)
-#   tier N production = PROD_BASE * N                      = PROD_BASE + PROD_BASE * (N - 1)
-#   the unconditional block is the delta baseline, each gated block adds the steps between the
-#   delta rank and that tier's rank, so a colony reads exactly one tier ladder.
-#   Gates are the tier buildings, and those buildings upgrade into one another, so at most
-#   one gate on a colony is true; no NOT cascade and no extra flag is needed.
+# VALUE ALGEBRA (only `+ - * /` plus the @<TIER>_TIER ranks 1..4)
+#   The unconditional block is the delta baseline (BASE * 1). Every higher tier
+#   adds only the step between its own rank and the delta rank, so a colony
+#   reads exactly one ladder rung: alpha = BASE*1 + BASE*(2-1) = 2*BASE,
+#   phanon = 3*BASE, sigma = 4*BASE.
+#   Production blocks therefore stack; upkeep blocks are mutually exclusive gates,
+#   because each tier spends its own tier resource instead of compounding.
+#   The gates are the colony triggers of common/scripted_triggers/!_aot_tier_gates.txt
+#   (a colony runs at most one tier power hub), so they are hard-coded here and
+#   never passed down by the caller. Resource triggers are pop scope, hence
+#   the explicit colony = { } wrapping.
 #
 # CALLER PARAMETERS
-#   RES_CATEGORY          planet_<...> resources category
-#   RESOURCE              the resource the ladder produces
-#   PROD_BASE             delta tier production
-#   GATE_AE/PE/SE         trigger body, scope colony ("always = no" for an absent tier)
-#   UPKEEP_BASE           unconditional upkeep body
-#   UPKEEP_AE/PE/SE       upkeep body paid only while that tier gate is true
-#   EXTRA_RESOURCES       free-form extra produces/upkeep blocks of the family
+#   RES_CATEGORY          resources category, e.g. planet_technician
+#   RESOURCE              resource the ladder produces
+#   PROD_BASE             bare name of the family's production base constant
+#   UPKEEP_DELTA/AE/PE/SE_BODY
+#                         raw body text of that tier's upkeep block, e.g.
+#                         "sr_dark_matter = @[ aot_energy_upk_base * DELTA_TIER ]"
+#   EXTRA_RESOURCES       family-specific extra produces/upkeep blocks, written last
 resources = {
     category = $RES_CATEGORY$
     produces = {
-        $RESOURCE$ = @[ $PROD_BASE$ * @DELTA_TIER ]
+        $RESOURCE$ = @[ $PROD_BASE$ * DELTA_TIER ]
     }
     produces = {
         trigger = {
-            $GATE_AE$
+            colony = {
+                aot_tier_alpha_trigger = yes
+            }
         }
-        $RESOURCE$ = @[ $PROD_BASE$ * ( @ALPHA_TIER - @DELTA_TIER ) ]
+        $RESOURCE$ = @[ $PROD_BASE$ * ( ALPHA_TIER - DELTA_TIER ) ]
     }
     produces = {
         trigger = {
-            $GATE_PE$
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
         }
-        $RESOURCE$ = @[ $PROD_BASE$ * ( @PHANON_TIER - @DELTA_TIER ) ]
+        $RESOURCE$ = @[ $PROD_BASE$ * ( PHANON_TIER - DELTA_TIER ) ]
     }
     produces = {
         trigger = {
-            $GATE_SE$
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
         }
-        $RESOURCE$ = @[ $PROD_BASE$ * ( @SIGMA_TIER - @DELTA_TIER ) ]
-    }
-    upkeep = {
-        $UPKEEP_BASE$
-    }
-    upkeep = {
-        trigger = {
-            $GATE_AE$
-        }
-        $UPKEEP_AE$
+        $RESOURCE$ = @[ $PROD_BASE$ * ( SIGMA_TIER - DELTA_TIER ) ]
     }
     upkeep = {
         trigger = {
-            $GATE_PE$
+            colony = {
+                aot_tier_delta_trigger = yes
+            }
         }
-        $UPKEEP_PE$
+        $UPKEEP_DELTA_BODY$
     }
     upkeep = {
         trigger = {
-            $GATE_SE$
+            colony = {
+                aot_tier_alpha_trigger = yes
+            }
         }
-        $UPKEEP_SE$
+        $UPKEEP_AE_BODY$
+    }
+    upkeep = {
+        trigger = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+        }
+        $UPKEEP_PE_BODY$
+    }
+    upkeep = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+        }
+        $UPKEEP_SE_BODY$
     }
     $EXTRA_RESOURCES$
 }
+

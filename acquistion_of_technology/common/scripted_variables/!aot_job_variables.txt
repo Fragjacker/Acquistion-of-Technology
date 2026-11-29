@@ -1,97 +1,84 @@
-### STANDARDS
-##################################
-# USED FOR REFERENCE, DONT ACTUALLY USE THESE
-# @aot_standard_DM_prod_mult = 1
-# @aot_standard_DE_prod_mult = 2
-# @aot_standard_PE_prod_mult = 4
-# @aot_standard_SE_prod_mult = 6
+######################################################
+# Tier value algebra
+######################################################
+# Every tier-dependent job value is derived with `+ - * /` from
+#   value = BASE * @<TIER>_TIER
+# where @DELTA_TIER = 1, @ALPHA_TIER = 2, @PHANON_TIER = 3,
+# @SIGMA_TIER = 4 (see common/scripted_variables/!_aot_00_scripted_variables.txt).
+# See common/inline_scripts/pop_jobs/part/tier_resources.txt for how the
+# gated step-up blocks are emitted inside a single job definition.
 
-###########################################################
-## BASIC RESOURCES
-###########################################################
-##### mineral
-@aot_mineral_DM_prod_base = 20
-@aot_mineral_DE_prod_base = 40
-@aot_mineral_PE_prod_base = 60
-@aot_mineral_SE_prod_base = 80
-# upkeep
-@aot_mineral_DM_upkeep_matter = 2
-@aot_mineral_DE_upkeep_matter = 3
-@aot_mineral_DE_upkeep_energy = 3
-@aot_mineral_PE_upkeep_runic = 8
-@aot_mineral_SE_upkeep_stellar = 10
+###########################################
+## BASIC RESOURCES (energy / mineral / food)
+###########################################
+@aot_energy_prod_base = 20
+@aot_energy_upk_base = 2
 
-##### food
-@aot_food_DM_prod_base = 20
-@aot_food_DE_prod_base = 40
-@aot_food_PE_prod_base = 60
-@aot_food_SE_prod_base = 80
-# upkeep
-@aot_food_DM_upkeep_matter = 2
-@aot_food_DE_upkeep_matter = 3
-@aot_food_DE_upkeep_energy = 3
-@aot_food_PE_upkeep_runic = 8
-@aot_food_SE_upkeep_stellar = 10
+@aot_mineral_prod_base = 20
+@aot_mineral_upk_base = 2
 
-##### energy
-@aot_energy_DM_prod_base = 20
-@aot_energy_DE_prod_base = 40
-@aot_energy_PE_prod_base = 60
-@aot_energy_SE_prod_base = 80
-# upkeep
-@aot_energy_DM_upkeep_matter = 2
-@aot_energy_DE_upkeep_matter = 3
-@aot_energy_DE_upkeep_energy = 3
-@aot_energy_PE_upkeep_runic = 8
-@aot_energy_SE_upkeep_stellar = 10
+@aot_food_prod_base = 20
+@aot_food_upk_base = 2
 
-###########################################################
-## MANUFACTURERS
-###########################################################
-##### alloys
-@aot_alloy_DM_prod_base = 15
-@aot_alloy_DE_prod_base = 30
-@aot_alloy_PE_prod_base = 45
-@aot_alloy_SE_prod_base = 60
-# upkeep
-@aot_alloy_DM_upkeep_matter = 2.5
-@aot_alloy_DM_upkeep_extra = 10
-@aot_alloy_DE_upkeep_matter = 4
-@aot_alloy_DE_upkeep_energy = 4
-@aot_alloy_DE_upkeep_extra = 15
-@aot_alloy_PE_upkeep_runic = 10
-@aot_alloy_PE_upkeep_extra = 20
-@aot_alloy_SE_upkeep_stellar = 12
-@aot_alloy_SE_upkeep_extra = 25
+###########################################
+## MANUFACTURERS (alloy / consumer good)
+###########################################
+@aot_alloy_prod_base = 15
+@aot_alloy_upk_base = 2.5
+@aot_alloy_upk_extra_base = 5
 
-##### consumergoods
-@aot_consumer_good_DM_prod_base = 15
-@aot_consumer_good_DE_prod_base = 30
-@aot_consumer_good_PE_prod_base = 45
-@aot_consumer_good_SE_prod_base = 60
-# upkeep
-@aot_consumer_good_DM_upkeep_matter = 2.5
-@aot_consumer_good_DM_upkeep_extra = 10
-@aot_consumer_good_DE_upkeep_matter = 4
-@aot_consumer_good_DE_upkeep_energy = 4
-@aot_consumer_good_DE_upkeep_extra = 15
-@aot_consumer_good_PE_upkeep_runic = 10
-@aot_consumer_good_PE_upkeep_extra = 20
-@aot_consumer_good_SE_upkeep_stellar = 12
-@aot_consumer_good_SE_upkeep_extra = 25
+@aot_consumer_good_prod_base = 15
+@aot_consumer_good_upk_base = 2.5
+@aot_consumer_good_upk_extra_base = 5
 
-##### trade
-@aot_trade_DM_prod_base = 25 #this is usually 40 wtf
-@aot_trade_DE_prod_base = 50
-@aot_trade_PE_prod_base = 75
-@aot_trade_SE_prod_base = 100
-# upkeep
-@aot_trade_DM_upkeep_matter = 2.5
-@aot_trade_DM_upkeep_extra = 5
-@aot_trade_DE_upkeep_matter = 4
-@aot_trade_DE_upkeep_energy = 4
-@aot_trade_DE_upkeep_extra = 7.5
-@aot_trade_PE_upkeep_runic = 10
-@aot_trade_PE_upkeep_extra = 10
-@aot_trade_SE_upkeep_stellar = 12
-@aot_trade_SE_upkeep_extra = 12.5
+###########################################
+## TRADE
+###########################################
+@aot_trade_prod_base = 25
+@aot_trade_upk_base = 2.5
+@aot_trade_upk_extra_base = 2.5
+
+###########################################
+## SCIENCE
+###########################################
+# Researcher output was 40 (ae) / 60 (phanon) / 120 (sigma); now BASE * tier.
+@aot_researcher_prod_base = 40
+
+###########################################
+## GOVERNING
+###########################################
+@aot_overlord_prod_base = 20
+@aot_overlord_upk_base = 6
+@aot_overseer_prod_base = 20
+@aot_overseer_upk_base = 2
+@aot_bureaucrat_prod_base = 25
+@aot_bureaucrat_upk_base = 3
+
+###########################################
+## CREATOR / CIVILIAN
+###########################################
+@aot_apothecary_upk_base = 3
+@aot_broodmother_upk_base = 3
+@aot_robo_upk_base = 5
+@aot_transmute_upk_base = 1
+@aot_entertainer_prod_base = 25
+@aot_entertainer_upk_base = 3
+@aot_priest_prod_base = 40
+@aot_priest_upk_base = 3
+
+###########################################
+## MILITARY
+###########################################
+# Soldier unity was 0.25 (delta) / 0.75 (phanon) / 1.5 (sigma).
+@aot_soldier_prod_base = 0.25
+# Soldier tier-resource upkeep was 0.5 + 0.5 (delta) / 2 (phanon) / 4 (sigma); at the
+# delta tier half the base is spent as dark energy next to dark matter.
+@aot_soldier_upk_base = 1
+# Giga fortress operator naval cap was 600 (phanon) / 1200 (sigma): BASE * tier is exact.
+@aot_giga_naval_base = 300
+# Mentat command limit was 300 (phanon) / 400 (sigma): BASE * tier is exact.
+# Mentat naval cap multiplier is a fraction of the cap, BASE * tier.
+@aot_mentat_naval_mult = 0.05
+@aot_mentat_command_base = 100
+# ------------------------------------------ END OF FILE ------------------------------------------ #
+

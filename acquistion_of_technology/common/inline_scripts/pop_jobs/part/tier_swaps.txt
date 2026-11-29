@@ -9,8 +9,9 @@
 #   NAME_AE/PE/SE         job display key of the tier (loc key becomes job_<name>)
 #   ICON_AE/PE/SE         icon of the tier
 #   BUILDING_ICON_AE/PE/SE  building icon of the tier
-#   GATE_AE/PE/SE         trigger body, scope colony. Pass "always = no" for a tier the
-#                          family does not have, so the swap can never apply.
+# The gates are the global colony triggers of common/scripted_triggers/!_aot_tier_gates.txt
+# (a colony runs exactly one tier power hub), so nothing has to be passed down. A tier the
+# family does not own simply repeats the previous tier's identity, which is a no-op swap.
 # The tier rank doubles as the swap weight, so the highest installed tier always wins.
 swappable_data = {
     default = {
@@ -23,7 +24,7 @@ swappable_data = {
         desc = job_$NAME_AE$_desc
         weight = @ALPHA_TIER
         trigger = {
-            $GATE_AE$
+            aot_tier_alpha_trigger = yes
         }
         icon = $ICON_AE$
         building_icon = $BUILDING_ICON_AE$
@@ -33,7 +34,7 @@ swappable_data = {
         desc = job_$NAME_PE$_desc
         weight = @PHANON_TIER
         trigger = {
-            $GATE_PE$
+            aot_tier_phanon_trigger = yes
         }
         icon = $ICON_PE$
         building_icon = $BUILDING_ICON_PE$
@@ -43,7 +44,7 @@ swappable_data = {
         desc = job_$NAME_SE$_desc
         weight = @SIGMA_TIER
         trigger = {
-            $GATE_SE$
+            aot_tier_sigma_trigger = yes
         }
         icon = $ICON_SE$
         building_icon = $BUILDING_ICON_SE$

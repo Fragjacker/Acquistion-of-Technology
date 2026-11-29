@@ -1,11 +1,21 @@
 ###########
-# makes jobs of every level in both individual and gestalt forms
+# MANDRONE family: energy / mineral / food.
 #
-# REQUIREMENTS:
-# the job fulfills man and drone suffix
-# the acot job must be delta equivalent
+# Emits ONE job per pop form (man / drone) per family. The tier identity
+# (ae / phanon / stellarite name, icon and building icon) is a swappable_data
+# swap_type layer gated by the colony's tier power hub (part/tier_swaps), and the tier
+# economy is one linear ladder BASE * @<TIER>_TIER with `+ - * /` only (part/tier_resources).
+# The old tier keys remain in the game as inert swap anchors (part/swap_anchor) so that
+# third-party scripts referencing them keep loading.
+#
+# Caller (common/pop_jobs/z_aot_jobs.txt) parameters:
+#   resource          singular family id, e.g. "energy", "mineral", "food"
+#   resource_plural   resource key, e.g. "energy", "minerals", "food"
+#   building_string   base of the per-tier hub buildings, e.g. "power_hub"
+#   planet_category   resources category, e.g. planet_technician
+#   icon_dm / icon_ae / icon_phanon / icon_stellarite   icon per tier
+#   IS_TECHNICIAN     literal 0 or 1, selects part/tier_tech_bonus_<0|1> by file name
 ###########
-
 
 acot_$resource$man = {
     inline_script = {
@@ -14,205 +24,50 @@ acot_$resource$man = {
         RESOURCE = $resource_plural$
     }
 
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_acot_dm_$building_string$
-            icon = $icon_dm$
-        }
+    inline_script = {
+        script = pop_jobs/part/tier_swaps
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        NAME_AE = ae_$resource$man
+        NAME_PE = phanon_$resource$man
+        NAME_SE = stellarite_$resource$man
+        ICON = $icon_dm$
+        ICON_AE = $icon_ae$
+        ICON_PE = $icon_phanon$
+        ICON_SE = $icon_stellarite$
+        BUILDING_ICON = building_acot_dm_$building_string$
+        BUILDING_ICON_AE = building_acot_ae_$building_string$
+        BUILDING_ICON_PE = building_phanon_$building_string$
+        BUILDING_ICON_SE = building_stellarite_$building_string$
     }
 
     tags = { $resource_plural$ }
 
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_DM_prod_base
-        }
-
-        upkeep = {
-            sr_dark_matter = @aot_$resource$_DM_upkeep_matter
-        }
-    }
-
     inline_script = {
-        script = generic_parts/aot_toggled_code
-        TOGGLE = $IS_TECHNICIAN$
-        CODE = "
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_fuel_chemist_trigger = yes
-            }
-            ship_speed_mult = @[0.05 * two_exp0]
-        }
-
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_shield_tuner_trigger = yes
-            }
-            ship_shield_mult = @[0.02 * two_exp0] #move ship bonuses on technician jobs, add a custom tooltip here
-            ship_shield_regen_mult = @[0.02 * two_exp0]
-        }
-        "
-    }
-
-    inline_script = "jobs/automodding_priority_$resource_plural$"
-}
-
-ae_$resource$man = {
-    inline_script = {
-        script = pop_jobs/part/specialist
-        JOB = ae_$resource$man
+        script = pop_jobs/part/tier_resources
+        RES_CATEGORY = $planet_category$
         RESOURCE = $resource_plural$
-    }
-
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_acot_ae_$building_string$
-            icon = $icon_ae$
-        }
-    }
-
-    tags = { $resource_plural$ }
-
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_DE_prod_base
-        }
-
-        upkeep = {
-            sr_dark_matter = @aot_$resource$_DE_upkeep_matter
-            acot_sr_dark_energy = @aot_$resource$_DE_upkeep_energy
-        }
-    }
-
-    inline_script = {
-        script = generic_parts/aot_toggled_code
-        TOGGLE = $IS_TECHNICIAN$
-        CODE = "
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_fuel_chemist_trigger = yes
-            }
-            ship_speed_mult = @[0.05 * two_exp1]
-        }
-
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_shield_tuner_trigger = yes
-            }
-            ship_shield_mult = @[0.02 * two_exp1] #move ship bonuses on technician jobs, add a custom tooltip here
-            ship_shield_regen_mult = @[0.02 * two_exp1]
-        }
+        PROD_BASE = aot_$resource$_prod_base
+        UPKEEP_DELTA_BODY = "
+            sr_dark_matter = @[ aot_$resource$_upk_base * DELTA_TIER ]
+        "
+        UPKEEP_AE_BODY = "
+            sr_dark_matter = @[ aot_$resource$_upk_base * ALPHA_TIER ]
+            acot_sr_dark_energy = @[ aot_$resource$_upk_base * ALPHA_TIER ]
+        "
+        UPKEEP_PE_BODY = "
+            aot_sr_runic_power = @[ aot_$resource$_upk_base * PHANON_TIER ]
+        "
+        UPKEEP_SE_BODY = "
+            acot_sr_stellarite = @[ aot_$resource$_upk_base * SIGMA_TIER ]
         "
     }
 
-    inline_script = "jobs/automodding_priority_$resource_plural$"
-}
-
-phanon_$resource$man = {
     inline_script = {
-        script = pop_jobs/part/specialist
-        JOB = phanon_$resource$man
-        RESOURCE = $resource_plural$
+        script = generic_parts/parts/aot_switch
+        FILE = pop_jobs/part/tier_tech_bonus_
+        VALUE = $IS_TECHNICIAN$
+        PARAMS = " "
     }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_phanon_$building_string$
-            icon = $icon_phanon$
-        }
-    }
-
-    tags = { $resource_plural$ }
-
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_PE_prod_base
-        }
-
-        upkeep = {
-            aot_sr_runic_power = @aot_$resource$_PE_upkeep_runic
-        }
-    }
-
-    inline_script = {
-        script = generic_parts/aot_toggled_code
-        TOGGLE = $IS_TECHNICIAN$
-        CODE = "
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_fuel_chemist_trigger = yes
-            }
-            ship_speed_mult = @[0.05 * two_exp2]
-        }
-
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_shield_tuner_trigger = yes
-            }
-            ship_shield_mult = @[0.02 * two_exp2] #move ship bonuses on technician jobs, add a custom tooltip here
-            ship_shield_regen_mult = @[0.02 * two_exp2]
-        }
-        "
-    }
-
-    inline_script = "jobs/automodding_priority_$resource_plural$"
-}
-
-stellarite_$resource$man = {
-    inline_script = {
-        script = pop_jobs/part/specialist
-        JOB = stellarite_$resource$man
-        RESOURCE = $resource_plural$
-    }
-
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_stellarite_$building_string$
-            icon = $icon_stellarite$
-        }
-    }
-
-    tags = { $resource_plural$ }
-
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_SE_prod_base
-        }
-
-        upkeep = {
-            acot_sr_stellarite = @aot_$resource$_SE_upkeep_stellar
-        }
-    }
-
-    inline_script = {
-        script = generic_parts/aot_toggled_code
-        TOGGLE = $IS_TECHNICIAN$
-        CODE = "
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_fuel_chemist_trigger = yes
-            }
-            ship_speed_mult = @[0.05 * two_exp3]
-        }
-
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_shield_tuner_trigger = yes
-            }
-            ship_shield_mult = @[0.02 * two_exp3] #move ship bonuses on technician jobs, add a custom tooltip here
-            ship_shield_regen_mult = @[0.02 * two_exp3]
-        }
-        "
-    }
-
-    inline_script = "jobs/automodding_priority_$resource_plural$"
 }
 
 acot_$resource$drone = {
@@ -222,204 +77,115 @@ acot_$resource$drone = {
         RESOURCE = $resource_plural$
     }
 
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_acot_dm_$building_string$
-            icon = $icon_dm$
-        }
+    inline_script = {
+        script = pop_jobs/part/tier_swaps
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        NAME_AE = ae_$resource$drone
+        NAME_PE = phanon_$resource$drone
+        NAME_SE = stellarite_$resource$drone
+        ICON = $icon_dm$
+        ICON_AE = $icon_ae$
+        ICON_PE = $icon_phanon$
+        ICON_SE = $icon_stellarite$
+        BUILDING_ICON = building_acot_dm_$building_string$
+        BUILDING_ICON_AE = building_acot_ae_$building_string$
+        BUILDING_ICON_PE = building_phanon_$building_string$
+        BUILDING_ICON_SE = building_stellarite_$building_string$
     }
 
     tags = { $resource_plural$ }
 
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_DM_prod_base
-        }
-
-        upkeep = {
-            sr_dark_matter = @aot_$resource$_DM_upkeep_matter
-        }
-    }
-
     inline_script = {
-        script = generic_parts/aot_toggled_code
-        TOGGLE = $IS_TECHNICIAN$
-        CODE = "
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_fuel_chemist_trigger = yes
-            }
-            ship_speed_mult = @[0.05 * two_exp0]
-        }
-
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_shield_tuner_trigger = yes
-            }
-            ship_shield_mult = @[0.02 * two_exp1] #move ship bonuses on technician jobs, add a custom tooltip here
-            ship_shield_regen_mult = @[0.02 * two_exp0]
-        }
+        script = pop_jobs/part/tier_resources
+        RES_CATEGORY = $planet_category$
+        RESOURCE = $resource_plural$
+        PROD_BASE = aot_$resource$_prod_base
+        UPKEEP_DELTA_BODY = "
+            sr_dark_matter = @[ aot_$resource$_upk_base * DELTA_TIER ]
+        "
+        UPKEEP_AE_BODY = "
+            sr_dark_matter = @[ aot_$resource$_upk_base * ALPHA_TIER ]
+            acot_sr_dark_energy = @[ aot_$resource$_upk_base * ALPHA_TIER ]
+        "
+        UPKEEP_PE_BODY = "
+            aot_sr_runic_power = @[ aot_$resource$_upk_base * PHANON_TIER ]
+        "
+        UPKEEP_SE_BODY = "
+            acot_sr_stellarite = @[ aot_$resource$_upk_base * SIGMA_TIER ]
         "
     }
 
-    inline_script = "jobs/automodding_priority_$resource_plural$"
+    inline_script = {
+        script = generic_parts/parts/aot_switch
+        FILE = pop_jobs/part/tier_tech_bonus_
+        VALUE = $IS_TECHNICIAN$
+        PARAMS = " "
+    }
+}
+
+###########
+# Swap anchors: the retired tier keys stay loadable as inert job keys
+# (see common/pop_jobs/99_swap_jobs.txt of the base game). They carry no
+# economy, only the identity they used to have.
+###########
+
+ae_$resource$man = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = specialist
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_acot_ae_$building_string$
+        ICON = $icon_ae$
+    }
+}
+
+phanon_$resource$man = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = specialist
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_$building_string$
+        ICON = $icon_phanon$
+    }
+}
+
+stellarite_$resource$man = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = specialist
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_$building_string$
+        ICON = $icon_stellarite$
+    }
 }
 
 ae_$resource$drone = {
     inline_script = {
-        script = pop_jobs/part/complex_drone
-        JOB = ae_$resource$drone
-        RESOURCE = $resource_plural$
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_acot_ae_$building_string$
+        ICON = $icon_ae$
     }
-
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_acot_ae_$building_string$
-            icon = $icon_ae$
-        }
-    }
-
-    tags = { $resource_plural$ }
-
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_DE_prod_base
-        }
-
-        upkeep = {
-            sr_dark_matter = @aot_$resource$_DE_upkeep_matter
-            acot_sr_dark_energy = @aot_$resource$_DE_upkeep_energy
-        }
-    }
-
-    inline_script = {
-        script = generic_parts/aot_toggled_code
-        TOGGLE = $IS_TECHNICIAN$
-        CODE = "
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_fuel_chemist_trigger = yes
-            }
-            ship_speed_mult = @[0.05 * two_exp1]
-        }
-
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_shield_tuner_trigger = yes
-            }
-            ship_shield_mult = @[0.02 * two_exp1] #move ship bonuses on technician jobs, add a custom tooltip here
-            ship_shield_regen_mult = @[0.02 * two_exp1]
-        }
-        "
-    }
-
-    inline_script = "jobs/automodding_priority_$resource_plural$"
 }
 
 phanon_$resource$drone = {
     inline_script = {
-        script = pop_jobs/part/complex_drone
-        JOB = phanon_$resource$drone
-        RESOURCE = $resource_plural$
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_$building_string$
+        ICON = $icon_phanon$
     }
-
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_phanon_$building_string$
-            icon = $icon_phanon$
-        }
-    }
-
-    tags = { $resource_plural$ }
-
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_PE_prod_base
-        }
-
-        upkeep = {
-            aot_sr_runic_power = @aot_$resource$_PE_upkeep_runic
-        }
-    }
-
-    inline_script = {
-        script = generic_parts/aot_toggled_code
-        TOGGLE = $IS_TECHNICIAN$
-        CODE = "
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_fuel_chemist_trigger = yes
-            }
-            ship_speed_mult = @[0.05 * two_exp2]
-        }
-
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_shield_tuner_trigger = yes
-            }
-            ship_shield_mult = @[0.02 * two_exp2] #move ship bonuses on technician jobs, add a custom tooltip here
-            ship_shield_regen_mult = @[0.02 * two_exp2]
-        }
-        "
-    }
-
-    inline_script = "jobs/automodding_priority_$resource_plural$"
 }
 
 stellarite_$resource$drone = {
     inline_script = {
-        script = pop_jobs/part/complex_drone
-        JOB = stellarite_$resource$drone
-        RESOURCE = $resource_plural$
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_$building_string$
+        ICON = $icon_stellarite$
     }
-
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_stellarite_$building_string$
-            icon = $icon_stellarite$
-        }
-    }
-
-    tags = { $resource_plural$ }
-
-    resources = {
-        category = $planet_category$
-        produces = {
-            $resource_plural$ = @aot_$resource$_SE_prod_base
-        }
-
-        upkeep = {
-            acot_sr_stellarite = @aot_$resource$_SE_upkeep_stellar
-        }
-    }
-
-    inline_script = {
-        script = generic_parts/aot_toggled_code
-        TOGGLE = $IS_TECHNICIAN$
-        CODE = "
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_fuel_chemist_trigger = yes
-            }
-            ship_speed_mult = @[0.05 * two_exp3]
-        }
-
-        triggered_planet_modifier = {
-            potential = {
-                technician_is_shield_tuner_trigger = yes
-            }
-            ship_shield_mult = @[0.02 * two_exp3] #move ship bonuses on technician jobs, add a custom tooltip here
-            ship_shield_regen_mult = @[0.02 * two_exp3]
-        }
-        "
-    }
-
-    inline_script = "jobs/automodding_priority_$resource_plural$"
 }
+
