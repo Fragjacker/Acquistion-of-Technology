@@ -5,8 +5,13 @@
 #
 # CALLER PARAMETERS
 #   CONDITION_STRING      loc key of the requirements text (kept from default for every swap)
+#   NAME_AE/PE/SE         job key the swap renames to on that tier; a swap name must resolve
+#                         to a job that is installed, so a family whose per-tier jobs were
+#                         collapsed into one merged job passes the merged key itself on every
+#                         tier (a no-op rename that only carries the tier icon + desc).
+#   DESC_AE/PE/SE         loc suffix of that tier's flavour text (`job_<desc>_desc`), which lets
+#                         a collapsed family re-use the per-tier localisation entries it kept.
 #   ICON, BUILDING_ICON   identity of the default (lowest installed tier) form
-#   NAME_AE/PE/SE         job display key of the tier (loc key becomes job_<name>)
 #   ICON_AE/PE/SE         icon of the tier
 #   BUILDING_ICON_AE/PE/SE  building icon of the tier
 # The gates are the global colony triggers of common/scripted_triggers/!_aot_tier_gates.txt
@@ -21,7 +26,7 @@ swappable_data = {
     }
     swap_type = {
         name = $NAME_AE$
-        desc = job_$NAME_AE$_desc
+        desc = job_$DESC_AE$_desc
         weight = @ALPHA_TIER
         trigger = {
             aot_tier_alpha_trigger = yes
@@ -31,7 +36,7 @@ swappable_data = {
     }
     swap_type = {
         name = $NAME_PE$
-        desc = job_$NAME_PE$_desc
+        desc = job_$DESC_PE$_desc
         weight = @PHANON_TIER
         trigger = {
             aot_tier_phanon_trigger = yes
@@ -41,7 +46,7 @@ swappable_data = {
     }
     swap_type = {
         name = $NAME_SE$
-        desc = job_$NAME_SE$_desc
+        desc = job_$DESC_SE$_desc
         weight = @SIGMA_TIER
         trigger = {
             aot_tier_sigma_trigger = yes
