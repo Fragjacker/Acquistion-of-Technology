@@ -2,23 +2,58 @@
 #                                        DM Specialist Jobs                                        #
 # ------------------------------------------------------------------------------------------------ #
 # ----------------------------------------- Enforcer jobs ---------------------------------------- #
-aot_dm_enforcer = {
+aot_enforcer = {
     inline_script = {
         script = pop_jobs/enforcer
-        EXPONENT = @DELTA_EXPONENT
         CATEGORY = specialist
     }
+    # Single merged job. The delta rung is itself an identity swap (name aot_dm_enforcer), so
+    # the plain aot_enforcer base never shows; each colony displays its tier variant. All swap
+    # names remain defined as inert swap anchors, so the delta/phanon/stellarite buildings and
+    # army triggers that reference them keep resolving (pops count under the swap name).
     swappable_data = {
         default = {
             condition_string = SOLDIER_JOB_TRIGGER
             building_icon = building_acot_dm_stronghold
         }
+        swap_type = {
+            name = aot_dm_enforcer
+            desc = job_aot_dm_enforcer_desc
+            weight = @DELTA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_delta_trigger = yes
+                }
+            }
+            building_icon = building_acot_dm_stronghold
+        }
+        swap_type = {
+            name = phanon_enforcer
+            desc = job_phanon_enforcer_desc
+            weight = @PHANON_TIER
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                }
+            }
+            building_icon = building_phanon_stronghold
+        }
+        swap_type = {
+            name = stellarite_enforcer
+            desc = job_stellarite_enforcer_desc
+            weight = @SIGMA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                }
+            }
+            building_icon = building_stellarite_stronghold
+        }
     }
 }
-aot_dm_enforcer_drone = {
+aot_enforcer_drone = {
     inline_script = {
         script = pop_jobs/enforcer
-        EXPONENT = @DELTA_EXPONENT
         CATEGORY = complex_drone
     }
     swappable_data = {
@@ -27,21 +62,112 @@ aot_dm_enforcer_drone = {
             building_icon = building_acot_dm_stronghold
             icon = aot_dm_enforcer
         }
+        swap_type = {
+            name = aot_dm_enforcer_drone
+            desc = job_aot_dm_enforcer_drone_desc
+            weight = @DELTA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_delta_trigger = yes
+                }
+            }
+            building_icon = building_acot_dm_stronghold
+            icon = aot_dm_enforcer
+        }
+        swap_type = {
+            name = phanon_enforcer_drone
+            desc = job_phanon_enforcer_drone_desc
+            weight = @PHANON_TIER
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                }
+            }
+            building_icon = building_phanon_stronghold
+            icon = phanon_enforcer
+        }
+        swap_type = {
+            name = stellarite_enforcer_drone
+            desc = job_stellarite_enforcer_drone_desc
+            weight = @SIGMA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                }
+            }
+            building_icon = building_stellarite_stronghold
+            icon = stellarite_enforcer
+        }
+    }
+}
+# Inert swap anchors (see part/swap_anchor): resolve the delta-identity swap names above and
+# the external building / army-trigger references, but are never fillable.
+aot_dm_enforcer = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = specialist
+        CONDITION_STRING = SOLDIER_JOB_TRIGGER
+        BUILDING_ICON = building_acot_dm_stronghold
+        ICON = aot_dm_enforcer
+    }
+}
+aot_dm_enforcer_drone = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_acot_dm_stronghold
+        ICON = aot_dm_enforcer
     }
 }
 
 # ----------------------------------------- Miliary jobs ----------------------------------------- #
-aot_dm_soldier = {
+aot_soldier = {
     inline_script = {
         script = pop_jobs/soldier_base
-        EXPONENT = @DELTA_EXPONENT
         CATEGORY = worker
     }
     swappable_data = {
         default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
+            condition_string = SOLDIER_JOB_TRIGGER
             building_icon = building_acot_dm_stronghold
             icon = aot_dm_enforcer
+        }
+        swap_type = {
+            name = aot_dm_soldier
+            desc = job_aot_dm_soldier_desc
+            weight = @DELTA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_delta_trigger = yes
+                }
+            }
+            building_icon = building_acot_dm_stronghold
+            icon = aot_dm_enforcer
+        }
+        swap_type = {
+            name = phanon_soldier
+            desc = job_phanon_soldier_desc
+            weight = @PHANON_TIER
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                }
+            }
+            building_icon = building_phanon_stronghold
+            icon = phanon_enforcer
+        }
+        swap_type = {
+            name = stellarite_soldier
+            desc = job_stellarite_soldier_desc
+            weight = @SIGMA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                }
+            }
+            building_icon = building_stellarite_stronghold
+            icon = stellarite_enforcer
         }
     }
     possible = {
@@ -53,19 +179,60 @@ aot_dm_soldier = {
     resources = {
         category = planet_soldiers
         produces = {
+            trigger = {
+                colony = {
+                    aot_tier_delta_trigger = yes
+                }
+            }
             unity = 0.25
         }
         produces = {
             trigger = {
                 colony = {
+                    aot_tier_delta_trigger = yes
                     is_planet_class = pc_dark_fractured
                 }
             }
             unity = 0.25
         }
+        produces = {
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                }
+            }
+            unity = 0.75
+        }
+        produces = {
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                    is_planet_class = pc_dark_fractured
+                }
+            }
+            unity = 0.75
+        }
+        produces = {
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                }
+            }
+            unity = 1.5
+        }
+        produces = {
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                    is_planet_class = pc_dark_fractured
+                }
+            }
+            unity = 1.5
+        }
         upkeep = {
             trigger = {
                 colony = {
+                    aot_tier_delta_trigger = yes
                     NOT = {
                         is_planet_class = pc_dark_fractured
                     }
@@ -74,12 +241,51 @@ aot_dm_soldier = {
             sr_dark_matter = 0.5
             acot_sr_dark_energy = 0.5
         }
+        upkeep = {
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                    NOT = {
+                        is_planet_class = pc_dark_fractured
+                    }
+                }
+            }
+            aot_sr_runic_power = 2
+        }
+        upkeep = {
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                    NOT = {
+                        is_planet_class = pc_dark_fractured
+                    }
+                }
+            }
+            acot_sr_stellarite = 4
+        }
+    }
+    triggered_country_modifier = {
+        potential = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+        }
+        country_naval_cap_add = 36
     }
 }
-aot_dm_soldier_drone = {
+# Inert swap anchors for the soldier family (see part/swap_anchor).
+aot_dm_soldier = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = worker
+        CONDITION_STRING = SOLDIER_JOB_TRIGGER
+        BUILDING_ICON = building_acot_dm_stronghold
+        ICON = aot_dm_enforcer
+    }
+}
+aot_soldier_drone = {
     inline_script = {
         script = pop_jobs/soldier_base
-        EXPONENT = @DELTA_EXPONENT
         CATEGORY = simple_drone
     }
     swappable_data = {
@@ -88,31 +294,146 @@ aot_dm_soldier_drone = {
             building_icon = building_acot_dm_stronghold
             icon = aot_dm_enforcer
         }
+        swap_type = {
+            name = aot_dm_soldier_drone
+            desc = job_aot_dm_soldier_drone_desc
+            weight = @DELTA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_delta_trigger = yes
+                }
+            }
+            building_icon = building_acot_dm_stronghold
+            icon = aot_dm_enforcer
+        }
+        swap_type = {
+            name = phanon_soldier_drone
+            desc = job_phanon_soldier_drone_desc
+            weight = @PHANON_TIER
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                }
+            }
+            building_icon = building_phanon_stronghold
+            icon = phanon_enforcer
+        }
+        swap_type = {
+            name = stellarite_soldier_drone
+            desc = job_stellarite_soldier_drone_desc
+            weight = @SIGMA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                }
+            }
+            building_icon = building_stellarite_stronghold
+            icon = stellarite_enforcer
+        }
     }
-    possible = { can_think = yes }
+    possible = {
+        can_think = yes
+    }
     resources = {
         category = planet_soldiers
         produces = {
+            trigger = {
+                colony = {
+                    aot_tier_delta_trigger = yes
+                }
+            }
             unity = 0.25
         }
         produces = {
             trigger = {
                 colony = {
+                    aot_tier_delta_trigger = yes
                     is_planet_class = pc_dark_fractured
                 }
             }
             unity = 0.25
         }
+        produces = {
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                }
+            }
+            unity = 0.75
+        }
+        produces = {
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                    is_planet_class = pc_dark_fractured
+                }
+            }
+            unity = 0.75
+        }
+        produces = {
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                }
+            }
+            unity = 1.5
+        }
+        produces = {
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                    is_planet_class = pc_dark_fractured
+                }
+            }
+            unity = 1.5
+        }
         upkeep = {
+            trigger = {
+                colony = {
+                    aot_tier_delta_trigger = yes
+                }
+            }
             sr_dark_matter = 0.5
             acot_sr_dark_energy = 0.5
         }
+        upkeep = {
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                }
+            }
+            aot_sr_runic_power = 2
+        }
+        upkeep = {
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                }
+            }
+            acot_sr_stellarite = 4
+        }
+    }
+    triggered_country_modifier = {
+        potential = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+        }
+        country_naval_cap_add = 36
     }
 }
-aot_dm_giga_fortress_operator = {
+aot_dm_soldier_drone = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = simple_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_acot_dm_stronghold
+        ICON = aot_dm_enforcer
+    }
+}
+aot_giga_fortress_operator = {
     inline_script = {
         script = pop_jobs/soldier_base
-        EXPONENT = @DELTA_EXPONENT
         CATEGORY = specialist
     }
     swappable_data = {
@@ -121,18 +442,95 @@ aot_dm_giga_fortress_operator = {
             building_icon = building_giga_fortress_dm
             icon = aot_dm_enforcer
         }
-    }
-    possible = {
-        soldier_job_check_trigger = yes
-        owner = {
-            is_gestalt = no
+        swap_type = {
+            name = aot_dm_giga_fortress_operator
+            desc = job_aot_dm_giga_fortress_operator_desc
+            weight = @DELTA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_delta_trigger = yes
+                }
+            }
+            building_icon = building_giga_fortress_dm
+            icon = aot_dm_enforcer
+        }
+        swap_type = {
+            name = phanon_giga_fortress_operator
+            desc = job_phanon_giga_fortress_operator_desc
+            weight = @PHANON_TIER
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                }
+            }
+            building_icon = building_phanon_giga_fortress
+            icon = acot_giga_fortress_operator
+        }
+        swap_type = {
+            name = stellarite_giga_fortress_operator
+            desc = job_stellarite_giga_fortress_operator_desc
+            weight = @SIGMA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                }
+            }
+            building_icon = building_stellarite_giga_fortress
+            icon = acot_giga_fortress_operator
         }
     }
+    possible_precalc = can_fill_specialist_job
+    possible = {
+        OR = {
+            {
+                colony = {
+                    aot_tier_delta_trigger = yes
+                }
+                soldier_job_check_trigger = yes
+                owner = {
+                    is_gestalt = no
+                }
+            }
+            {
+                colony = {
+                    OR = {
+                        aot_tier_phanon_trigger = yes
+                        aot_tier_sigma_trigger = yes
+                    }
+                }
+                complex_specialist_job_check_trigger = yes
+            }
+        }
+    }
+    triggered_country_modifier = {
+        potential = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+        }
+        country_naval_cap_add = 600
+    }
+    triggered_country_modifier = {
+        potential = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+        }
+        country_naval_cap_add = 1200
+    }
 }
-aot_dm_giga_fortress_operator_drone = {
+aot_dm_giga_fortress_operator = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = specialist
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_giga_fortress_dm
+        ICON = aot_dm_enforcer
+    }
+}
+aot_giga_fortress_operator_drone = {
     inline_script = {
         script = pop_jobs/soldier_base
-        EXPONENT = @DELTA_EXPONENT
         CATEGORY = complex_drone
     }
     swappable_data = {
@@ -141,10 +539,47 @@ aot_dm_giga_fortress_operator_drone = {
             building_icon = building_giga_fortress_dm
             icon = aot_dm_giga_fortress_operator
         }
+        swap_type = {
+            name = aot_dm_giga_fortress_operator_drone
+            desc = job_aot_dm_giga_fortress_operator_drone_desc
+            weight = @DELTA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_delta_trigger = yes
+                }
+            }
+            building_icon = building_giga_fortress_dm
+            icon = aot_dm_giga_fortress_operator
+        }
+        swap_type = {
+            name = phanon_giga_fortress_operator_drone
+            desc = job_phanon_giga_fortress_operator_drone_desc
+            weight = @PHANON_TIER
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                }
+            }
+            building_icon = building_phanon_giga_fortress
+            icon = acot_giga_fortress_operator
+        }
+        swap_type = {
+            name = stellarite_giga_fortress_operator_drone
+            desc = job_stellarite_giga_fortress_operator_drone_desc
+            weight = @SIGMA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                }
+            }
+            building_icon = building_stellarite_giga_fortress
+            icon = acot_giga_fortress_operator
+        }
     }
     triggered_planet_modifier = {
         potential = {
             colony = {
+                aot_tier_delta_trigger = yes
                 OR = {
                     has_modifier = compliance_protocols
                     has_modifier = hunter_killer_drones
@@ -155,22 +590,73 @@ aot_dm_giga_fortress_operator_drone = {
             planet_stability_add = 10
         }
     }
+    triggered_planet_modifier = {
+        potential = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+                OR = {
+                    has_modifier = compliance_protocols
+                    has_modifier = hunter_killer_drones
+                }
+            }
+        }
+        modifier = {
+            planet_stability_add = 60
+        }
+    }
+    triggered_planet_modifier = {
+        potential = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+                OR = {
+                    has_modifier = compliance_protocols
+                    has_modifier = hunter_killer_drones
+                }
+            }
+        }
+        modifier = {
+            planet_stability_add = 120
+        }
+    }
+    triggered_country_modifier = {
+        potential = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+        }
+        country_naval_cap_add = 600
+    }
+    triggered_country_modifier = {
+        potential = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+        }
+        country_naval_cap_add = 1200
+    }
+}
+aot_dm_giga_fortress_operator_drone = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_giga_fortress_dm
+        ICON = aot_dm_giga_fortress_operator
+    }
 }
 
 # ------------------------------------------ Civil jobs ------------------------------------------ #
-dm_bureaucrat = {
+# Merged bureaucrat (aot_bureaucrat): one fillable job spanning delta/ae/phanon/stellarite.
+# Its economy lives in pop_jobs/bureaucrat.txt (delta baseline + gated per-tier step-ups and
+# four mutually-exclusive base produce/upkeep copies). Each colony displays its tier variant via
+# the swaps below; the retired per-tier names remain inert swap anchors so these swap names
+# resolve at load and the per-tier building/icon references keep working.
+aot_bureaucrat = {
     inline_script = {
         script = pop_jobs/bureaucrat
         CATEGORY = specialist
         RESOURCE = unity
         JOB = dm_bureaucrat
-        EXPONENT = @DELTA_EXPONENT
-        PRODUCES = "
-			unity = 15
-			"
-        UPKEEP = "
-			sr_dark_matter = 2
-			"
     }
     swappable_data = {
         default = {
@@ -178,6 +664,64 @@ dm_bureaucrat = {
             building_icon = building_dm_bureaucratic
             icon = dm_bureaucrat
         }
+        swap_type = {
+            name = dm_bureaucrat
+            desc = job_dm_bureaucrat_desc
+            weight = @DELTA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_delta_trigger = yes
+                }
+            }
+            building_icon = building_dm_bureaucratic
+            icon = dm_bureaucrat
+        }
+        swap_type = {
+            name = ae_bureaucrat
+            desc = job_ae_bureaucrat_desc
+            weight = @ALPHA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_alpha_trigger = yes
+                }
+            }
+            building_icon = building_ae_bureaucratic
+            icon = ae_bureaucrat
+        }
+        swap_type = {
+            name = phanon_bureaucrat
+            desc = job_phanon_bureaucrat_desc
+            weight = @PHANON_TIER
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                }
+            }
+            building_icon = building_phanon_bureaucratic
+            icon = phanon_bureaucrat
+        }
+        swap_type = {
+            name = stellarite_bureaucrat
+            desc = job_stellarite_bureaucrat_desc
+            weight = @SIGMA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                }
+            }
+            building_icon = building_stellarite_bureaucratic
+            icon = stellarite_bureaucrat
+        }
+    }
+}
+# Inert swap anchor (see part/swap_anchor): resolves the dm swap name above.
+dm_bureaucrat = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = specialist
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_dm_bureaucratic
+        ICON = dm_bureaucrat
     }
 }
 
@@ -186,25 +730,11 @@ dm_bureaucrat = {
 # ------------------------------------------------------------------------------------------------ #
 ae_bureaucrat = {
     inline_script = {
-        script = pop_jobs/bureaucrat
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-        RESOURCE = unity
-        JOB = dm_bureaucrat
-        EXPONENT = @ALPHA_EXPONENT
-        PRODUCES = "
-			unity = 30
-			"
-        UPKEEP = "
-			sr_dark_matter = 3
-			acot_sr_dark_energy = 3
-			"
-    }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_ae_bureaucratic
-            icon = ae_bureaucrat
-        }
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_ae_bureaucratic
+        ICON = ae_bureaucrat
     }
 }
 ae_dark_energy_man = {
@@ -283,40 +813,85 @@ ae_dark_matter_drone = {
         }
     }
 }
-ae_researcher = {
+aot_researcher = {
     inline_script = {
         script = pop_jobs/researcher
-        EXPONENT = @ALPHA_EXPONENT
         CATEGORY = specialist
-        JOB = ae_researcher
+        JOB = aot_researcher
         RESOURCE = physics_research
-        AMOUNT = 40
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        ICON = acot_researcher
+        BUILDING_ICON = building_acot_ae_enigmatic_lab
+        BUILDING_ICON_PE = building_phanon_enigmatic_lab
+        BUILDING_ICON_SE = building_stellarite_enigmatic_lab
+        NAME_AE = ae_researcher
+        NAME_PE = phanon_researcher
+        NAME_SE = stellarite_researcher
+        AMOUNT_AE = 40
+        AMOUNT_PE = 60
+        AMOUNT_SE = 120
         UPKEEP = "
 			upkeep = {
+				trigger = {
+					colony = {
+						OR = {
+							aot_tier_delta_trigger = yes
+							aot_tier_alpha_trigger = yes
+						}
+					}
+				}
 				consumer_goods = 3
 				sr_dark_matter = 2
 				acot_sr_dark_energy = 2
 			}
+			upkeep = {
+				trigger = {
+					colony = {
+						aot_tier_phanon_trigger = yes
+					}
+				}
+				aot_sr_runic_power = 6
+				consumer_goods = 4
+			}
+			upkeep = {
+				trigger = {
+					colony = {
+						aot_tier_sigma_trigger = yes
+					}
+				}
+				acot_sr_stellarite = 9
+				consumer_goods = 9
+			}
 			"
     }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_acot_ae_enigmatic_lab
-            icon = acot_researcher
-        }
-    }
 }
-ae_researcher_drone = {
+aot_researcher_drone = {
     inline_script = {
         script = pop_jobs/researcher
-        EXPONENT = @ALPHA_EXPONENT
         CATEGORY = complex_drone
-        JOB = ae_researcher_drone
+        JOB = aot_researcher_drone
         RESOURCE = physics_research
-        AMOUNT = 40
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        ICON = acot_researcher
+        BUILDING_ICON = building_acot_ae_enigmatic_lab
+        BUILDING_ICON_PE = building_phanon_enigmatic_lab
+        BUILDING_ICON_SE = building_stellarite_enigmatic_lab
+        NAME_AE = ae_researcher_drone
+        NAME_PE = phanon_researcher_drone
+        NAME_SE = stellarite_researcher_drone
+        AMOUNT_AE = 40
+        AMOUNT_PE = 60
+        AMOUNT_SE = 120
         UPKEEP = "
 			upkeep = {
+				trigger = {
+					colony = {
+						OR = {
+							aot_tier_delta_trigger = yes
+							aot_tier_alpha_trigger = yes
+						}
+					}
+				}
 				sr_dark_matter = 2
 				acot_sr_dark_energy = 2
 			}
@@ -324,6 +899,12 @@ ae_researcher_drone = {
 				trigger = {
 					owner = {
 						is_hive_empire = yes
+					}
+					colony = {
+						OR = {
+							aot_tier_delta_trigger = yes
+							aot_tier_alpha_trigger = yes
+						}
 					}
 				}
 				minerals = 6
@@ -333,25 +914,103 @@ ae_researcher_drone = {
 					owner = {
 						is_machine_empire = yes
 					}
+					colony = {
+						OR = {
+							aot_tier_delta_trigger = yes
+							aot_tier_alpha_trigger = yes
+						}
+					}
 				}
 				energy = 4
 			}
+			upkeep = {
+				trigger = {
+					colony = {
+						aot_tier_phanon_trigger = yes
+					}
+				}
+				aot_sr_runic_power = 6
+				energy = 4
+			}
+			upkeep = {
+				trigger = {
+					colony = {
+						aot_tier_sigma_trigger = yes
+					}
+				}
+				acot_sr_stellarite = 9
+				energy = 9
+			}
 			"
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_acot_ae_enigmatic_lab
-            icon = acot_researcher
-        }
     }
 }
 
-# Missing alpha mentat drone job fix from acot
-aot_ae_giga_fortress_operator_mentat_drone = {
+# ----------------------------------- Merged mentat jobs (see pop_jobs/soldier_base.txt) ----------------------------------- #
+# The mentat specialist exists on phanon / sigma; the mentat drone on ae / phanon / sigma. The
+# naval_cap_mult and command_limit_add are per-tier constants (not exponent-scaled), so each is
+# gated to its own colony tier as a triggered_country_modifier. The retired per-tier names are
+# inert swap anchors so the swappable_data swap names resolve at load.
+aot_giga_fortress_operator_mentat = {
     inline_script = {
         script = pop_jobs/soldier_base
-        EXPONENT = @ALPHA_EXPONENT
+        CATEGORY = specialist
+    }
+    swappable_data = {
+        default = {
+            condition_string = SPECIALIST_JOB_TRIGGER
+            building_icon = building_phanon_giga_fortress_array
+            icon = acot_giga_fortress_operator_mentat
+        }
+        swap_type = {
+            name = phanon_giga_fortress_operator_mentat
+            desc = job_phanon_giga_fortress_operator_mentat_desc
+            weight = @PHANON_TIER
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                }
+            }
+            building_icon = building_phanon_giga_fortress_array
+            icon = acot_giga_fortress_operator_mentat
+        }
+        swap_type = {
+            name = stellarite_giga_fortress_operator_mentat
+            desc = job_stellarite_giga_fortress_operator_mentat_desc
+            weight = @SIGMA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                }
+            }
+            building_icon = building_stellarite_giga_fortress_array
+            icon = acot_giga_fortress_operator_mentat
+        }
+    }
+    possible = {
+        complex_specialist_job_check_trigger = yes
+    }
+    triggered_country_modifier = {
+        potential = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+        }
+        country_naval_cap_mult = 0.06
+        command_limit_add = 300
+    }
+    triggered_country_modifier = {
+        potential = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+        }
+        country_naval_cap_mult = 0.18
+        command_limit_add = 400
+    }
+}
+aot_giga_fortress_operator_mentat_drone = {
+    inline_script = {
+        script = pop_jobs/soldier_base
         CATEGORY = complex_drone
     }
     swappable_data = {
@@ -360,233 +1019,339 @@ aot_ae_giga_fortress_operator_mentat_drone = {
             building_icon = building_acot_giga_fortress_array
             icon = acot_giga_fortress_operator_mentat
         }
+        swap_type = {
+            name = aot_ae_giga_fortress_operator_mentat_drone
+            desc = job_aot_ae_giga_fortress_operator_mentat_drone_desc
+            weight = @ALPHA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_alpha_trigger = yes
+                }
+            }
+            building_icon = building_acot_giga_fortress_array
+            icon = acot_giga_fortress_operator_mentat
+        }
+        swap_type = {
+            name = phanon_giga_fortress_operator_mentat_drone
+            desc = job_phanon_giga_fortress_operator_mentat_drone_desc
+            weight = @PHANON_TIER
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                }
+            }
+            building_icon = building_phanon_giga_fortress_array
+            icon = acot_giga_fortress_operator_mentat
+        }
+        swap_type = {
+            name = stellarite_giga_fortress_operator_mentat_drone
+            desc = job_stellarite_giga_fortress_operator_mentat_drone_desc
+            weight = @SIGMA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                }
+            }
+            building_icon = building_stellarite_giga_fortress_array
+            icon = acot_giga_fortress_operator_mentat
+        }
     }
-    country_modifier = {
+    triggered_country_modifier = {
+        potential = {
+            colony = {
+                aot_tier_alpha_trigger = yes
+            }
+        }
         country_naval_cap_mult = 0.2
         command_limit_add = 200
+    }
+    triggered_country_modifier = {
+        potential = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+        }
+        country_naval_cap_mult = 0.6
+        command_limit_add = 300
+    }
+    triggered_country_modifier = {
+        potential = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+        }
+        country_naval_cap_mult = 1.8
+        command_limit_add = 400
+    }
+}
+# Inert swap anchor for the ae drone swap name (see part/swap_anchor).
+aot_ae_giga_fortress_operator_mentat_drone = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_acot_giga_fortress_array
+        ICON = acot_giga_fortress_operator_mentat
     }
 }
 
 # ------------------------------------------------------------------------------------------------ #
 #                                       Sigma Governing Jobs                                       #
 # ------------------------------------------------------------------------------------------------ #
-phanon_overlord = {
+# ---------<  Merged governing jobs: one job per role+form, tier identity via tier_swaps  >--------
+# overlord/overseer exist only from the phanon tier: economy + planet modifiers are the phanon
+# baseline (PRODUCTION_PE / *PE) plus a gated step-up to sigma (PRODUCTION_SE / *SE); the
+# alpha/delta gates never read because the family is not owned there (the merged job's PE
+# baseline is the lowest owned tier). See pop_jobs/overlord.txt and pop_jobs/overseer.txt.
+aot_overlord = {
     inline_script = {
         script = pop_jobs/overlord
-        EXPONENT = @PHANON_EXPONENT
         CATEGORY = ruler
-        JOB = phanon_overlord
+        JOB = aot_overlord
         RESOURCE = unity
-        PRODUCTION_AMOUNT = 40
-        UPKEEP = "
+        PRODUCTION_PE = 40
+        PRODUCTION_SE = 80
+        ICON = politician
+        BUILDING_ICON = building_phanon_palace
+        NAME_AE = phanon_overlord
+        NAME_PE = phanon_overlord
+        NAME_SE = stellarite_overlord
+        ICON_SE = politician
+        BUILDING_ICON_SE = building_stellarite_palace
+        UPKEEP_PE = "
 			aot_sr_runic_power = 6
+			"
+        UPKEEP_SE = "
+			acot_sr_stellarite = 8
 			"
         EXTRA_RESOURCES = ""
     }
-    swappable_data = {
-        default = {
-            condition_string = RULER_JOB_TRIGGER
-            building_icon = building_phanon_palace
-            icon = politician
-        }
-    }
 }
-phanon_overseer = {
+aot_overseer = {
     inline_script = {
         script = pop_jobs/overseer
-        EXPONENT = @PHANON_EXPONENT
         CATEGORY = ruler
-        JOB = phanon_overseer
+        JOB = aot_overseer
         RESOURCE = unity
-        PRODUCTION_AMOUNT = 40
-        UPKEEP = "
+        PRODUCTION_PE = 40
+        PRODUCTION_SE = 60
+        ICON = politician
+        BUILDING_ICON = building_phanon_palace
+        NAME_AE = phanon_overseer
+        NAME_PE = phanon_overseer
+        NAME_SE = stellarite_overseer
+        ICON_SE = politician
+        BUILDING_ICON_SE = building_stellarite_palace
+        UPKEEP_PE = "
 			aot_sr_runic_power = 2
+			"
+        UPKEEP_SE = "
+			acot_sr_stellarite = 4
 			"
         EXTRA_PRODUCES = ""
         EXTRA_RESOURCES = ""
     }
-    swappable_data = {
-        default = {
-            condition_string = RULER_JOB_TRIGGER
-            building_icon = building_phanon_palace
-            icon = politician
-        }
-    }
 }
-phanon_overlord_droid = {
+aot_overlord_droid = {
     inline_script = {
         script = pop_jobs/overlord
-        EXPONENT = @PHANON_EXPONENT
         CATEGORY = complex_drone
-        JOB = phanon_overlord_droid
+        JOB = aot_overlord_droid
         RESOURCE = unity
-        PRODUCTION_AMOUNT = 40
-        UPKEEP = "
+        PRODUCTION_PE = 40
+        PRODUCTION_SE = 80
+        ICON = coordinator
+        BUILDING_ICON = building_phanon_control_center
+        NAME_AE = phanon_overlord_droid
+        NAME_PE = phanon_overlord_droid
+        NAME_SE = stellarite_overlord_droid
+        ICON_SE = coordinator
+        BUILDING_ICON_SE = building_stellarite_control_center
+        UPKEEP_PE = "
 			aot_sr_runic_power = 6
+			"
+        UPKEEP_SE = "
+			acot_sr_stellarite = 8
 			"
         EXTRA_RESOURCES = ""
     }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_phanon_control_center
-            icon = coordinator
-        }
-    }
 }
-phanon_overseer_droid = {
+aot_overseer_droid = {
     inline_script = {
         script = pop_jobs/overseer
-        EXPONENT = @PHANON_EXPONENT
         CATEGORY = complex_drone
-        JOB = phanon_overseer_droid
+        JOB = aot_overseer_droid
         RESOURCE = unity
-        PRODUCTION_AMOUNT = 40
-        UPKEEP = "
+        PRODUCTION_PE = 40
+        PRODUCTION_SE = 60
+        ICON = coordinator
+        BUILDING_ICON = building_phanon_control_center
+        NAME_AE = phanon_overseer_droid
+        NAME_PE = phanon_overseer_droid
+        NAME_SE = stellarite_overseer_droid
+        ICON_SE = coordinator
+        BUILDING_ICON_SE = building_stellarite_control_center
+        UPKEEP_PE = "
 			aot_sr_runic_power = 2
+			"
+        UPKEEP_SE = "
+			aot_sr_runic_power = 6
 			"
         EXTRA_PRODUCES = ""
         EXTRA_RESOURCES = ""
     }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_phanon_control_center
-            icon = coordinator
-        }
-    }
 }
-phanon_overlord_drone = {
+aot_overlord_drone = {
     inline_script = {
         script = pop_jobs/overlord
-        EXPONENT = @PHANON_EXPONENT
         CATEGORY = complex_drone
-        JOB = phanon_overlord_drone
+        JOB = aot_overlord_drone
         RESOURCE = unity
-        PRODUCTION_AMOUNT = 40
-        UPKEEP = "
+        PRODUCTION_PE = 40
+        PRODUCTION_SE = 80
+        ICON = coordinator
+        BUILDING_ICON = building_phanon_hive_cluster
+        NAME_AE = phanon_overlord_drone
+        NAME_PE = phanon_overlord_drone
+        NAME_SE = stellarite_overlord_drone
+        ICON_SE = coordinator
+        BUILDING_ICON_SE = building_stellarite_hive_cluster
+        UPKEEP_PE = "
 			aot_sr_runic_power = 6
+			"
+        UPKEEP_SE = "
+			acot_sr_stellarite = 8
 			"
         EXTRA_RESOURCES = ""
     }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_phanon_hive_cluster
-            icon = coordinator
-        }
-    }
 }
-phanon_overseer_drone = {
+aot_overseer_drone = {
     inline_script = {
         script = pop_jobs/overseer
-        EXPONENT = @PHANON_EXPONENT
         CATEGORY = complex_drone
-        JOB = phanon_overseer_drone
+        JOB = aot_overseer_drone
         RESOURCE = unity
-        PRODUCTION_AMOUNT = 40
-        UPKEEP = "
+        PRODUCTION_PE = 40
+        PRODUCTION_SE = 60
+        ICON = coordinator
+        BUILDING_ICON = building_phanon_hive_cluster
+        NAME_AE = phanon_overseer_drone
+        NAME_PE = phanon_overseer_drone
+        NAME_SE = stellarite_overseer_drone
+        ICON_SE = coordinator
+        BUILDING_ICON_SE = building_stellarite_hive_cluster
+        UPKEEP_PE = "
 			aot_sr_runic_power = 2
+			"
+        UPKEEP_SE = "
+			acot_sr_stellarite = 6
 			"
         EXTRA_PRODUCES = ""
         EXTRA_RESOURCES = ""
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_phanon_hive_cluster
-            icon = coordinator
-        }
     }
 }
 
 # ------------------------------------------------------------------------------------------------ #
 #                                           Creator Jobs                                           #
 # ------------------------------------------------------------------------------------------------ #
-phanon_apothecary = {
+aot_apothecary = {
     inline_script = {
         script = pop_jobs/apothecary
-        EXPONENT = @PHANON_EXPONENT
         CATEGORY = specialist
-        UPKEEP = "
+        ICON = healthcare
+        BUILDING_ICON = building_phanon_hospital
+        UPKEEP_PE = "
 			consumer_goods = 3
 			aot_sr_runic_power = 3
 			"
-    }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_phanon_hospital
-            icon = healthcare
-        }
+        UPKEEP_SE = "
+			consumer_goods = 9
+			acot_sr_stellarite = 9
+			"
     }
 }
-phanon_broodmother = {
+aot_broodmother = {
     inline_script = {
         script = pop_jobs/broodmother
-        EXPONENT = @PHANON_EXPONENT
         CATEGORY = complex_drone
-        UPKEEP = "
+        UPKEEP_PE = "
 			energy = 3
 			aot_sr_runic_power = 3
 			"
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_phanon_hive_pool
-            icon = spawning_drone
-        }
+        UPKEEP_SE = "
+			energy = 9
+			acot_sr_stellarite = 9
+			"
     }
 }
-phanon_roboman = {
+aot_roboman = {
     inline_script = {
         script = pop_jobs/robo
-        EXPONENT = @PHANON_EXPONENT
         CATEGORY = specialist
-        UPKEEP = "
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        ICON = acot_roboman
+        BUILDING_ICON = building_phanon_super_assembly
+        NAME_AE = phanon_roboman
+        NAME_PE = phanon_roboman
+        NAME_SE = stellarite_roboman
+        ICON_SE = acot_roboman
+        BUILDING_ICON_SE = building_stellarite_super_assembly
+        UPKEEP_PE = "
 			aot_sr_runic_power = 3
 			"
-    }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_phanon_super_assembly
-            icon = acot_roboman
-        }
+        UPKEEP_SE = "
+			acot_sr_stellarite = 15
+			"
     }
 }
-phanon_robodrone = {
+aot_robodrone = {
     inline_script = {
         script = pop_jobs/robo
-        EXPONENT = @PHANON_EXPONENT
         CATEGORY = complex_drone
-        UPKEEP = "
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        ICON = acot_robodrone
+        BUILDING_ICON = building_phanon_super_assembly
+        NAME_AE = phanon_robodrone
+        NAME_PE = phanon_robodrone
+        NAME_SE = stellarite_robodrone
+        ICON_SE = acot_robodrone
+        BUILDING_ICON_SE = building_stellarite_super_assembly
+        UPKEEP_PE = "
 			aot_sr_runic_power = 3
 			"
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_phanon_super_assembly
-            icon = acot_robodrone
-        }
+        UPKEEP_SE = "
+			acot_sr_stellarite = 15
+			"
     }
 }
 
 # ------------------------------------------------------------------------------------------------ #
 #                                       Phanon Civilian Jobs                                       #
 # ------------------------------------------------------------------------------------------------ #
-phanon_transmute_man = {
+# Merged transmuter (aot_transmute_man): one fillable job on the phanon / sigma tiers.
+# Economy lives in pop_jobs/transmute.txt (phanon baseline + gated sigma step; per-tier upkeep).
+# The possible gate keeps it off delta/ae; the retired per-tier names are inert swap anchors.
+aot_transmute_man = {
     inline_script = {
         script = pop_jobs/transmute
-        EXPONENT = @PHANON_EXPONENT
         CATEGORY = specialist
-        JOB = phanon_transmute_man
+        JOB = aot_transmute_man
         RESOURCE = rare_crystals
-        UPKEEP = "
+        UPKEEP_PE = "
 			aot_sr_runic_power = 1
 			"
+        UPKEEP_SE = "
+			acot_sr_stellarite = 2
+			"
+    }
+    possible = {
+        complex_specialist_job_check_trigger = yes
+        colony = {
+            OR = {
+                aot_tier_phanon_trigger = yes
+                aot_tier_sigma_trigger = yes
+            }
+        }
     }
     swappable_data = {
         default = {
@@ -594,71 +1359,165 @@ phanon_transmute_man = {
             building_icon = building_phanon_transmutor
             icon = phanon_alloyman
         }
+        swap_type = {
+            name = phanon_transmute_man
+            desc = job_phanon_transmute_man_desc
+            weight = @PHANON_TIER
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                }
+            }
+            building_icon = building_phanon_transmutor
+            icon = phanon_alloyman
+        }
+        swap_type = {
+            name = stellarite_transmute_man
+            desc = job_stellarite_transmute_man_desc
+            weight = @SIGMA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                }
+            }
+            building_icon = building_stellarite_transmutor
+            icon = stellarite_alloyman
+        }
+    }
+}
+aot_transmute_drone = {
+    inline_script = {
+        script = pop_jobs/transmute
+        CATEGORY = complex_drone
+        JOB = aot_transmute_drone
+        RESOURCE = rare_crystals
+        UPKEEP_PE = "
+			aot_sr_runic_power = 1
+			"
+        UPKEEP_SE = "
+			acot_sr_stellarite = 2
+			"
+    }
+    possible = {
+        can_think = yes
+        colony = {
+            OR = {
+                aot_tier_phanon_trigger = yes
+                aot_tier_sigma_trigger = yes
+            }
+        }
+    }
+    swappable_data = {
+        default = {
+            condition_string = DRONE_JOB_TRIGGER
+            building_icon = building_phanon_transmutor
+            icon = phanon_alloyman
+        }
+        swap_type = {
+            name = phanon_transmute_drone
+            desc = job_phanon_transmute_drone_desc
+            weight = @PHANON_TIER
+            trigger = {
+                colony = {
+                    aot_tier_phanon_trigger = yes
+                }
+            }
+            building_icon = building_phanon_transmutor
+            icon = phanon_alloyman
+        }
+        swap_type = {
+            name = stellarite_transmute_drone
+            desc = job_stellarite_transmute_drone_desc
+            weight = @SIGMA_TIER
+            trigger = {
+                colony = {
+                    aot_tier_sigma_trigger = yes
+                }
+            }
+            building_icon = building_stellarite_transmutor
+            icon = stellarite_alloyman
+        }
+    }
+}
+# Inert swap anchors (see part/swap_anchor): resolve the phanon swap names above.
+phanon_transmute_man = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = specialist
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_transmutor
+        ICON = phanon_alloyman
     }
 }
 phanon_transmute_drone = {
     inline_script = {
-        script = pop_jobs/transmute
-        EXPONENT = @PHANON_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-        JOB = phanon_transmute_man
-        RESOURCE = rare_crystals
-        UPKEEP = "
-			aot_sr_runic_power = 1
-			"
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_phanon_transmutor
-            icon = phanon_alloyman
-        }
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_transmutor
+        ICON = phanon_alloyman
     }
 }
-phanon_entertainer = {
+aot_entertainer = {
     inline_script = {
-        script = pop_jobs/simple_jobs_base
-        EXPONENT = @PHANON_EXPONENT
+        script = pop_jobs/simple_jobs_tier
         CATEGORY = specialist
         JOB_CATEGORY = planet_entertainers
-        JOB = phanon_entertainer
+        JOB = aot_entertainer
         RESOURCE = unity
-        AMOUNT = 60
-        UPKEEP = "
+        RES = unity
+        P0 = 240
+        P1 = 240
+        P2 = 240
+        P3 = 800
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        ICON = acot_entertainer
+        BUILDING_ICON = building_phanon_mansion
+        NAME_AE = phanon_entertainer
+        NAME_PE = phanon_entertainer
+        NAME_SE = stellarite_entertainer
+        ICON_SE = acot_entertainer
+        BUILDING_ICON_SE = building_stellarite_mansion
+        UPKEEP_PE = "
 			aot_sr_runic_power = 6
 			consumer_goods = 6
 			"
-        EXTRA_RESOURCES = ""
-    }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_phanon_mansion
-            icon = acot_entertainer
-        }
-    }
-}
-phanon_entertainer_drone = {
-    inline_script = {
-        script = pop_jobs/simple_jobs_base
-        EXPONENT = @PHANON_EXPONENT
-        CATEGORY = complex_drone
-        JOB_CATEGORY = planet_entertainers
-        JOB = phanon_entertainer_drone
-        RESOURCE = unity
-        AMOUNT = 60
-        UPKEEP = "
-			aot_sr_runic_power = 6
-			energy = 6
+        UPKEEP_SE = "
+			acot_sr_stellarite = 9
+			consumer_goods = 9
 			"
         EXTRA_RESOURCES = ""
     }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_phanon_mansion
-            icon = acot_entertainer
-        }
+}
+aot_entertainer_drone = {
+    inline_script = {
+        script = pop_jobs/simple_jobs_tier
+        CATEGORY = complex_drone
+        JOB_CATEGORY = planet_entertainers
+        JOB = aot_entertainer_drone
+        RESOURCE = unity
+        RES = unity
+        P0 = 240
+        P1 = 240
+        P2 = 240
+        P3 = 800
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        ICON = acot_entertainer
+        BUILDING_ICON = building_phanon_mansion
+        NAME_AE = phanon_entertainer_drone
+        NAME_PE = phanon_entertainer_drone
+        NAME_SE = stellarite_entertainer_drone
+        ICON_SE = acot_entertainer
+        BUILDING_ICON_SE = building_stellarite_mansion
+        UPKEEP_PE = "
+			aot_sr_runic_power = 6
+			energy = 6
+			"
+        UPKEEP_SE = "
+			acot_sr_stellarite = 9
+			energy = 9
+			"
+        EXTRA_RESOURCES = ""
     }
 }
 
@@ -667,291 +1526,174 @@ phanon_entertainer_drone = {
 # ------------------------------------------------------------------------------------------------ #
 phanon_enforcer = {
     inline_script = {
-        script = pop_jobs/enforcer
-        EXPONENT = @PHANON_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-    }
-    swappable_data = {
-        default = {
-            condition_string = SOLDIER_JOB_TRIGGER
-            building_icon = building_phanon_stronghold
-        }
+        CONDITION_STRING = SOLDIER_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_stronghold
+        ICON = phanon_enforcer
     }
 }
 phanon_enforcer_drone = {
     inline_script = {
-        script = pop_jobs/enforcer
-        EXPONENT = @PHANON_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_phanon_stronghold
-            icon = phanon_enforcer
-        }
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_stronghold
+        ICON = phanon_enforcer
     }
 }
 phanon_soldier = {
     inline_script = {
-        script = pop_jobs/soldier_base
-        EXPONENT = @PHANON_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = worker
-    }
-    swappable_data = {
-        default = {
-            condition_string = SOLDIER_JOB_TRIGGER
-            building_icon = building_phanon_stronghold
-            icon = phanon_enforcer
-        }
-    }
-    possible = {
-        soldier_job_check_trigger = yes
-        owner = {
-            is_gestalt = no
-        }
-    }
-    resources = {
-        category = planet_soldiers
-        produces = {
-            unity = 0.75
-        }
-        produces = {
-            trigger = {
-                colony = {
-                    is_planet_class = pc_dark_fractured
-                }
-            }
-            unity = 0.75
-        }
-        upkeep = {
-            trigger = {
-                colony = {
-                    NOT = {
-                        is_planet_class = pc_dark_fractured
-                    }
-                }
-            }
-            aot_sr_runic_power = 2
-        }
+        CONDITION_STRING = SOLDIER_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_stronghold
+        ICON = phanon_enforcer
     }
 }
 phanon_soldier_drone = {
     inline_script = {
-        script = pop_jobs/soldier_base
-        EXPONENT = @PHANON_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = simple_drone
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_phanon_stronghold
-            icon = phanon_enforcer
-        }
-    }
-    possible = {
-        can_think = yes
-    }
-    resources = {
-        category = planet_soldiers
-        produces = {
-            unity = 0.75
-        }
-        produces = {
-            trigger = {
-                colony = {
-                    is_planet_class = pc_dark_fractured
-                }
-            }
-            unity = 0.75
-        }
-        upkeep = {
-            aot_sr_runic_power = 2
-        }
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_stronghold
+        ICON = phanon_enforcer
     }
 }
 phanon_giga_fortress_operator = {
     inline_script = {
-        script = pop_jobs/soldier_base
-        EXPONENT = @PHANON_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-    }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_phanon_giga_fortress
-            icon = acot_giga_fortress_operator
-        }
-    }
-    possible = {
-        complex_specialist_job_check_trigger = yes
-    }
-    country_modifier = {
-        country_naval_cap_add = 600
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_giga_fortress
+        ICON = acot_giga_fortress_operator
     }
 }
 phanon_giga_fortress_operator_drone = {
     inline_script = {
-        script = pop_jobs/soldier_base
-        EXPONENT = @PHANON_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_phanon_giga_fortress
-            icon = acot_giga_fortress_operator
-        }
-    }
-    country_modifier = {
-        country_naval_cap_add = 600
-    }
-    triggered_planet_modifier = {
-        potential = {
-            colony = {
-                OR = {
-                    has_modifier = compliance_protocols
-                    has_modifier = hunter_killer_drones
-                }
-            }
-        }
-        modifier = {
-            planet_stability_add = 60
-        }
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_giga_fortress
+        ICON = acot_giga_fortress_operator
     }
 }
 phanon_giga_fortress_operator_mentat = {
     inline_script = {
-        script = pop_jobs/soldier_base
-        EXPONENT = @PHANON_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-    }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_phanon_giga_fortress_array
-            icon = acot_giga_fortress_operator_mentat
-        }
-    }
-    possible = {
-        complex_specialist_job_check_trigger = yes
-    }
-    country_modifier = {
-        country_naval_cap_mult = 0.06
-        command_limit_add = 300
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_giga_fortress_array
+        ICON = acot_giga_fortress_operator_mentat
     }
 }
 phanon_giga_fortress_operator_mentat_drone = {
     inline_script = {
-        script = pop_jobs/soldier_base
-        EXPONENT = @PHANON_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_phanon_giga_fortress_array
-            icon = acot_giga_fortress_operator_mentat
-        }
-    }
-    country_modifier = {
-        country_naval_cap_mult = 0.6
-        command_limit_add = 300
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_giga_fortress_array
+        ICON = acot_giga_fortress_operator_mentat
     }
 }
 
 # ------------------------------------------------------------------------------------------------ #
 #									 Stellarite Research Jobs									 #
 # ------------------------------------------------------------------------------------------------ #
+# Swap anchors for the researcher family: the merged aot_researcher renames to these
+# per-tier keys on the matching colony (a swap name must resolve to a job key at load).
+ae_researcher = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = specialist
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_acot_ae_enigmatic_lab
+        ICON = acot_researcher
+    }
+}
 phanon_researcher = {
     inline_script = {
-        script = pop_jobs/researcher
-        EXPONENT = @PHANON_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-        JOB = phanon_researcher
-        RESOURCE = physics_research
-        AMOUNT = 60
-        UPKEEP = "
-			upkeep = {
-				aot_sr_runic_power = 6
-				consumer_goods = 4
-			}
-			"
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_enigmatic_lab
+        ICON = acot_researcher
     }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_phanon_enigmatic_lab
-            icon = acot_researcher
-        }
+}
+stellarite_researcher = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = specialist
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_enigmatic_lab
+        ICON = acot_researcher
+    }
+}
+ae_researcher_drone = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_acot_ae_enigmatic_lab
+        ICON = acot_researcher
     }
 }
 phanon_researcher_drone = {
     inline_script = {
-        script = pop_jobs/researcher
-        EXPONENT = @PHANON_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-        JOB = phanon_researcher_drone
-        RESOURCE = physics_research
-        AMOUNT = 60
-        UPKEEP = "
-			upkeep = {
-				aot_sr_runic_power = 6
-				energy = 4
-			}
-			"
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_phanon_enigmatic_lab
-            icon = acot_researcher
-        }
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_enigmatic_lab
+        ICON = acot_researcher
     }
 }
-phanon_priest = {
+stellarite_researcher_drone = {
     inline_script = {
-        script = pop_jobs/simple_jobs_base
-        EXPONENT = @PHANON_EXPONENT
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_enigmatic_lab
+        ICON = acot_researcher
+    }
+}
+aot_priest = {
+    inline_script = {
+        script = pop_jobs/simple_jobs_tier
         CATEGORY = specialist
         JOB_CATEGORY = planet_aid_workers
-        JOB = phanon_priest
+        JOB = aot_priest
         RESOURCE = unity
-        AMOUNT = 60
-        UPKEEP = "
+        RES = unity
+        P0 = 240
+        P1 = 240
+        P2 = 240
+        P3 = 480
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        ICON = acot_priest
+        BUILDING_ICON = building_phanon_empyrean_shrine
+        NAME_AE = phanon_priest
+        NAME_PE = phanon_priest
+        NAME_SE = stellarite_priest
+        ICON_SE = acot_priest
+        BUILDING_ICON_SE = building_stellarite_empyrean_shrine
+        UPKEEP_PE = "
 			consumer_goods = 3
 			aot_sr_runic_power = 4
 			"
+        UPKEEP_SE = "
+			consumer_goods = 9
+			acot_sr_stellarite = 9
+			"
         EXTRA_RESOURCES = ""
-    }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_phanon_empyrean_shrine
-            icon = acot_priest
-        }
     }
 }
 phanon_bureaucrat = {
     inline_script = {
-        script = pop_jobs/bureaucrat
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-        RESOURCE = unity
-        JOB = dm_bureaucrat
-        EXPONENT = @PHANON_EXPONENT
-        PRODUCES = "
-			unity = 50
-			"
-        UPKEEP = "
-			aot_sr_runic_power = 8
-			"
-    }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_phanon_bureaucratic
-            icon = phanon_bureaucrat
-        }
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_bureaucratic
+        ICON = phanon_bureaucrat
     }
 }
 
@@ -1024,207 +1766,192 @@ phanon_dimension_folderdrone = {
 # ------------------------------------------------------------------------------------------------ #
 #									   Sigma Governing Jobs									   #
 # ------------------------------------------------------------------------------------------------ #
+# ---------<  Inert swap anchors: the retired tier keys stay loadable as swap identities.  >-------
+# tier_swaps renames the merged job to phanon_* / stellarite_* on those colonies, and a swap name
+# must resolve to a job key at load (like common/pop_jobs/99_swap_jobs.txt). part/swap_anchor keeps
+# each key unfillable (`possible = { always = no }`) with no economy of its own.
+phanon_overlord = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = ruler
+        CONDITION_STRING = RULER_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_palace
+        ICON = politician
+    }
+}
 stellarite_overlord = {
     inline_script = {
-        script = pop_jobs/overlord
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = ruler
-        JOB = stellarite_overlord
-        RESOURCE = unity
-        PRODUCTION_AMOUNT = 80
-        UPKEEP = "
-			acot_sr_stellarite = 8
-			"
-        EXTRA_RESOURCES = ""
+        CONDITION_STRING = RULER_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_palace
+        ICON = politician
     }
-    swappable_data = {
-        default = {
-            condition_string = RULER_JOB_TRIGGER
-            building_icon = building_stellarite_palace
-            icon = politician
-        }
+}
+phanon_overseer = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = ruler
+        CONDITION_STRING = RULER_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_palace
+        ICON = politician
     }
 }
 stellarite_overseer = {
     inline_script = {
-        script = pop_jobs/overseer
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = ruler
-        JOB = stellarite_overseer
-        RESOURCE = unity
-        PRODUCTION_AMOUNT = 60
-        UPKEEP = "
-			acot_sr_stellarite = 4
-			"
-        EXTRA_PRODUCES = ""
-        EXTRA_RESOURCES = ""
+        CONDITION_STRING = RULER_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_palace
+        ICON = politician
     }
-    swappable_data = {
-        default = {
-            condition_string = RULER_JOB_TRIGGER
-            building_icon = building_stellarite_palace
-            icon = politician
-        }
+}
+phanon_overlord_droid = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_control_center
+        ICON = coordinator
     }
 }
 stellarite_overlord_droid = {
     inline_script = {
-        script = pop_jobs/overlord
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-        JOB = stellarite_overlord_droid
-        RESOURCE = unity
-        PRODUCTION_AMOUNT = 80
-        UPKEEP = "
-			acot_sr_stellarite = 8
-			"
-        EXTRA_RESOURCES = ""
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_control_center
+        ICON = coordinator
     }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_stellarite_control_center
-            icon = coordinator
-        }
+}
+phanon_overseer_droid = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_control_center
+        ICON = coordinator
     }
 }
 stellarite_overseer_droid = {
     inline_script = {
-        script = pop_jobs/overseer
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-        JOB = stellarite_overseer_droid
-        RESOURCE = unity
-        PRODUCTION_AMOUNT = 60
-        UPKEEP = "
-			aot_sr_runic_power = 6
-			"
-        EXTRA_PRODUCES = ""
-        EXTRA_RESOURCES = ""
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_control_center
+        ICON = coordinator
     }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_stellarite_control_center
-            icon = coordinator
-        }
+}
+phanon_overlord_drone = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_hive_cluster
+        ICON = coordinator
     }
 }
 stellarite_overlord_drone = {
     inline_script = {
-        script = pop_jobs/overlord
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-        JOB = stellarite_overlord_drone
-        RESOURCE = unity
-        PRODUCTION_AMOUNT = 80
-        UPKEEP = "
-			acot_sr_stellarite = 8
-			"
-        EXTRA_RESOURCES = ""
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_hive_cluster
+        ICON = coordinator
     }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_stellarite_hive_cluster
-            icon = coordinator
-        }
+}
+phanon_overseer_drone = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_hive_cluster
+        ICON = coordinator
     }
 }
 stellarite_overseer_drone = {
     inline_script = {
-        script = pop_jobs/overseer
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-        JOB = phanon_overseer_drone
-        RESOURCE = unity
-        PRODUCTION_AMOUNT = 60
-        UPKEEP = "
-			acot_sr_stellarite = 6
-			"
-        EXTRA_PRODUCES = ""
-        EXTRA_RESOURCES = ""
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_stellarite_hive_cluster
-            icon = coordinator
-        }
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_hive_cluster
+        ICON = coordinator
     }
 }
 
 # ------------------------------------------------------------------------------------------------ #
 #										Sigma Creator Jobs										#
 # ------------------------------------------------------------------------------------------------ #
+phanon_apothecary = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = specialist
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_hospital
+        ICON = healthcare
+    }
+}
 stellarite_apothecary = {
     inline_script = {
-        script = pop_jobs/apothecary
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-        UPKEEP = "
-			consumer_goods = 9
-			acot_sr_stellarite = 9
-			"
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_hospital
+        ICON = healthcare
     }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_stellarite_hospital
-            icon = healthcare
-        }
+}
+phanon_broodmother = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_hive_pool
+        ICON = spawning_drone
     }
 }
 stellarite_broodmother = {
     inline_script = {
-        script = pop_jobs/broodmother
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-        UPKEEP = "
-            energy = 9
-			acot_sr_stellarite = 9
-			"
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_hive_pool
+        ICON = spawning_drone
     }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_stellarite_hive_pool
-            icon = spawning_drone
-        }
+}
+phanon_roboman = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = specialist
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_super_assembly
+        ICON = acot_roboman
     }
 }
 stellarite_roboman = {
     inline_script = {
-        script = pop_jobs/robo
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-        UPKEEP = "
-			acot_sr_stellarite = 15
-			"
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_super_assembly
+        ICON = acot_roboman
     }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_stellarite_super_assembly
-            icon = acot_roboman
-        }
+}
+phanon_robodrone = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_super_assembly
+        ICON = acot_robodrone
     }
 }
 stellarite_robodrone = {
     inline_script = {
-        script = pop_jobs/robo
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-        UPKEEP = "
-			acot_sr_stellarite = 15
-			"
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_stellarite_super_assembly
-            icon = acot_robodrone
-        }
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_super_assembly
+        ICON = acot_robodrone
     }
 }
 
@@ -1233,86 +1960,56 @@ stellarite_robodrone = {
 # ------------------------------------------------------------------------------------------------ #
 stellarite_transmute_man = {
     inline_script = {
-        script = pop_jobs/transmute
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-        JOB = stellarite_transmute_man
-        RESOURCE = rare_crystals
-        UPKEEP = "
-			acot_sr_stellarite = 2
-			"
-    }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_stellarite_transmutor
-            icon = stellarite_alloyman
-        }
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_transmutor
+        ICON = stellarite_alloyman
     }
 }
 stellarite_transmute_drone = {
     inline_script = {
-        script = pop_jobs/transmute
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-        JOB = stellarite_transmute_drone
-        RESOURCE = rare_crystals
-        UPKEEP = "
-			acot_sr_stellarite = 2
-			"
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_transmutor
+        ICON = stellarite_alloyman
     }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_stellarite_transmutor
-            icon = stellarite_alloyman
-        }
+}
+phanon_entertainer = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = specialist
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_mansion
+        ICON = acot_entertainer
     }
 }
 stellarite_entertainer = {
     inline_script = {
-        script = pop_jobs/simple_jobs_base
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-        JOB_CATEGORY = planet_entertainers
-        JOB = stellarite_entertainer
-        RESOURCE = unity
-        AMOUNT = 100
-        UPKEEP = "
-			acot_sr_stellarite = 9
-			consumer_goods = 9
-			"
-        EXTRA_RESOURCES = ""
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_mansion
+        ICON = acot_entertainer
     }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_stellarite_mansion
-            icon = acot_entertainer
-        }
+}
+phanon_entertainer_drone = {
+    inline_script = {
+        script = pop_jobs/part/swap_anchor
+        CATEGORY = complex_drone
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_mansion
+        ICON = acot_entertainer
     }
 }
 stellarite_entertainer_drone = {
     inline_script = {
-        script = pop_jobs/simple_jobs_base
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-        JOB_CATEGORY = planet_entertainers
-        JOB = stellarite_entertainer_drone
-        RESOURCE = unity
-        AMOUNT = 100
-        UPKEEP = "
-			acot_sr_stellarite = 9
-			energy = 9
-			"
-        EXTRA_RESOURCES = ""
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_stellarite_mansion
-            icon = acot_entertainer
-        }
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_mansion
+        ICON = acot_entertainer
     }
 }
 
@@ -1321,298 +2018,113 @@ stellarite_entertainer_drone = {
 # ------------------------------------------------------------------------------------------------ #
 stellarite_enforcer = {
     inline_script = {
-        script = pop_jobs/enforcer
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-    }
-    swappable_data = {
-        default = {
-            condition_string = SOLDIER_JOB_TRIGGER
-            building_icon = building_stellarite_stronghold
-        }
+        CONDITION_STRING = SOLDIER_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_stronghold
+        ICON = stellarite_enforcer
     }
 }
 stellarite_enforcer_drone = {
     inline_script = {
-        script = pop_jobs/enforcer
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_stellarite_stronghold
-            icon = stellarite_enforcer
-        }
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_stronghold
+        ICON = stellarite_enforcer
     }
 }
+# Swap anchor for aot_soldier's sigma swap (see part/swap_anchor): resolves the swap name at
+# load; never fillable (its economy lives in the merged aot_soldier gated blocks).
 stellarite_soldier = {
     inline_script = {
-        script = pop_jobs/soldier_base
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = worker
-    }
-    swappable_data = {
-        default = {
-            condition_string = SOLDIER_JOB_TRIGGER
-            building_icon = building_stellarite_stronghold
-            icon = stellarite_enforcer
-        }
-    }
-    possible = {
-        soldier_job_check_trigger = yes
-        owner = {
-            is_gestalt = no
-        }
-    }
-    country_modifier = {
-        country_naval_cap_add = 36        # Built-in sum from ground defense planning then x2 it
-    }
-    resources = {
-        category = planet_soldiers
-        produces = {
-            unity = 1.5
-        }
-        produces = {
-            trigger = {
-                colony = {
-                    is_planet_class = pc_dark_fractured
-                }
-            }
-            unity = 1.5
-        }
-        upkeep = {
-            trigger = {
-                colony = {
-                    NOT = {
-                        is_planet_class = pc_dark_fractured
-                    }
-                }
-            }
-            acot_sr_stellarite = 4
-        }
+        CONDITION_STRING = SOLDIER_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_stronghold
+        ICON = stellarite_enforcer
     }
 }
+# Swap anchor for aot_soldier_drone's sigma swap (never fillable).
 stellarite_soldier_drone = {
     inline_script = {
-        script = pop_jobs/soldier_base
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = simple_drone
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_stellarite_stronghold
-            icon = stellarite_enforcer
-        }
-    }
-    possible = {
-        can_think = yes
-    }
-    country_modifier = {
-        country_naval_cap_add = 36
-    }
-    resources = {
-        category = planet_soldiers
-        produces = {
-            unity = 1.5
-        }
-        produces = {
-            trigger = {
-                colony = {
-                    is_planet_class = pc_dark_fractured
-                }
-            }
-            unity = 1.5
-        }
-        upkeep = {
-            acot_sr_stellarite = 4
-        }
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_stronghold
+        ICON = stellarite_enforcer
     }
 }
+# Swap anchor for aot_giga_fortress_operator's sigma swap (never fillable; sigma naval cap 1200
+# and complex_specialist gating live in the merged def's gated blocks).
 stellarite_giga_fortress_operator = {
     inline_script = {
-        script = pop_jobs/soldier_base
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-    }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_stellarite_giga_fortress
-            icon = acot_giga_fortress_operator
-        }
-    }
-    possible_precalc = can_fill_specialist_job
-    possible = {
-        complex_specialist_job_check_trigger = yes
-    }
-    country_modifier = {
-        country_naval_cap_add = 1200
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_giga_fortress
+        ICON = acot_giga_fortress_operator
     }
 }
+# Swap anchor for aot_giga_fortress_operator_drone's sigma swap (never fillable; the sigma naval
+# cap 1200 and the compliance/hunter-killer stability 120 gated blocks live in the merged def).
 stellarite_giga_fortress_operator_drone = {
     inline_script = {
-        script = pop_jobs/soldier_base
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_stellarite_giga_fortress
-            icon = acot_giga_fortress_operator
-        }
-    }
-    country_modifier = {
-        country_naval_cap_add = 1200
-    }
-    triggered_planet_modifier = {
-        potential = {
-            colony = {
-                OR = {
-                    has_modifier = compliance_protocols
-                    has_modifier = hunter_killer_drones
-                }
-            }
-        }
-        modifier = {
-            planet_stability_add = 120
-        }
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_giga_fortress
+        ICON = acot_giga_fortress_operator
     }
 }
 stellarite_giga_fortress_operator_mentat = {
     inline_script = {
-        script = pop_jobs/soldier_base
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-    }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_stellarite_giga_fortress_array
-            icon = acot_giga_fortress_operator_mentat
-        }
-    }
-    possible = {
-        complex_specialist_job_check_trigger = yes
-    }
-    country_modifier = {
-        country_naval_cap_mult = 0.18
-        command_limit_add = 400
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_giga_fortress_array
+        ICON = acot_giga_fortress_operator_mentat
     }
 }
 stellarite_giga_fortress_operator_mentat_drone = {
     inline_script = {
-        script = pop_jobs/soldier_base
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = complex_drone
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_stellarite_giga_fortress_array
-            icon = acot_giga_fortress_operator_mentat
-        }
-    }
-    country_modifier = {
-        country_naval_cap_mult = 1.8
-        command_limit_add = 400
+        CONDITION_STRING = DRONE_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_giga_fortress_array
+        ICON = acot_giga_fortress_operator_mentat
     }
 }
 
 # ------------------------------------------------------------------------------------------------ #
 #										Sigma Research Jobs									   #
 # ------------------------------------------------------------------------------------------------ #
-stellarite_researcher = {
+# (stellarite_researcher / stellarite_researcher_drone now exist only as swap anchors above.)
+phanon_priest = {
     inline_script = {
-        script = pop_jobs/researcher
-        EXPONENT = @SIGMA_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-        JOB = stellarite_researcher
-        RESOURCE = physics_research
-        AMOUNT = 120
-        UPKEEP = "
-			upkeep = {
-				acot_sr_stellarite = 9
-				consumer_goods = 9
-			}
-			"
-    }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_stellarite_enigmatic_lab
-            icon = acot_researcher
-        }
-    }
-}
-stellarite_researcher_drone = {
-    inline_script = {
-        script = pop_jobs/researcher
-        EXPONENT = @SIGMA_EXPONENT
-        CATEGORY = complex_drone
-        JOB = phanon_researcher_drone
-        RESOURCE = physics_research
-        AMOUNT = 60
-        UPKEEP = "
-			upkeep = {
-				acot_sr_stellarite = 9
-				energy = 9
-			}
-			"
-    }
-    swappable_data = {
-        default = {
-            condition_string = DRONE_JOB_TRIGGER
-            building_icon = building_stellarite_enigmatic_lab
-            icon = acot_researcher
-        }
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_phanon_empyrean_shrine
+        ICON = acot_priest
     }
 }
 stellarite_priest = {
     inline_script = {
-        script = pop_jobs/simple_jobs_base
-        EXPONENT = @PHANON_EXPONENT
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-        JOB_CATEGORY = planet_aid_workers
-        JOB = stellarite_priest
-        RESOURCE = unity
-        AMOUNT = 120
-        UPKEEP = "
-			consumer_goods = 9
-			acot_sr_stellarite = 9
-			"
-        EXTRA_RESOURCES = ""
-    }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_stellarite_empyrean_shrine
-            icon = acot_priest
-        }
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_empyrean_shrine
+        ICON = acot_priest
     }
 }
 stellarite_bureaucrat = {
     inline_script = {
-        script = pop_jobs/bureaucrat
+        script = pop_jobs/part/swap_anchor
         CATEGORY = specialist
-        RESOURCE = unity
-        JOB = dm_bureaucrat
-        EXPONENT = @SIGMA_EXPONENT
-        PRODUCES = "
-			unity = 100
-			"
-        UPKEEP = "
-			acot_sr_stellarite = 12
-			"
-    }
-    swappable_data = {
-        default = {
-            condition_string = SPECIALIST_JOB_TRIGGER
-            building_icon = building_stellarite_bureaucratic
-            icon = stellarite_bureaucrat
-        }
+        CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+        BUILDING_ICON = building_stellarite_bureaucratic
+        ICON = stellarite_bureaucrat
     }
 }
 
