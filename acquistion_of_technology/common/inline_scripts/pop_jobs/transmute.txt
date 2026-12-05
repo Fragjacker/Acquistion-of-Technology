@@ -1,112 +1,47 @@
-#-------------------------------<  Inline script for transmuter jobs  >-----------------------------
+#-------------------------------<  Inline economy for merged transmuter jobs  >----------------------------
+# aot_transmute_man / aot_transmute_drone live only on the phanon (two_exp2) and sigma (two_exp3)
+# tiers. Each tech-gated produce is written as the phanon baseline (two_exp2) plus a gated sigma
+# step-up adding only (two_exp3 - two_exp2), reproducing the old two_exp(EXPONENT) values exactly.
+# Upkeep is a per-tier constant, so every tech-gated upkeep block appears once per tier: $UPKEEP_PE$
+# on phanon colonies and $UPKEEP_SE$ on sigma colonies.
 inline_script = {
-	script = pop_jobs/part/$CATEGORY$
-	CATEGORY = $CATEGORY$
-	JOB = $JOB$
-	RESOURCE = $RESOURCE$
+    script = pop_jobs/part/$CATEGORY$
+    CATEGORY = $CATEGORY$
+    JOB = $JOB$
+    RESOURCE = $RESOURCE$
 }
 tags = {
-	strategic_resource
-	volatile_motes
-	rare_crystals
-	exotic_gases
+    strategic_resource
+    volatile_motes
+    rare_crystals
+    exotic_gases
 }
 resources = {
-	category = planet_jobs_productive
-	produces = {
-		trigger = {
-			owner = {
-				has_technology = tech_rare_crystals
-			}
-		}
-		rare_crystals = @[ 6 * two_exp$EXPONENT$ ]
-	}
-	produces = {
-		trigger = {
-			owner = {
-				has_technology = tech_volatile_motes
-			}
-		}
-		volatile_motes = @[ 6 * two_exp$EXPONENT$ ]
-	}
-	produces = {
-		trigger = {
-			owner = {
-				has_technology = tech_exotic_gases
-			}
-		}
-		exotic_gases = @[ 6 * two_exp$EXPONENT$ ]
-	}
-	produces = {
-		trigger = {
-			owner = {
-				has_technology = tech_mine_living_metal
-			}
-		}
-		sr_living_metal = @[ 3 * two_exp$EXPONENT$ ]
-	}
-	produces = {
-		trigger = {
-			owner = {
-				has_technology = tech_nanite_transmutation
-			}
-		}
-		nanites = @[ 3 * two_exp$EXPONENT$ ]
-	}
-	produces = {
-		trigger = {
-			owner = {
-				has_technology = tech_mine_zro
-			}
-		}
-		sr_zro = @[ 3 * two_exp$EXPONENT$ ]
-	}
-	upkeep = {
-		trigger = {
-			owner = {
-				has_technology = tech_rare_crystals
-			}
-		}
-		$UPKEEP$
-	}
-	upkeep = {
-		trigger = {
-			owner = {
-				has_technology = tech_volatile_motes
-			}
-		}
-		$UPKEEP$
-	}
-	upkeep = {
-		trigger = {
-			owner = {
-				has_technology = tech_exotic_gases
-			}
-		}
-		$UPKEEP$
-	}
-	upkeep = {
-		trigger = {
-			owner = {
-				has_technology = tech_mine_living_metal
-			}
-		}
-		$UPKEEP$
-	}
-	upkeep = {
-		trigger = {
-			owner = {
-				has_technology = tech_nanite_transmutation
-			}
-		}
-		$UPKEEP$
-	}
-	upkeep = {
-		trigger = {
-			owner = {
-				has_technology = tech_mine_zro
-			}
-		}
-		$UPKEEP$
-	}
+    category = planet_jobs_productive
+
+    produces = { trigger = { owner = { has_technology = tech_rare_crystals } colony = { aot_tier_phanon_trigger = yes } } rare_crystals = @[ 6 * two_exp2 ] }
+    produces = { trigger = { owner = { has_technology = tech_rare_crystals } colony = { aot_tier_sigma_trigger = yes } } rare_crystals = @[ 6 * ( two_exp3 - two_exp2 ) ] }
+    produces = { trigger = { owner = { has_technology = tech_volatile_motes } colony = { aot_tier_phanon_trigger = yes } } volatile_motes = @[ 6 * two_exp2 ] }
+    produces = { trigger = { owner = { has_technology = tech_volatile_motes } colony = { aot_tier_sigma_trigger = yes } } volatile_motes = @[ 6 * ( two_exp3 - two_exp2 ) ] }
+    produces = { trigger = { owner = { has_technology = tech_exotic_gases } colony = { aot_tier_phanon_trigger = yes } } exotic_gases = @[ 6 * two_exp2 ] }
+    produces = { trigger = { owner = { has_technology = tech_exotic_gases } colony = { aot_tier_sigma_trigger = yes } } exotic_gases = @[ 6 * ( two_exp3 - two_exp2 ) ] }
+    produces = { trigger = { owner = { has_technology = tech_mine_living_metal } colony = { aot_tier_phanon_trigger = yes } } sr_living_metal = @[ 3 * two_exp2 ] }
+    produces = { trigger = { owner = { has_technology = tech_mine_living_metal } colony = { aot_tier_sigma_trigger = yes } } sr_living_metal = @[ 3 * ( two_exp3 - two_exp2 ) ] }
+    produces = { trigger = { owner = { has_technology = tech_nanite_transmutation } colony = { aot_tier_phanon_trigger = yes } } nanites = @[ 3 * two_exp2 ] }
+    produces = { trigger = { owner = { has_technology = tech_nanite_transmutation } colony = { aot_tier_sigma_trigger = yes } } nanites = @[ 3 * ( two_exp3 - two_exp2 ) ] }
+    produces = { trigger = { owner = { has_technology = tech_mine_zro } colony = { aot_tier_phanon_trigger = yes } } sr_zro = @[ 3 * two_exp2 ] }
+    produces = { trigger = { owner = { has_technology = tech_mine_zro } colony = { aot_tier_sigma_trigger = yes } } sr_zro = @[ 3 * ( two_exp3 - two_exp2 ) ] }
+
+    upkeep = { trigger = { owner = { has_technology = tech_rare_crystals } colony = { aot_tier_phanon_trigger = yes } } $UPKEEP_PE$ }
+    upkeep = { trigger = { owner = { has_technology = tech_rare_crystals } colony = { aot_tier_sigma_trigger = yes } } $UPKEEP_SE$ }
+    upkeep = { trigger = { owner = { has_technology = tech_volatile_motes } colony = { aot_tier_phanon_trigger = yes } } $UPKEEP_PE$ }
+    upkeep = { trigger = { owner = { has_technology = tech_volatile_motes } colony = { aot_tier_sigma_trigger = yes } } $UPKEEP_SE$ }
+    upkeep = { trigger = { owner = { has_technology = tech_exotic_gases } colony = { aot_tier_phanon_trigger = yes } } $UPKEEP_PE$ }
+    upkeep = { trigger = { owner = { has_technology = tech_exotic_gases } colony = { aot_tier_sigma_trigger = yes } } $UPKEEP_SE$ }
+    upkeep = { trigger = { owner = { has_technology = tech_mine_living_metal } colony = { aot_tier_phanon_trigger = yes } } $UPKEEP_PE$ }
+    upkeep = { trigger = { owner = { has_technology = tech_mine_living_metal } colony = { aot_tier_sigma_trigger = yes } } $UPKEEP_SE$ }
+    upkeep = { trigger = { owner = { has_technology = tech_nanite_transmutation } colony = { aot_tier_phanon_trigger = yes } } $UPKEEP_PE$ }
+    upkeep = { trigger = { owner = { has_technology = tech_nanite_transmutation } colony = { aot_tier_sigma_trigger = yes } } $UPKEEP_SE$ }
+    upkeep = { trigger = { owner = { has_technology = tech_mine_zro } colony = { aot_tier_phanon_trigger = yes } } $UPKEEP_PE$ }
+    upkeep = { trigger = { owner = { has_technology = tech_mine_zro } colony = { aot_tier_sigma_trigger = yes } } $UPKEEP_SE$ }
 }

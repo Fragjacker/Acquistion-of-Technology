@@ -1,24 +1,83 @@
+# Enforcer exists on the delta / phanon / sigma tiers (never on ae), so the merged job
+# (aot_enforcer) gates its possible to those tiers. Its produced resources come from the
+# vanilla job_enforcer_triggered_resources (tier independent); only the planet modifiers
+# below scale with the tier exponent. They are written as the delta baseline (two_exp0) plus
+# a gated step-up to phanon (two_exp2 - two_exp0) and to sigma (two_exp3 - two_exp0), which
+# reproduce the old per-tier two_exp$EXPONENT$ values exactly on dm / phanon / stellarite
+# colonies. The two educator variants are mutually exclusive.
 possible = {
 	battle_thrall_job_check_trigger = yes
+	colony = {
+		NOT = {
+			aot_tier_alpha_trigger = yes
+		}
+	}
 }
 resources = {
 	category = planet_enforcers
 	inline_script = "jobs/job_enforcer_triggered_resources"
 }
+# delta baseline (two_exp0)
 triggered_planet_modifier = {
 	potential = {
 		enforcer_is_educator_trigger = no
 	}
-	planet_crime_add = @[ - 35 * two_exp$EXPONENT$ ]
-	planet_defense_armies_add = @[ 3 * two_exp$EXPONENT$ ]
-	planet_stability_add = @[ 2 * two_exp$EXPONENT$ ]
+	planet_crime_add = @[ - 35 * two_exp0 ]
+	planet_defense_armies_add = @[ 3 * two_exp0 ]
+	planet_stability_add = @[ 2 * two_exp0 ]
 }
 triggered_planet_modifier = {
 	potential = {
 		enforcer_is_educator_trigger = yes
 	}
-	planet_crime_add = @[ - 30 * two_exp$EXPONENT$ ]
-	planet_defense_armies_add = @[ 2 * two_exp$EXPONENT$ ]
-	pop_government_ethic_attraction = @[ 0.2 * two_exp$EXPONENT$ ]
+	planet_crime_add = @[ - 30 * two_exp0 ]
+	planet_defense_armies_add = @[ 2 * two_exp0 ]
+	pop_government_ethic_attraction = @[ 0.2 * two_exp0 ]
+}
+# gated step-up to the phanon tier (two_exp2 - two_exp0)
+triggered_planet_modifier = {
+	potential = {
+		colony = {
+			aot_tier_phanon_trigger = yes
+		}
+		enforcer_is_educator_trigger = no
+	}
+	planet_crime_add = @[ - 35 * ( two_exp2 - two_exp0 ) ]
+	planet_defense_armies_add = @[ 3 * ( two_exp2 - two_exp0 ) ]
+	planet_stability_add = @[ 2 * ( two_exp2 - two_exp0 ) ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = {
+			aot_tier_phanon_trigger = yes
+		}
+		enforcer_is_educator_trigger = yes
+	}
+	planet_crime_add = @[ - 30 * ( two_exp2 - two_exp0 ) ]
+	planet_defense_armies_add = @[ 2 * ( two_exp2 - two_exp0 ) ]
+	pop_government_ethic_attraction = @[ 0.2 * ( two_exp2 - two_exp0 ) ]
+}
+# gated step-up to the sigma tier (two_exp3 - two_exp0)
+triggered_planet_modifier = {
+	potential = {
+		colony = {
+			aot_tier_sigma_trigger = yes
+		}
+		enforcer_is_educator_trigger = no
+	}
+	planet_crime_add = @[ - 35 * ( two_exp3 - two_exp0 ) ]
+	planet_defense_armies_add = @[ 3 * ( two_exp3 - two_exp0 ) ]
+	planet_stability_add = @[ 2 * ( two_exp3 - two_exp0 ) ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = {
+			aot_tier_sigma_trigger = yes
+		}
+		enforcer_is_educator_trigger = yes
+	}
+	planet_crime_add = @[ - 30 * ( two_exp3 - two_exp0 ) ]
+	planet_defense_armies_add = @[ 2 * ( two_exp3 - two_exp0 ) ]
+	pop_government_ethic_attraction = @[ 0.2 * ( two_exp3 - two_exp0 ) ]
 }
 inline_script = "jobs/job_enforcer_additional_modifiers"

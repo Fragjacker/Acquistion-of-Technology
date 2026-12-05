@@ -1,9 +1,30 @@
 #----------------<  This script handles the boilerplate code for the overlord ruler  >--------------
+# Merged tier-swap job. overlord exists from the phanon tier, so the economy and planet
+# modifiers are written as the phanon baseline plus gated step-ups to the sigma tier; the
+# ae/delta gates never read because the merged job is not fillable on those colonies.
+# Identity (name / desc / icon / building icon per installed tier) comes from part/tier_swaps.
+# Economy per tier: unity PRODUCTION_PE / PRODUCTION_SE; influence is a tenth of that;
+# upkeep spends that tier's own tier resource.
 inline_script = {
 	script = pop_jobs/part/$CATEGORY$
 	CATEGORY = $CATEGORY$
 	JOB = $JOB$
 	RESOURCE = $RESOURCE$
+}
+inline_script = {
+	script = pop_jobs/part/tier_swaps
+	CONDITION_STRING = RULER_JOB_TRIGGER
+	ICON = $ICON$
+	BUILDING_ICON = $BUILDING_ICON$
+	NAME_AE = $NAME_AE$
+	NAME_PE = $NAME_PE$
+	NAME_SE = $NAME_SE$
+	ICON_AE = $ICON$
+	ICON_PE = $ICON$
+	ICON_SE = $ICON_SE$
+	BUILDING_ICON_AE = $BUILDING_ICON$
+	BUILDING_ICON_PE = $BUILDING_ICON$
+	BUILDING_ICON_SE = $BUILDING_ICON_SE$
 }
 tags = {
 	$RESOURCE$
@@ -12,24 +33,46 @@ tags = {
 resources = {
 	category = planet_bureaucrats
 	produces = {
-		$RESOURCE$ = $PRODUCTION_AMOUNT$
-		influence = @[ $PRODUCTION_AMOUNT$ / 10 ]
+		$RESOURCE$ = $PRODUCTION_PE$
+		influence = @[ $PRODUCTION_PE$ / 10 ]
+	}
+	produces = {
+		trigger = {
+			colony = {
+				aot_tier_sigma_trigger = yes
+			}
+		}
+		$RESOURCE$ = @[ $PRODUCTION_SE$ - $PRODUCTION_PE$ ]
+		influence = @[ ( $PRODUCTION_SE$ - $PRODUCTION_PE$ ) / 10 ]
 	}
 	upkeep = {
-		$UPKEEP$
+		trigger = {
+			colony = {
+				aot_tier_phanon_trigger = yes
+			}
+		}
+		$UPKEEP_PE$
+	}
+	upkeep = {
+		trigger = {
+			colony = {
+				aot_tier_sigma_trigger = yes
+			}
+		}
+		$UPKEEP_SE$
 	}
 	$EXTRA_RESOURCES$
 }
 planet_modifier = {
-	planet_stability_add = @[ 10 * two_exp$EXPONENT$ ]
-	planet_amenities_add = @[ 20 * two_exp$EXPONENT$ ]
-	planet_jobs_produces_mult = @[ 0.1 * two_exp$EXPONENT$ ]
+	planet_stability_add = 40
+	planet_amenities_add = 80
+	planet_jobs_produces_mult = 0.4
 }
 triggered_planet_modifier = {
 	potential = {
 		always = yes
 	}
-	planet_amenities_add = @[ 150 * two_exp$EXPONENT$ ]
+	planet_amenities_add = 600
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
 triggered_planet_modifier = {
@@ -38,5 +81,25 @@ triggered_planet_modifier = {
 			has_ascended_capital = yes
 		}
 	}
-	planet_jobs_produces_mult = @[ 0.1 * two_exp$EXPONENT$ ]
+	planet_jobs_produces_mult = 0.4
+}
+#--------------<  Gated step-up phanon (two_exp2) -> sigma (two_exp3) for the modifiers.  >--------
+triggered_planet_modifier = {
+	potential = {
+		colony = {
+			aot_tier_sigma_trigger = yes
+		}
+	}
+	planet_stability_add = 40
+	planet_amenities_add = 80
+	planet_jobs_produces_mult = 0.4
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = {
+			aot_tier_sigma_trigger = yes
+		}
+	}
+	planet_amenities_add = 600
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }

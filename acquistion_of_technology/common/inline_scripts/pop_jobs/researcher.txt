@@ -5,15 +5,57 @@ inline_script = {
     JOB = $JOB$
     RESOURCE = $RESOURCE$
 }
-@base_extra_research = @[ ( $AMOUNT$ / 4 ) * two_exp$EXPONENT$ ]
+inline_script = {
+    script = pop_jobs/part/tier_swaps
+    CONDITION_STRING = $CONDITION_STRING$
+    ICON = $ICON$
+    BUILDING_ICON = $BUILDING_ICON$
+    NAME_AE = $NAME_AE$
+    NAME_PE = $NAME_PE$
+    NAME_SE = $NAME_SE$
+    ICON_AE = $ICON$
+    ICON_PE = $ICON$
+    ICON_SE = $ICON$
+    BUILDING_ICON_AE = $BUILDING_ICON$
+    BUILDING_ICON_PE = $BUILDING_ICON_PE$
+    BUILDING_ICON_SE = $BUILDING_ICON_SE$
+}
+# per-tier effective scale S and institute base BE; lowest tier ae is the baseline
+@S_AE = @[ $AMOUNT_AE$ * two_exp1 ]
+@S_PE = @[ $AMOUNT_PE$ * two_exp2 ]
+@S_SE = @[ $AMOUNT_SE$ * two_exp3 ]
+@BE_AE = @[ ( $AMOUNT_AE$ / 4 ) * two_exp1 ]
+@BE_PE = @[ ( $AMOUNT_PE$ / 4 ) * two_exp2 ]
+@BE_SE = @[ ( $AMOUNT_SE$ / 4 ) * two_exp3 ]
 tags = { research }
 resources = {
     category = planet_researchers
     produces = {
-        physics_research = @[ $AMOUNT$ * two_exp$EXPONENT$ ]
-        engineering_research = @[ $AMOUNT$ * two_exp$EXPONENT$ ]
-        society_research = @[ $AMOUNT$ * two_exp$EXPONENT$ ]
+        physics_research = @S_AE
+        engineering_research = @S_AE
+        society_research = @S_AE
     }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+        }
+        physics_research = @[ @S_PE - @S_AE ]
+        engineering_research = @[ @S_PE - @S_AE ]
+        society_research = @[ @S_PE - @S_AE ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+        }
+        physics_research = @[ @S_SE - @S_AE ]
+        engineering_research = @[ @S_SE - @S_AE ]
+        society_research = @[ @S_SE - @S_AE ]
+    }
+    # colony-local institutes: baseline @BE_AE, gated step to phanon / sigma
     produces = {
         trigger = {
             OR = {
@@ -21,9 +63,37 @@ resources = {
                 has_building = building_acot_dm_institute_super
             }
         }
-        physics_research = @[ base_extra_research * 2 ]
-        engineering_research = @[ base_extra_research * 2 ]
-        society_research = @[ base_extra_research * 2 ]
+        physics_research = @[ @BE_AE * 2 ]
+        engineering_research = @[ @BE_AE * 2 ]
+        society_research = @[ @BE_AE * 2 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+            OR = {
+                has_building = building_acot_dm_institute
+                has_building = building_acot_dm_institute_super
+            }
+        }
+        physics_research = @[ ( @BE_PE - @BE_AE ) * 2 ]
+        engineering_research = @[ ( @BE_PE - @BE_AE ) * 2 ]
+        society_research = @[ ( @BE_PE - @BE_AE ) * 2 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+            OR = {
+                has_building = building_acot_dm_institute
+                has_building = building_acot_dm_institute_super
+            }
+        }
+        physics_research = @[ ( @BE_SE - @BE_AE ) * 2 ]
+        engineering_research = @[ ( @BE_SE - @BE_AE ) * 2 ]
+        society_research = @[ ( @BE_SE - @BE_AE ) * 2 ]
     }
     produces = {
         trigger = {
@@ -32,9 +102,37 @@ resources = {
                 has_building = building_acot_ae_institute_super
             }
         }
-        physics_research = @[ base_extra_research * 4 ]
-        engineering_research = @[ base_extra_research * 4 ]
-        society_research = @[ base_extra_research * 4 ]
+        physics_research = @[ @BE_AE * 4 ]
+        engineering_research = @[ @BE_AE * 4 ]
+        society_research = @[ @BE_AE * 4 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+            OR = {
+                has_building = building_acot_ae_institute
+                has_building = building_acot_ae_institute_super
+            }
+        }
+        physics_research = @[ ( @BE_PE - @BE_AE ) * 4 ]
+        engineering_research = @[ ( @BE_PE - @BE_AE ) * 4 ]
+        society_research = @[ ( @BE_PE - @BE_AE ) * 4 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+            OR = {
+                has_building = building_acot_ae_institute
+                has_building = building_acot_ae_institute_super
+            }
+        }
+        physics_research = @[ ( @BE_SE - @BE_AE ) * 4 ]
+        engineering_research = @[ ( @BE_SE - @BE_AE ) * 4 ]
+        society_research = @[ ( @BE_SE - @BE_AE ) * 4 ]
     }
     produces = {
         trigger = {
@@ -43,9 +141,37 @@ resources = {
                 has_building = building_phanon_institute_super
             }
         }
-        physics_research = @[ base_extra_research * 6 ]
-        engineering_research = @[ base_extra_research * 6 ]
-        society_research = @[ base_extra_research * 6 ]
+        physics_research = @[ @BE_AE * 6 ]
+        engineering_research = @[ @BE_AE * 6 ]
+        society_research = @[ @BE_AE * 6 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+            OR = {
+                has_building = building_phanon_institute
+                has_building = building_phanon_institute_super
+            }
+        }
+        physics_research = @[ ( @BE_PE - @BE_AE ) * 6 ]
+        engineering_research = @[ ( @BE_PE - @BE_AE ) * 6 ]
+        society_research = @[ ( @BE_PE - @BE_AE ) * 6 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+            OR = {
+                has_building = building_phanon_institute
+                has_building = building_phanon_institute_super
+            }
+        }
+        physics_research = @[ ( @BE_SE - @BE_AE ) * 6 ]
+        engineering_research = @[ ( @BE_SE - @BE_AE ) * 6 ]
+        society_research = @[ ( @BE_SE - @BE_AE ) * 6 ]
     }
     produces = {
         trigger = {
@@ -54,9 +180,37 @@ resources = {
                 has_building = building_stellarite_institute_super
             }
         }
-        physics_research = @[ base_extra_research * 8 ]
-        engineering_research = @[ base_extra_research * 8 ]
-        society_research = @[ base_extra_research * 8 ]
+        physics_research = @[ @BE_AE * 8 ]
+        engineering_research = @[ @BE_AE * 8 ]
+        society_research = @[ @BE_AE * 8 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+            OR = {
+                has_building = building_stellarite_institute
+                has_building = building_stellarite_institute_super
+            }
+        }
+        physics_research = @[ ( @BE_PE - @BE_AE ) * 8 ]
+        engineering_research = @[ ( @BE_PE - @BE_AE ) * 8 ]
+        society_research = @[ ( @BE_PE - @BE_AE ) * 8 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+            OR = {
+                has_building = building_stellarite_institute
+                has_building = building_stellarite_institute_super
+            }
+        }
+        physics_research = @[ ( @BE_SE - @BE_AE ) * 8 ]
+        engineering_research = @[ ( @BE_SE - @BE_AE ) * 8 ]
+        society_research = @[ ( @BE_SE - @BE_AE ) * 8 ]
     }
     produces = {
         trigger = {
@@ -66,9 +220,39 @@ resources = {
                 }
             }
         }
-        physics_research = @base_extra_research
-        engineering_research = @base_extra_research
-        society_research = @base_extra_research
+        physics_research = @[ @BE_AE * 1 ]
+        engineering_research = @[ @BE_AE * 1 ]
+        society_research = @[ @BE_AE * 1 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+            owner = {
+                any_owned_planet = {
+                    has_building = building_acot_dm_institute_super
+                }
+            }
+        }
+        physics_research = @[ ( @BE_PE - @BE_AE ) * 1 ]
+        engineering_research = @[ ( @BE_PE - @BE_AE ) * 1 ]
+        society_research = @[ ( @BE_PE - @BE_AE ) * 1 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+            owner = {
+                any_owned_planet = {
+                    has_building = building_acot_dm_institute_super
+                }
+            }
+        }
+        physics_research = @[ ( @BE_SE - @BE_AE ) * 1 ]
+        engineering_research = @[ ( @BE_SE - @BE_AE ) * 1 ]
+        society_research = @[ ( @BE_SE - @BE_AE ) * 1 ]
     }
     produces = {
         trigger = {
@@ -78,9 +262,39 @@ resources = {
                 }
             }
         }
-        physics_research = @[ base_extra_research * 2 ]
-        engineering_research = @[ base_extra_research * 2 ]
-        society_research = @[ base_extra_research * 2 ]
+        physics_research = @[ @BE_AE * 2 ]
+        engineering_research = @[ @BE_AE * 2 ]
+        society_research = @[ @BE_AE * 2 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+            owner = {
+                any_owned_planet = {
+                    has_building = building_acot_ae_institute_super
+                }
+            }
+        }
+        physics_research = @[ ( @BE_PE - @BE_AE ) * 2 ]
+        engineering_research = @[ ( @BE_PE - @BE_AE ) * 2 ]
+        society_research = @[ ( @BE_PE - @BE_AE ) * 2 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+            owner = {
+                any_owned_planet = {
+                    has_building = building_acot_ae_institute_super
+                }
+            }
+        }
+        physics_research = @[ ( @BE_SE - @BE_AE ) * 2 ]
+        engineering_research = @[ ( @BE_SE - @BE_AE ) * 2 ]
+        society_research = @[ ( @BE_SE - @BE_AE ) * 2 ]
     }
     produces = {
         trigger = {
@@ -90,9 +304,39 @@ resources = {
                 }
             }
         }
-        physics_research = @[ base_extra_research * 3 ]
-        engineering_research = @[ base_extra_research * 3 ]
-        society_research = @[ base_extra_research * 3 ]
+        physics_research = @[ @BE_AE * 3 ]
+        engineering_research = @[ @BE_AE * 3 ]
+        society_research = @[ @BE_AE * 3 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+            owner = {
+                any_owned_planet = {
+                    has_building = building_phanon_institute_super
+                }
+            }
+        }
+        physics_research = @[ ( @BE_PE - @BE_AE ) * 3 ]
+        engineering_research = @[ ( @BE_PE - @BE_AE ) * 3 ]
+        society_research = @[ ( @BE_PE - @BE_AE ) * 3 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+            owner = {
+                any_owned_planet = {
+                    has_building = building_phanon_institute_super
+                }
+            }
+        }
+        physics_research = @[ ( @BE_SE - @BE_AE ) * 3 ]
+        engineering_research = @[ ( @BE_SE - @BE_AE ) * 3 ]
+        society_research = @[ ( @BE_SE - @BE_AE ) * 3 ]
     }
     produces = {
         trigger = {
@@ -102,9 +346,39 @@ resources = {
                 }
             }
         }
-        physics_research = @[ base_extra_research * 4 ]
-        engineering_research = @[ base_extra_research * 4 ]
-        society_research = @[ base_extra_research * 4 ]
+        physics_research = @[ @BE_AE * 4 ]
+        engineering_research = @[ @BE_AE * 4 ]
+        society_research = @[ @BE_AE * 4 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+            owner = {
+                any_owned_planet = {
+                    has_building = building_stellarite_institute_super
+                }
+            }
+        }
+        physics_research = @[ ( @BE_PE - @BE_AE ) * 4 ]
+        engineering_research = @[ ( @BE_PE - @BE_AE ) * 4 ]
+        society_research = @[ ( @BE_PE - @BE_AE ) * 4 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+            owner = {
+                any_owned_planet = {
+                    has_building = building_stellarite_institute_super
+                }
+            }
+        }
+        physics_research = @[ ( @BE_SE - @BE_AE ) * 4 ]
+        engineering_research = @[ ( @BE_SE - @BE_AE ) * 4 ]
+        society_research = @[ ( @BE_SE - @BE_AE ) * 4 ]
     }
     $UPKEEP$
 }

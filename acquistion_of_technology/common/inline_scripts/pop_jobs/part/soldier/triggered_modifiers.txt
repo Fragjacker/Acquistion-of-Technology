@@ -1,103 +1,363 @@
+# Soldier / giga fortress economy modifiers. The merged aot_soldier* and aot_giga_fortress_operator*
+# jobs are fillable on delta / phanon / sigma colonies only (never ae), so every modifier that used to
+# scale with the caller's tier EXPONENT is written here as one gated copy per tier, each using that
+# tier's own two_exp constant (two_exp0 delta, two_exp2 phanon, two_exp3 sigma). Gating by colony
+# tier reproduces the old per-tier two_exp(EXPONENT) values exactly and stays correct for the
+# additive baseline+step algebra would not apply.
 triggered_country_modifier = {
-    potential = {
-        owner? = { has_technology = "tech_ground_defense_planning" }
-    }
-    country_naval_cap_add = @[ 3 * two_exp$EXPONENT$ ]
+	potential = {
+		colony = { aot_tier_delta_trigger = yes }
+		owner? = { has_technology = "tech_ground_defense_planning" }
+	}
+	country_naval_cap_add = @[ 3 * two_exp0 ]
 }
 triggered_country_modifier = {
-    potential = {
-        owner? = {
-            any_owned_leader = {
-                is_councilor = yes
-                has_trait = leader_trait_bellicose
-            }
-        }
-    }
-    country_naval_cap_add = @[ 3 * two_exp$EXPONENT$ ]
-    mult = value:bellicose_naval_cap
+	potential = {
+		colony = { aot_tier_phanon_trigger = yes }
+		owner? = { has_technology = "tech_ground_defense_planning" }
+	}
+	country_naval_cap_add = @[ 3 * two_exp2 ]
+}
+triggered_country_modifier = {
+	potential = {
+		colony = { aot_tier_sigma_trigger = yes }
+		owner? = { has_technology = "tech_ground_defense_planning" }
+	}
+	country_naval_cap_add = @[ 3 * two_exp3 ]
+}
+triggered_country_modifier = {
+	potential = {
+		colony = { aot_tier_delta_trigger = yes }
+		owner? = {
+			any_owned_leader = {
+				is_councilor = yes
+				has_trait = leader_trait_bellicose
+			}
+		}
+	}
+	country_naval_cap_add = @[ 3 * two_exp0 ]
+	mult = value:bellicose_naval_cap
+}
+triggered_country_modifier = {
+	potential = {
+		colony = { aot_tier_phanon_trigger = yes }
+		owner? = {
+			any_owned_leader = {
+				is_councilor = yes
+				has_trait = leader_trait_bellicose
+			}
+		}
+	}
+	country_naval_cap_add = @[ 3 * two_exp2 ]
+	mult = value:bellicose_naval_cap
+}
+triggered_country_modifier = {
+	potential = {
+		colony = { aot_tier_sigma_trigger = yes }
+		owner? = {
+			any_owned_leader = {
+				is_councilor = yes
+				has_trait = leader_trait_bellicose
+			}
+		}
+	}
+	country_naval_cap_add = @[ 3 * two_exp3 ]
+	mult = value:bellicose_naval_cap
 }
 triggered_planet_modifier = {
-    potential = {
-        owner? = {
-            is_nomadic = no
-        }
-    }
-    planet_defense_armies_add = @[ 3 * two_exp$EXPONENT$ ]
+	potential = {
+		colony = { aot_tier_delta_trigger = yes }
+		owner? = { is_nomadic = no }
+	}
+	planet_defense_armies_add = @[ 3 * two_exp0 ]
 }
-
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_phanon_trigger = yes }
+		owner? = { is_nomadic = no }
+	}
+	planet_defense_armies_add = @[ 3 * two_exp2 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_sigma_trigger = yes }
+		owner? = { is_nomadic = no }
+	}
+	planet_defense_armies_add = @[ 3 * two_exp3 ]
+}
 triggered_country_modifier = {
-    potential = {
-        owner? = {
-            is_nomadic = yes
-        }
-    }
-    country_naval_cap_add = @[ 3 * two_exp$EXPONENT$ ]
+	potential = {
+		colony = { aot_tier_delta_trigger = yes }
+		owner? = { is_nomadic = yes }
+	}
+	country_naval_cap_add = @[ 3 * two_exp0 ]
 }
+triggered_country_modifier = {
+	potential = {
+		colony = { aot_tier_phanon_trigger = yes }
+		owner? = { is_nomadic = yes }
+	}
+	country_naval_cap_add = @[ 3 * two_exp2 ]
+}
+triggered_country_modifier = {
+	potential = {
+		colony = { aot_tier_sigma_trigger = yes }
+		owner? = { is_nomadic = yes }
+	}
+	country_naval_cap_add = @[ 3 * two_exp3 ]
+}
+# Top-level planet_modifier applies to every filling pop, so it is fixed at the delta baseline
+# (two_exp0); phanon/sigma add only their difference via the triggered steps below.
 planet_modifier = {
-    planet_defense_armies_add = @[ 4 * two_exp$EXPONENT$ ]
-    planet_stability_add = @[ 0.5 * two_exp$EXPONENT$ ]
+	planet_defense_armies_add = @[ 4 * two_exp0 ]
+	planet_stability_add = @[ 0.5 * two_exp0 ]
 }
 triggered_planet_modifier = {
-    potential = {
-        owner? = {
-            any_owned_leader = {
-                is_councilor = yes
-                has_trait = leader_trait_bellicose
-            }
-        }
-    }
-    planet_defense_armies_add = @[ 2 * two_exp$EXPONENT$ ]
-    mult = value:bellicose_naval_cap
+	potential = {
+		colony = { aot_tier_phanon_trigger = yes }
+	}
+	planet_defense_armies_add = @[ 4 * ( two_exp2 - two_exp0 ) ]
+	planet_stability_add = @[ 0.5 * ( two_exp2 - two_exp0 ) ]
 }
 triggered_planet_modifier = {
-    planet_stability_add = @[ 2 * two_exp$EXPONENT$ ]
-    mult = planet.modifier:job_soldier_stability_add
+	potential = {
+		colony = { aot_tier_sigma_trigger = yes }
+	}
+	planet_defense_armies_add = @[ 4 * ( two_exp3 - two_exp0 ) ]
+	planet_stability_add = @[ 0.5 * ( two_exp3 - two_exp0 ) ]
 }
 triggered_planet_modifier = {
-    potential = {
-        colony? = {
-            owner? = { has_tradition = "tr_modularity_3" }
-        }
-    }
-    planet_stability_add = @[ 0.5 * two_exp$EXPONENT$ ]
+	potential = {
+		colony = { aot_tier_delta_trigger = yes }
+		owner? = {
+			any_owned_leader = {
+				is_councilor = yes
+				has_trait = leader_trait_bellicose
+			}
+		}
+	}
+	planet_defense_armies_add = @[ 2 * two_exp0 ]
+	mult = value:bellicose_naval_cap
 }
 triggered_planet_modifier = {
-    potential = {
-        has_councilor = { COUNCILOR = "councilor_private_military_companies" }
-    }
-    planet_stability_add = @[ councilor_private_military_companies_stability * two_exp$EXPONENT$ ]
-    mult = value:councilor_level|TYPE|councilor_private_military_companies|
+	potential = {
+		colony = { aot_tier_phanon_trigger = yes }
+		owner? = {
+			any_owned_leader = {
+				is_councilor = yes
+				has_trait = leader_trait_bellicose
+			}
+		}
+	}
+	planet_defense_armies_add = @[ 2 * two_exp2 ]
+	mult = value:bellicose_naval_cap
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_sigma_trigger = yes }
+		owner? = {
+			any_owned_leader = {
+				is_councilor = yes
+				has_trait = leader_trait_bellicose
+			}
+		}
+	}
+	planet_defense_armies_add = @[ 2 * two_exp3 ]
+	mult = value:bellicose_naval_cap
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_delta_trigger = yes }
+	}
+	planet_stability_add = @[ 2 * two_exp0 ]
+	mult = planet.modifier:job_soldier_stability_add
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_phanon_trigger = yes }
+	}
+	planet_stability_add = @[ 2 * two_exp2 ]
+	mult = planet.modifier:job_soldier_stability_add
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_sigma_trigger = yes }
+	}
+	planet_stability_add = @[ 2 * two_exp3 ]
+	mult = planet.modifier:job_soldier_stability_add
+}
+
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_delta_trigger = yes }
+		colony? = { owner? = { has_tradition = "tr_modularity_3" } }
+	}
+	planet_stability_add = @[ 0.5 * two_exp0 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_phanon_trigger = yes }
+		colony? = { owner? = { has_tradition = "tr_modularity_3" } }
+	}
+	planet_stability_add = @[ 0.5 * two_exp2 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_sigma_trigger = yes }
+		colony? = { owner? = { has_tradition = "tr_modularity_3" } }
+	}
+	planet_stability_add = @[ 0.5 * two_exp3 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_delta_trigger = yes }
+		has_councilor = { COUNCILOR = "councilor_private_military_companies" }
+	}
+	planet_stability_add = @[ councilor_private_military_companies_stability * two_exp0 ]
+	mult = value:councilor_level|TYPE|councilor_private_military_companies|
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_phanon_trigger = yes }
+		has_councilor = { COUNCILOR = "councilor_private_military_companies" }
+	}
+	planet_stability_add = @[ councilor_private_military_companies_stability * two_exp2 ]
+	mult = value:councilor_level|TYPE|councilor_private_military_companies|
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_sigma_trigger = yes }
+		has_councilor = { COUNCILOR = "councilor_private_military_companies" }
+	}
+	planet_stability_add = @[ councilor_private_military_companies_stability * two_exp3 ]
+	mult = value:councilor_level|TYPE|councilor_private_military_companies|
 }
 triggered_country_modifier = {
-    potential = {
-        colony? = {
-            has_deposit = d_abandoned_black_needle_base
-        }
-    }
-    country_naval_cap_add = @[ abandoned_black_needle_base_naval_cap_from_soldier_job * two_exp$EXPONENT$ ]
+	potential = {
+		colony = { aot_tier_delta_trigger = yes }
+		colony? = { has_deposit = d_abandoned_black_needle_base }
+	}
+	country_naval_cap_add = @[ abandoned_black_needle_base_naval_cap_from_soldier_job * two_exp0 ]
 }
 triggered_country_modifier = {
-    potential = { soldier_is_shipwright_trigger = yes }
-    country_naval_cap_add = @arkship_zone_naval_cap_from_shipwright
-    starbase_shipyard_build_speed_mult = @[ arkship_zone_build_speed_from_shipwright * 2 * two_exp$EXPONENT$ ]
+	potential = {
+		colony = { aot_tier_phanon_trigger = yes }
+		colony? = { has_deposit = d_abandoned_black_needle_base }
+	}
+	country_naval_cap_add = @[ abandoned_black_needle_base_naval_cap_from_soldier_job * two_exp2 ]
 }
-
-triggered_planet_modifier = {
-    potential = { soldier_is_missile_crew_trigger = yes }
-    weapon_type_explosive_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp$EXPONENT$ ]
+triggered_country_modifier = {
+	potential = {
+		colony = { aot_tier_sigma_trigger = yes }
+		colony? = { has_deposit = d_abandoned_black_needle_base }
+	}
+	country_naval_cap_add = @[ abandoned_black_needle_base_naval_cap_from_soldier_job * two_exp3 ]
 }
-
-triggered_planet_modifier = {
-    potential = { soldier_is_ammunition_loader_trigger = yes }
-    weapon_type_kinetic_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp$EXPONENT$ ]
+triggered_country_modifier = {
+	potential = {
+		colony = { aot_tier_delta_trigger = yes }
+		soldier_is_shipwright_trigger = yes
+	}
+	country_naval_cap_add = @arkship_zone_naval_cap_from_shipwright
+starbase_shipyard_build_speed_mult = @[ arkship_zone_build_speed_from_shipwright * 2 * two_exp0 ]
 }
-
-triggered_planet_modifier = {
-    potential = { soldier_is_laser_gunner_trigger = yes }
-    weapon_type_energy_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp$EXPONENT$ ]
+triggered_country_modifier = {
+	potential = {
+		colony = { aot_tier_phanon_trigger = yes }
+		soldier_is_shipwright_trigger = yes
+	}
+	country_naval_cap_add = @arkship_zone_naval_cap_from_shipwright
+	starbase_shipyard_build_speed_mult = @[ arkship_zone_build_speed_from_shipwright * 2 * two_exp2 ]
 }
-
+triggered_country_modifier = {
+	potential = {
+		colony = { aot_tier_sigma_trigger = yes }
+		soldier_is_shipwright_trigger = yes
+	}
+	country_naval_cap_add = @arkship_zone_naval_cap_from_shipwright
+	starbase_shipyard_build_speed_mult = @[ arkship_zone_build_speed_from_shipwright * 2 * two_exp3 ]
+}
 triggered_planet_modifier = {
-    potential = { soldier_is_flight_deck_crew_trigger = yes }
-    weapon_type_strike_craft_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp$EXPONENT$ ]
+	potential = {
+		colony = { aot_tier_delta_trigger = yes }
+		soldier_is_missile_crew_trigger = yes
+	}
+	weapon_type_explosive_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp0 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_phanon_trigger = yes }
+		soldier_is_missile_crew_trigger = yes
+	}
+	weapon_type_explosive_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp2 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_sigma_trigger = yes }
+		soldier_is_missile_crew_trigger = yes
+	}
+	weapon_type_explosive_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp3 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_delta_trigger = yes }
+		soldier_is_ammunition_loader_trigger = yes
+	}
+	weapon_type_kinetic_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp0 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_phanon_trigger = yes }
+		soldier_is_ammunition_loader_trigger = yes
+	}
+	weapon_type_kinetic_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp2 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_sigma_trigger = yes }
+		soldier_is_ammunition_loader_trigger = yes
+	}
+	weapon_type_kinetic_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp3 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_delta_trigger = yes }
+		soldier_is_laser_gunner_trigger = yes
+	}
+	weapon_type_energy_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp0 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_phanon_trigger = yes }
+		soldier_is_laser_gunner_trigger = yes
+	}
+	weapon_type_energy_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp2 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_sigma_trigger = yes }
+		soldier_is_laser_gunner_trigger = yes
+	}
+	weapon_type_energy_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp3 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_delta_trigger = yes }
+		soldier_is_flight_deck_crew_trigger = yes
+	}
+	weapon_type_strike_craft_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp0 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_phanon_trigger = yes }
+		soldier_is_flight_deck_crew_trigger = yes
+	}
+	weapon_type_strike_craft_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp2 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = { aot_tier_sigma_trigger = yes }
+		soldier_is_flight_deck_crew_trigger = yes
+	}
+	weapon_type_strike_craft_weapon_damage_mult = @[ arkship_zone_weapon_damage_from_soldiers * 2 * two_exp3 ]
 }

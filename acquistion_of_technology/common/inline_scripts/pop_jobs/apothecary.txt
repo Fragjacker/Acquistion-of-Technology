@@ -15,20 +15,71 @@ tags = {
     pop_assembly
     amenities
 }
+inline_script = {
+    script = pop_jobs/part/tier_swaps
+    CONDITION_STRING = SPECIALIST_JOB_TRIGGER
+    ICON = healthcare
+    BUILDING_ICON = building_phanon_hospital
+    NAME_AE = phanon_apothecary
+    NAME_PE = phanon_apothecary
+    NAME_SE = stellarite_apothecary
+    ICON_AE = healthcare
+    ICON_PE = healthcare
+    ICON_SE = healthcare
+    BUILDING_ICON_AE = building_phanon_hospital
+    BUILDING_ICON_PE = building_phanon_hospital
+    BUILDING_ICON_SE = building_stellarite_hospital
+}
+# Apothecary exists from the phanon tier (two_exp2): the planet modifiers and the society_research
+# produce are written as the phanon baseline, with a single gated step-up to the sigma tier (two_exp3).
+# The ae/delta gates never read because the merged job is not fillable on those colonies.
 planet_modifier = {
-    planet_amenities_add = @[ 875 * two_exp$EXPONENT$ ]
-    pop_environment_tolerance = @[ 0.025 * two_exp$EXPONENT$ ]
-    planet_pops_organics_upkeep_mult = @[ - 0.05 * two_exp$EXPONENT$ ]
-    logistic_growth_mult = @[ 0.25 * two_exp$EXPONENT$ ]
-    bonus_pop_growth_mult = @[ 0.25 * two_exp$EXPONENT$ ]
+    planet_amenities_add = @[ 875 * two_exp2 ]
+    pop_environment_tolerance = @[ 0.025 * two_exp2 ]
+    planet_pops_organics_upkeep_mult = @[ - 0.05 * two_exp2 ]
+    logistic_growth_mult = @[ 0.25 * two_exp2 ]
+    bonus_pop_growth_mult = @[ 0.25 * two_exp2 ]
+}
+triggered_planet_modifier = {
+    potential = {
+        colony = {
+            aot_tier_sigma_trigger = yes
+        }
+    }
+    planet_amenities_add = @[ 875 * ( two_exp3 - two_exp2 ) ]
+    pop_environment_tolerance = @[ 0.025 * ( two_exp3 - two_exp2 ) ]
+    planet_pops_organics_upkeep_mult = @[ - 0.05 * ( two_exp3 - two_exp2 ) ]
+    logistic_growth_mult = @[ 0.25 * ( two_exp3 - two_exp2 ) ]
+    bonus_pop_growth_mult = @[ 0.25 * ( two_exp3 - two_exp2 ) ]
 }
 resources = {
     category = planet_doctors
     produces = {
-        society_research = @[ 5 * two_exp$EXPONENT$ ]
+        society_research = @[ 5 * two_exp2 ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+        }
+        society_research = @[ 5 * ( two_exp3 - two_exp2 ) ]
     }
     upkeep = {
-        $UPKEEP$
+        trigger = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+        }
+        $UPKEEP_PE$
+    }
+    upkeep = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+        }
+        $UPKEEP_SE$
     }
 }
 weight = {

@@ -1,11 +1,56 @@
-possible = { can_think = yes }
+# Enforcer drone (Nullifier). Same tier set as the specialist enforcer: delta / phanon / sigma,
+# never ae. Baseline is the delta tier (two_exp0); unity PRODUCE is additive (higher tiers add
+# only their difference) and the planet modifiers use the same delta-baseline + gated-step
+# algebra as the specialist enforcer, reproducing the old two_exp$EXPONENT$ values exactly.
+possible = {
+	can_think = yes
+	colony = {
+		NOT = {
+			aot_tier_alpha_trigger = yes
+		}
+	}
+}
 resources = {
 	category = planet_jobs
 	produces = {
-		unity = @[ 2 * two_exp$EXPONENT$ ]
+		unity = @[ 2 * two_exp0 ]
+	}
+	produces = {
+		trigger = {
+			colony = {
+				aot_tier_phanon_trigger = yes
+			}
+		}
+		unity = @[ 2 * ( two_exp2 - two_exp0 ) ]
+	}
+	produces = {
+		trigger = {
+			colony = {
+				aot_tier_sigma_trigger = yes
+			}
+		}
+		unity = @[ 2 * ( two_exp3 - two_exp0 ) ]
 	}
 }
 planet_modifier = {
-	planet_crime_no_happiness_add = @[ - 30 * two_exp$EXPONENT$ ]
-	planet_defense_armies_add = @[ 2 * two_exp$EXPONENT$ ]
+	planet_crime_no_happiness_add = @[ - 30 * two_exp0 ]
+	planet_defense_armies_add = @[ 2 * two_exp0 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = {
+			aot_tier_phanon_trigger = yes
+		}
+	}
+	planet_crime_no_happiness_add = @[ - 30 * ( two_exp2 - two_exp0 ) ]
+	planet_defense_armies_add = @[ 2 * ( two_exp2 - two_exp0 ) ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = {
+			aot_tier_sigma_trigger = yes
+		}
+	}
+	planet_crime_no_happiness_add = @[ - 30 * ( two_exp3 - two_exp0 ) ]
+	planet_defense_armies_add = @[ 2 * ( two_exp3 - two_exp0 ) ]
 }

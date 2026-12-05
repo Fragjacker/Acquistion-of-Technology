@@ -1,5 +1,22 @@
 inline_script = pop_jobs/part/robo/$CATEGORY$
 tags = { pop_assembly }
+inline_script = {
+    script = pop_jobs/part/tier_swaps
+    CONDITION_STRING = $CONDITION_STRING$
+    ICON = $ICON$
+    BUILDING_ICON = $BUILDING_ICON$
+    NAME_AE = $NAME_AE$
+    NAME_PE = $NAME_PE$
+    NAME_SE = $NAME_SE$
+    ICON_AE = $ICON$
+    ICON_PE = $ICON$
+    ICON_SE = $ICON_SE$
+    BUILDING_ICON_AE = $BUILDING_ICON$
+    BUILDING_ICON_PE = $BUILDING_ICON$
+    BUILDING_ICON_SE = $BUILDING_ICON_SE$
+}
+# Robo exists from the phanon tier (two_exp2): planet_pop_assembly_add is the phanon baseline,
+# with a single gated step-up to the sigma tier (two_exp3).
 # AI SHOULDNT MAKE ROBOTS IF THERES NOT SUFFICIENT JOBS TO FILL
 triggered_planet_modifier = {
 	potential = {
@@ -11,15 +28,52 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_pop_assembly_add = @[ - 3 * two_exp$EXPONENT$ ]
+		planet_pop_assembly_add = @[ - 3 * two_exp2 ]
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = {
+			aot_tier_sigma_trigger = yes
+		}
+		owner = {
+			is_ai = yes
+		}
+		colony = {
+			num_unemployed > 0
+		}
+	}
+	modifier = {
+		planet_pop_assembly_add = @[ - 3 * ( two_exp3 - two_exp2 ) ]
 	}
 }
 resources = {
 	category = planet_pop_assemblers
 	upkeep = {
-		$UPKEEP$
+		trigger = {
+			colony = {
+				aot_tier_phanon_trigger = yes
+			}
+		}
+		$UPKEEP_PE$
+	}
+	upkeep = {
+		trigger = {
+			colony = {
+				aot_tier_sigma_trigger = yes
+			}
+		}
+		$UPKEEP_SE$
 	}
 }
 planet_modifier = {
-	planet_pop_assembly_add = @[ 3 * two_exp$EXPONENT$ ]
+	planet_pop_assembly_add = @[ 3 * two_exp2 ]
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = {
+			aot_tier_sigma_trigger = yes
+		}
+	}
+	planet_pop_assembly_add = @[ 3 * ( two_exp3 - two_exp2 ) ]
 }

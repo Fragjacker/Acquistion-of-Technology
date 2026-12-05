@@ -1,9 +1,26 @@
 #----------------<  This script handles the boilerplate code for the overseer ruler  >--------------
+# Merged tier-swap job (overseer exists from the phanon tier): economy and planet modifiers are
+# the phanon baseline plus gated step-ups to the sigma tier. Identity comes from part/tier_swaps.
 inline_script = {
     script = pop_jobs/part/$CATEGORY$
     CATEGORY = $CATEGORY$
     JOB = $JOB$
     RESOURCE = $RESOURCE$
+}
+inline_script = {
+    script = pop_jobs/part/tier_swaps
+    CONDITION_STRING = RULER_JOB_TRIGGER
+    ICON = $ICON$
+    BUILDING_ICON = $BUILDING_ICON$
+    NAME_AE = $NAME_AE$
+    NAME_PE = $NAME_PE$
+    NAME_SE = $NAME_SE$
+    ICON_AE = $ICON$
+    ICON_PE = $ICON$
+    ICON_SE = $ICON_SE$
+    BUILDING_ICON_AE = $BUILDING_ICON$
+    BUILDING_ICON_PE = $BUILDING_ICON$
+    BUILDING_ICON_SE = $BUILDING_ICON_SE$
 }
 tags = {
     $RESOURCE$
@@ -12,21 +29,60 @@ tags = {
 resources = {
     category = planet_bureaucrats
     produces = {
-        $RESOURCE$ = $PRODUCTION_AMOUNT$
+        $RESOURCE$ = $PRODUCTION_PE$
         $EXTRA_PRODUCES$
     }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+        }
+        $RESOURCE$ = @[ $PRODUCTION_SE$ - $PRODUCTION_PE$ ]
+    }
     upkeep = {
-        $UPKEEP$
+        trigger = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+        }
+        $UPKEEP_PE$
+    }
+    upkeep = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+        }
+        $UPKEEP_SE$
     }
     $EXTRA_RESOURCES$
 }
 planet_modifier = {
-    planet_amenities_add = @[ 10 * two_exp$EXPONENT$ ]
+    planet_amenities_add = 40
 }
 triggered_planet_modifier = {
     potential = {
         always = yes
     }
-    planet_amenities_add = @[ 50 * two_exp$EXPONENT$ ]
+    planet_amenities_add = 200
+    mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+#----------------------<  Gated step-up phanon (two_exp2) -> sigma (two_exp3).  >------------------
+triggered_planet_modifier = {
+    potential = {
+        colony = {
+            aot_tier_sigma_trigger = yes
+        }
+    }
+    planet_amenities_add = 40
+}
+triggered_planet_modifier = {
+    potential = {
+        colony = {
+            aot_tier_sigma_trigger = yes
+        }
+    }
+    planet_amenities_add = 200
     mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }

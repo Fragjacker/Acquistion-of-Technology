@@ -3,24 +3,72 @@ tags = {
 }
 resources = {
     category = planet_soldiers
+    # Necromancer produces/research: one gated copy per tier at that tier's own two_exp.
     produces = {
         trigger = {
             soldier_is_necromancer = yes
+            colony = { aot_tier_delta_trigger = yes }
         }
-        physics_research = @[ 3 * two_exp$EXPONENT$ ]
-        society_research = @[ 3 * two_exp$EXPONENT$ ]
+        physics_research = @[ 3 * two_exp0 ]
+        society_research = @[ 3 * two_exp0 ]
+    }
+    produces = {
+        trigger = {
+            soldier_is_necromancer = yes
+            colony = { aot_tier_phanon_trigger = yes }
+        }
+        physics_research = @[ 3 * two_exp2 ]
+        society_research = @[ 3 * two_exp2 ]
+    }
+    produces = {
+        trigger = {
+            soldier_is_necromancer = yes
+            colony = { aot_tier_sigma_trigger = yes }
+        }
+        physics_research = @[ 3 * two_exp3 ]
+        society_research = @[ 3 * two_exp3 ]
     }
     upkeep = {
         trigger = {
             soldier_is_necromancer = yes
+            colony = { aot_tier_delta_trigger = yes }
         }
-        consumer_goods = @[ 1.5 * two_exp$EXPONENT$ ]
+        consumer_goods = @[ 1.5 * two_exp0 ]
     }
     upkeep = {
-        alloys = @[ 1.0 * two_exp$EXPONENT$ ]
+        trigger = {
+            soldier_is_necromancer = yes
+            colony = { aot_tier_phanon_trigger = yes }
+        }
+        consumer_goods = @[ 1.5 * two_exp2 ]
+    }
+    upkeep = {
+        trigger = {
+            soldier_is_necromancer = yes
+            colony = { aot_tier_sigma_trigger = yes }
+        }
+        consumer_goods = @[ 1.5 * two_exp3 ]
+    }
+    upkeep = {
+        trigger = {
+            colony = { aot_tier_delta_trigger = yes }
+        }
+        alloys = @[ 1.0 * two_exp0 ]
+    }
+    upkeep = {
+        trigger = {
+            colony = { aot_tier_phanon_trigger = yes }
+        }
+        alloys = @[ 1.0 * two_exp2 ]
+    }
+    upkeep = {
+        trigger = {
+            colony = { aot_tier_sigma_trigger = yes }
+        }
+        alloys = @[ 1.0 * two_exp3 ]
     }
 }
-inline_script = { script = pop_jobs/part/soldier/triggered_modifiers EXPONENT = $EXPONENT$ }
+inline_script = pop_jobs/part/soldier/triggered_modifiers
 #--------------<  $CATEGORY$ can be complex_drone, simple_drone, specialist or worker.  >-----------
 inline_script = pop_jobs/pre_triggers/$CATEGORY$
 weight = {
