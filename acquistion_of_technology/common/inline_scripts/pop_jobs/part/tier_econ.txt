@@ -1,0 +1,90 @@
+#---------------<  Tier economy from explicit per-tier literals (exact, not BASE*tier).  >--------
+# Emitted *inside* a job definition, so it produces the whole `resources` block.
+#
+# WHY not part/tier_resources.txt: that one assumes the clean ladder BASE * @<TIER>_TIER.
+# The role families (researcher, overlord, overseer, apothecary, broodmother, robo,
+# transmute, entertainer, priest, bureaucrat, dimension folder, sun) use per-tier values that
+# are NOT on that line (power-of-two or bespoke literals), so their exact tier values must be
+# written down. This part reproduces them with the same gate algebra:
+#   * produces  are additive: unconditional block = the LOWEST tier's literal P0, then each
+#     higher tier ADDS only (its own literal - P0). Gates are mutually exclusive, so a colony
+#     reads exactly one rung: delta=P0, ae=P0+(P1-P0)=P1, phanon=P2, sigma=P3.
+#   * upkeep    are mutually exclusive (each tier spends its own tier resource), so each
+#     gate block carries that tier's full upkeep body.
+# Use `@N` / a bare number for the produce literals P0..P3; the `@[ ... ]` step is computed at
+# load time with `-` only, so there is no hand arithmetic to get wrong. A family that owns no
+# delta rung still passes its LOWEST tier's literal as P0 (and repeats it for any tier below
+# the family's range); those lower gates never read because the merged job is gated to not be
+# fillable on those colonies. For upkeep, pass an empty body (`U0 = " "`) when a tier has no
+# upkeep, matching the mod's empty-slot convention.
+#
+# CALLER PARAMETERS
+#   RES_CATEGORY   resources category (e.g. planet_soldiers, planet_entertainers)
+#   RES            produced resource key; pass RES = NONE to skip the whole produce ladder
+#   P0/P1/P2/P3    produce literal for delta / alpha(ae) / phanon / sigma tier
+#   U0/U1/U2/U3    raw upkeep body per tier (empty for none); each tier spends its own tier res
+#   EXTRA          family-specific extra produces/upkeep written last (e.g. the dark-fractured
+#                  soldier doubling)
+resources = {
+    category = $RES_CATEGORY$
+    produces = {
+        $RES$ = $P0$
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_alpha_trigger = yes
+            }
+        }
+        $RES$ = @[ $P1$ - $P0$ ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+        }
+        $RES$ = @[ $P2$ - $P0$ ]
+    }
+    produces = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+        }
+        $RES$ = @[ $P3$ - $P0$ ]
+    }
+    upkeep = {
+        trigger = {
+            colony = {
+                aot_tier_delta_trigger = yes
+            }
+        }
+        $U0$
+    }
+    upkeep = {
+        trigger = {
+            colony = {
+                aot_tier_alpha_trigger = yes
+            }
+        }
+        $U1$
+    }
+    upkeep = {
+        trigger = {
+            colony = {
+                aot_tier_phanon_trigger = yes
+            }
+        }
+        $U2$
+    }
+    upkeep = {
+        trigger = {
+            colony = {
+                aot_tier_sigma_trigger = yes
+            }
+        }
+        $U3$
+    }
+    $EXTRA$
+}

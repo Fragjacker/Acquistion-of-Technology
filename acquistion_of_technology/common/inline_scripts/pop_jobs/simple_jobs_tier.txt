@@ -1,0 +1,74 @@
+#----------------<  Base inline for single-resource jobs that span several tiers.  >---------------
+# Merged tier-swap job. The economy is written as the LOWEST owned tier's baseline plus gated
+# step-ups to each higher tier; identity (name / icon / building icon per installed tier) comes
+# from part/tier_swaps. This variant is for the multi-tier single-resource jobs (entertainer,
+# priest); the single-tier jobs keep using pop_jobs/simple_jobs_base.txt.
+inline_script = {
+	script = pop_jobs/part/$CATEGORY$
+	CATEGORY = $CATEGORY$
+	JOB = $JOB$
+	RESOURCE = $RESOURCE$
+}
+inline_script = {
+	script = pop_jobs/part/tier_swaps
+	CONDITION_STRING = $CONDITION_STRING$
+	ICON = $ICON$
+	BUILDING_ICON = $BUILDING_ICON$
+	NAME_AE = $NAME_AE$
+	NAME_PE = $NAME_PE$
+	NAME_SE = $NAME_SE$
+	ICON_AE = $ICON$
+	ICON_PE = $ICON$
+	ICON_SE = $ICON_SE$
+	BUILDING_ICON_AE = $BUILDING_ICON$
+	BUILDING_ICON_PE = $BUILDING_ICON$
+	BUILDING_ICON_SE = $BUILDING_ICON_SE$
+}
+resources = {
+	category = $JOB_CATEGORY$
+	# baseline = the LOWEST owned tier's literal; each higher tier adds only the difference.
+	produces = {
+		$RES$ = $P0$
+	}
+	produces = {
+		trigger = {
+			colony = {
+				aot_tier_alpha_trigger = yes
+			}
+		}
+		$RES$ = @[ $P1$ - $P0$ ]
+	}
+	produces = {
+		trigger = {
+			colony = {
+				aot_tier_phanon_trigger = yes
+			}
+		}
+		$RES$ = @[ $P2$ - $P0$ ]
+	}
+	produces = {
+		trigger = {
+			colony = {
+				aot_tier_sigma_trigger = yes
+			}
+		}
+		$RES$ = @[ $P3$ - $P0$ ]
+	}
+	upkeep = {
+		trigger = {
+			colony = {
+				aot_tier_phanon_trigger = yes
+			}
+		}
+		$UPKEEP_PE$
+	}
+	upkeep = {
+		trigger = {
+			colony = {
+				aot_tier_sigma_trigger = yes
+			}
+		}
+		$UPKEEP_SE$
+	}
+	$EXTRA_RESOURCES$
+}
