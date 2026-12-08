@@ -6,6 +6,12 @@
 # true on a colony. That makes them the single switch that drives both the job identity
 # swaps (part/tier_swaps.txt) and the tier economy ladders (part/tier_resources.txt):
 # no NOT cascades, no flags, no per-family gate list.
+# Do NOT swap a gate for the job family's own building test (has_building = building_
+# phanon_transmutor and friends): a tier-T colony is guaranteed its tier power hub but
+# not that it hosts any particular family's building, so such a test reads false on tier
+# T while aot_tier_delta_trigger reads true, splitting one job's economy across tiers.
+# The BUILDING_ICON_AE / _PE / _SE parameters name the swap identities, not the colony
+# tier; they are icon plumbing and are never a tier test.
 # Downstream mods can test the same signal to adapt to the merged jobs.
 aot_tier_alpha_trigger = {
     has_building = building_acot_ae_power_hub
