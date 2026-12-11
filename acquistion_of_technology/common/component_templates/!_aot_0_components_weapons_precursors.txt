@@ -1,4 +1,87 @@
 ################## HERCULEAN WEAPONS
+### AE Plasma (8E)
+weapon_component_template = {
+    key = "ACOT_HERCULEAN_PD_WEAPON_8E"
+    size = large
+    icon = "GFX_ship_part_acot_precursor_herculean_pd_weapon"
+    icon_frame = 1
+    type = point_defence
+    damage = {
+        min = 150
+        max = 300
+    }
+    windup = {
+        min = 0
+        max = 0
+    }
+    total_fire_time = 10
+    range = 120
+    accuracy = 1
+    power = @l_ae_power_cost
+    hull_damage = 1
+    armor_penetration = 0
+    armor_damage = 1
+    shield_penetration = 0
+    shield_damage = 1
+    tracking = 0.9
+    upgrades_to = "ACOT_HERCULEAN_PD_WEAPON_7S"
+    potential = {
+        is_ship_size = precursor_colossus
+    }
+    resources = {
+        category = ship_components
+        inline_script = {
+            script = resources/convert_to_food
+            SCOPE = from
+            MODE = cost
+            RESOURCE = alloys
+            AMOUNT = @m_ae_cost
+        }
+        cost = {
+            acot_sr_dark_energy = @m_ae_sr_cost
+        }
+        upkeep = {
+            energy = @m_ae_upkeep_energy
+            alloys = @m_ae_upkeep_alloys
+        }
+    }
+    prerequisites = {
+        "tech_acot_precursor_herculean_basic_weapon"
+    }
+    component_set = "ACOT_HERCULEAN_PD_WEAPON_8E"
+    projectile_gfx = "acot_plasma_cannon_ae_m"
+    tags = {
+        weapon_type_point_defense
+        weapon_type_energy
+        weapon_type_kinetic
+        weapon_type_explosive
+        weapon_type_acot_enigmatic
+        l_slot
+    }
+    ai_tags = {
+        weapon_role_point_defense
+        screen
+    }
+    ai_weight = {
+        weight = 100
+        modifier = {
+            factor = 0
+            has_resource = {
+                type = acot_sr_dark_energy
+                amount <= 10
+            }
+            has_monthly_income = {
+                resource = acot_sr_dark_energy
+                value <= 2
+            }
+        }
+    }
+    point_defence_targets = {
+        "missile"
+        "strike_craft"
+    }
+}
+
 weapon_component_template = {
     key = "ACOT_HERCULEAN_PD_WEAPON_7S"
     size = large
@@ -79,6 +162,87 @@ weapon_component_template = {
         "strike_craft"
     }
 }
+### AE Artillery (8E)
+weapon_component_template = {
+    key = "ACOT_HERCULEAN_L_WEAPON_8E"
+    size = large
+    icon = "GFX_ship_part_acot_precursor_herculean_artillery_weapon"
+    icon_frame = 1
+    type = instant
+    damage = {
+        min = 1800
+        max = 5400
+    }
+    windup = {
+        min = 10
+        max = 20
+    }
+    total_fire_time = 40
+    range = 175
+    accuracy = 0.75
+    power = @al_ae_power_cost
+    hull_damage = 1.5
+    armor_penetration = 0
+    armor_damage = 1.5
+    shield_penetration = 0
+    shield_damage = 1.5
+    tracking = 0.5
+    upgrades_to = "ACOT_HERCULEAN_L_WEAPON_7S"
+    resources = {
+        category = ship_components
+        inline_script = {
+            script = resources/convert_to_food
+            SCOPE = from
+            MODE = cost
+            RESOURCE = alloys
+            AMOUNT = @al_ae_cost
+        }
+        cost = {
+            sr_dark_matter = @al_ae_sr_cost
+            acot_sr_dark_energy = @al_ae_sr2_cost
+        }
+        upkeep = {
+            energy = @al_ae_upkeep_energy
+            alloys = @al_ae_upkeep_alloys
+        }
+    }
+    potential = {
+        is_ship_size = precursor_colossus
+    }
+    prerequisites = {
+        "tech_acot_precursor_herculean_basic_weapon"
+    }
+    component_set = "ACOT_HERCULEAN_L_WEAPON_8E"
+    projectile_gfx = "acot_herculean_artillery"
+    tags = {
+        weapon_type_energy
+        weapon_type_kinetic
+        weapon_type_explosive
+        weapon_type_acot_enigmatic
+        l_slot
+    }
+    ai_tags = {
+        weapon_role_artillery
+        weapon_role_anti_armor
+        weapon_role_anti_hull
+        weapon_role_anti_shield
+    }
+    ai_weight = {
+        weight = 100
+        modifier = {
+            factor = 0
+            has_monthly_income = {
+                resource = sr_dark_matter
+                value <= 2
+            }
+            has_resource = {
+                type = sr_dark_matter
+                amount <= 10
+            }
+        }
+    }
+}
+
 weapon_component_template = {
     key = "ACOT_HERCULEAN_L_WEAPON_7S"
     size = large
@@ -160,6 +324,89 @@ weapon_component_template = {
 }
 
 ### Sigma Lance
+### AE Lance (8E)
+weapon_component_template = {
+    key = "ACOT_HERCULEAN_XL_WEAPON_8E"
+    size = extra_large
+    icon = "GFX_ship_part_acot_precursor_herculean_spinal_weapon"
+    icon_frame = 1
+    type = instant
+    damage = {
+        min = 1950
+        max = 3800
+    }
+    windup = {
+        min = 0
+        max = 0
+    }
+    total_fire_time = 15
+    range = 220
+    accuracy = 1
+    power = @xl_ae_power_cost
+    hull_damage = 1.5
+    armor_penetration = 0
+    armor_damage = 1.5
+    shield_penetration = 0
+    shield_damage = 1.5
+    tracking = 0.4
+    upgrades_to = "ACOT_HERCULEAN_XL_WEAPON_7S"
+    resources = {
+        category = ship_components
+        inline_script = {
+            script = resources/convert_to_food
+            SCOPE = from
+            MODE = cost
+            RESOURCE = alloys
+            AMOUNT = @xl_ae_cost
+        }
+        cost = {
+            acot_sr_dark_energy = @xl_ae_sr_cost
+        }
+        upkeep = {
+            energy = @xl_ae_upkeep_energy
+            alloys = @xl_ae_upkeep_alloys
+        }
+    }
+
+    use_ship_main_target = no
+
+    potential = {
+        is_ship_size = precursor_colossus
+    }
+    prerequisites = {
+        "tech_acot_precursor_herculean_advanced_weapon"
+    }
+    component_set = "ACOT_HERCULEAN_XL_WEAPON_8E"
+    projectile_gfx = "acot_herculean_xl"
+    tags = {
+        weapon_type_energy
+        weapon_type_kinetic
+        weapon_type_explosive
+        weapon_type_acot_enigmatic
+        x_slot
+    }
+    ai_tags = {
+        weapon_role_artillery
+        weapon_role_anti_armor
+        weapon_role_anti_hull
+        weapon_role_anti_shield
+    }
+    ai_weight = {
+        weight = 100
+        modifier = {
+            factor = 0
+            has_resource = {
+                type = acot_sr_dark_energy
+                amount <= 10
+            }
+            has_monthly_income = {
+                resource = acot_sr_dark_energy
+                value <= 2
+            }
+        }
+    }
+}
+
 weapon_component_template = {
     key = "ACOT_HERCULEAN_XL_WEAPON_7S"
     size = extra_large
@@ -243,6 +490,90 @@ weapon_component_template = {
 }
 
 ### Sigma Lance
+### AE Lance (Titanic) (8E)
+weapon_component_template = {
+    key = "ACOT_HERCULEAN_T_WEAPON_8E"
+    size = titanic
+    icon = "GFX_ship_part_acot_precursor_herculean_spinal_weapon"
+    icon_frame = 1
+    type = instant
+    damage = {
+        min = 45000
+        max = 90000
+    }
+    windup = {
+        min = 200
+        max = 200
+    }
+    total_fire_time = 0
+    range = 275
+    accuracy = 1
+    power = -7500
+    hull_damage = 2
+    armor_penetration = 0.5
+    armor_damage = 2
+    shield_penetration = 0.5
+    shield_damage = 2
+    tracking = 0.15
+    size_damage_factor = 0.2
+    upgrades_to = "ACOT_HERCULEAN_T_WEAPON_7S"
+    resources = {
+        category = ship_components
+        inline_script = {
+            script = resources/convert_to_food
+            SCOPE = from
+            MODE = cost
+            RESOURCE = alloys
+            AMOUNT = @titanic_ae_cost
+        }
+        cost = {
+            acot_sr_dark_energy = @titanic_ae_sr_cost
+        }
+        upkeep = {
+            energy = @titanic_ae_upkeep_energy
+            alloys = @titanic_ae_upkeep_alloys
+        }
+    }
+
+    use_ship_main_target = no
+
+    potential = {
+        is_ship_size = precursor_colossus
+    }
+    prerequisites = {
+        "tech_acot_precursor_herculean_advanced_weapon"
+    }
+    component_set = "ACOT_HERCULEAN_T_WEAPON_8E"
+    projectile_gfx = "acot_herculean_t"
+    tags = {
+        weapon_type_energy
+        weapon_type_kinetic
+        weapon_type_explosive
+        weapon_type_acot_enigmatic
+        t_slot
+    }
+    ai_tags = {
+        weapon_role_artillery
+        weapon_role_anti_armor
+        weapon_role_anti_hull
+        weapon_role_anti_shield
+    }
+    ai_weight = {
+        weight = 100
+        modifier = {
+            factor = 0
+            has_resource = {
+                type = acot_sr_dark_energy
+                amount <= 10
+            }
+            has_monthly_income = {
+                resource = acot_sr_dark_energy
+                value <= 2
+            }
+        }
+    }
+}
+
 weapon_component_template = {
     key = "ACOT_HERCULEAN_T_WEAPON_7S"
     size = titanic
@@ -606,6 +937,179 @@ strike_craft_component_template = {
         }
     }
 }
+### RE Gunship
+strike_craft_component_template = {
+    key = "ACOT_HERCULEAN_ESCORT_HANGAR_RE"
+    size = LARGE
+    entity = "alpha_precursor_escort_bow_entity"
+    icon = "GFX_ship_part_acot_w_strike_craft_esc_re"
+    icon_frame = 1
+    weapon_type = point_defence
+    projectile_gfx = "acot_mass_driver_ae_m"
+    power = -4800
+    count = 2
+    regeneration_per_day = 0.1
+    launch_time = 1
+    engagement_range = 350
+    damage = {
+        min = 643
+        max = 1286
+    }
+    cooldown = 3
+    range = 100
+    accuracy = 1
+    health = 6000
+    armor = 400
+    shield = 4000
+    tracking = 0.7
+    speed = 750
+    rotation_speed = 1
+    acceleration = 1
+    evasion = 0.6
+    hull_damage = 1.5
+    armor_penetration = 0
+    armor_damage = 1.25
+    shield_penetration = 0
+    shield_damage = 1.25
+    upgrades_to = ACOT_HERCULEAN_ESCORT_HANGAR_7S
+    resources = {
+        category = ship_components
+        inline_script = {
+            script = resources/convert_to_food
+            SCOPE = from
+            MODE = cost
+            RESOURCE = alloys
+            AMOUNT = 2500
+        }
+        cost = {
+            aot_sr_runic_power = 5000
+        }
+        upkeep = {
+            energy = 250
+            alloys = 250
+            aot_sr_runic_power = 50
+        }
+    }
+    potential = {
+        is_ship_size = precursor_colossus
+    }
+    ship_behavior = "origin_fighters_behavior"
+    component_set = "ACOT_HERCULEAN_ESCORT_HANGAR_RE"
+    prerequisites = {
+        tech_acot_precursor_herculean_hangar_escort_re
+    }
+    tags = {
+        weapon_type_strike_craft
+        weapon_type_kinetic
+        weapon_type_acot_runic
+    }
+    ai_tags = {
+        weapon_role_point_defense
+        carrier
+    }
+    ai_weight = {
+        weight = 55
+        modifier = {
+            factor = 0
+            has_resource = {
+                type = aot_sr_runic_power
+                amount <= 10
+            }
+            has_monthly_income = {
+                resource = aot_sr_runic_power
+                value <= 2
+            }
+        }
+    }
+    point_defence_targets = {
+        "strike_craft"
+    }
+}
+### RE Gunship (BC)
+strike_craft_component_template = {
+    key = "ACOT_HERCULEAN_BC_HANGAR_RE"
+    size = LARGE
+    entity = "alpha_precursor_battlecruiser_mid_entity"
+    icon = "GFX_ship_part_acot_w_strike_craft_bc_re"
+    icon_frame = 1
+    weapon_type = instant
+    projectile_gfx = "acot_energy_lance_ae"
+    power = -4800
+    engagement_range = 350
+    count = 1
+    regeneration_per_day = 0.05
+    launch_time = 2
+    damage = {
+        min = 2571
+        max = 5143
+    }
+    cooldown = 5
+    range = 80
+    accuracy = 1
+    health = 14000
+    armor = 8000
+    shield = 8000
+    evasion = 0.2
+    speed = 550
+    tracking = 0.5
+    rotation_speed = 0.4
+    acceleration = 0.3
+    hull_damage = 1
+    armor_damage = 1.5
+    shield_damage = 1
+    shield_penetration = 0
+    ship_behavior = "origin_gunship_behavior"
+    upgrades_to = ACOT_HERCULEAN_BC_HANGAR_7S
+    resources = {
+        category = ship_components
+        inline_script = {
+            script = resources/convert_to_food
+            SCOPE = from
+            MODE = cost
+            RESOURCE = alloys
+            AMOUNT = 2500
+        }
+        cost = {
+            aot_sr_runic_power = 5000
+        }
+        upkeep = {
+            energy = 250
+            alloys = 250
+            aot_sr_runic_power = 50
+        }
+    }
+    potential = {
+        is_ship_size = precursor_colossus
+    }
+    component_set = "ACOT_HERCULEAN_BC_HANGAR_RE"
+    prerequisites = {
+        tech_acot_precursor_herculean_hangar_bc_re
+    }
+    tags = {
+        weapon_type_strike_craft
+        weapon_type_energy
+        weapon_type_acot_runic
+    }
+    ai_tags = {
+        weapon_role_anti_armor
+        carrier
+    }
+    ai_weight = {
+        weight = 55
+        modifier = {
+            factor = 0
+            has_resource = {
+                type = aot_sr_runic_power
+                amount <= 10
+            }
+            has_monthly_income = {
+                resource = aot_sr_runic_power
+                value <= 2
+            }
+        }
+    }
+}
+
 utility_component_template = {
     key = "ACOT_HERCULEAN_SHIELD_7S"
     size = large
