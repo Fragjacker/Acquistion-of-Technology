@@ -461,3 +461,533 @@ strike_craft_component_template = {
 		}			
 	}
 }
+#################################################################
+### RE Fighter (Chaser)
+strike_craft_component_template = {
+	key = "ACOT_PAC_HANGAR_ATTACKER_RE"
+	size = LARGE
+	entity = "phanon_precursor_strikecraft_attacker_entity"
+	icon = "GFX_ship_part_pac_attack_craft_re"
+	icon_frame = 1
+
+	weapon_type = point_defence
+	projectile_gfx = "acot_fighter_re"
+	power = -2400
+
+	count = 4
+	regeneration_per_day = 0.1
+	launch_time = 0.25
+	engagement_range = 350
+
+	damage = {
+		min = 21
+		max = 57
+	}
+	cooldown = 1
+	range = 30
+	accuracy = 1.0
+	health = 130
+	armor = 100
+	shield = 150
+	tracking = 1.00
+	speed = 1400
+	rotation_speed = 1.5
+	acceleration = 1.5
+	evasion = 0.90
+
+	hull_damage = 1.0
+	armor_penetration = 0.0
+	armor_damage = 1.50
+	shield_damage = 1.50
+
+	upgrades_to = ACOT_PAC_HANGAR_ATTACKER_SE
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = resources/convert_to_food
+			SCOPE = from
+			MODE = cost
+			RESOURCE = alloys
+			AMOUNT = @l_re_cost
+		}
+		cost = {
+			aot_sr_runic_power = @l_pleb_re_runic_cost
+		}
+		upkeep = {
+			energy = @l_re_upkeep_energy
+		}
+		inline_script = {
+			script = resources/convert_to_food
+			SCOPE = from
+			MODE = upkeep
+			RESOURCE = alloys
+			AMOUNT = @l_re_upkeep_energy
+		}
+	}
+
+	potential = {
+		ship_uses_acot_precursor_hangar_standard = yes
+	}
+
+	ship_behavior = "acot_pac_fighters_behavior"
+	component_set = "ACOT_PAC_HANGAR_ATTACKER_RE"
+	prerequisites = { "tech_precursor_assault_carrier_runic" }
+	tags = { weapon_type_strike_craft weapon_type_acot_runic }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" "missile" }
+	ai_weight = {
+		weight = 55
+		modifier = {
+			factor = 0
+			has_resource = {
+				type = aot_sr_runic_power
+				amount <= 5
+			}
+			has_monthly_income = {
+				resource = aot_sr_runic_power
+				value <= 2
+			}
+		}
+	}
+}
+strike_craft_component_template = {
+	key = "ACOT_PAC_HANGAR_ATTACKER_FULL_RE"
+	size = LARGE
+	entity = "phanon_precursor_strikecraft_attacker_entity"
+	icon = "GFX_ship_part_pac_attack_craft_re"
+	icon_frame = 1
+
+	weapon_type = point_defence
+	projectile_gfx = "acot_fighter_re"
+	power = -2400
+
+	count = 4
+	regeneration_per_day = 0.25
+	launch_time = 0.25
+	engagement_range = 350
+
+	damage = {
+		min = 21
+		max = 57
+	}
+	cooldown = 1
+	range = 30
+	accuracy = 1.0
+	health = 130
+	armor = 100
+	shield = 150
+	tracking = 1.00
+	speed = 1400
+	rotation_speed = 1.5
+	acceleration = 1.5
+	evasion = 0.90
+
+	hull_damage = 1.0
+	armor_penetration = 0.0
+	armor_damage = 1.50
+	shield_damage = 1.50
+
+	upgrades_to = ACOT_PAC_HANGAR_ATTACKER_FULL_SE
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = resources/convert_to_food
+			SCOPE = from
+			MODE = cost
+			RESOURCE = alloys
+			AMOUNT = @l_re_cost
+		}
+		cost = {
+			aot_sr_runic_power = @l_pleb_re_runic_cost
+		}
+		upkeep = {
+			energy = @l_re_upkeep_energy
+		}
+		inline_script = {
+			script = resources/convert_to_food
+			SCOPE = from
+			MODE = upkeep
+			RESOURCE = alloys
+			AMOUNT = @l_re_upkeep_energy
+		}
+	}
+
+	potential = {
+		ship_uses_acot_precursor_hangar_pac = yes
+	}
+
+	ship_behavior = "acot_pac_fighters_behavior"
+	component_set = "ACOT_PAC_HANGAR_ATTACKER_FULL_RE"
+	prerequisites = { "tech_precursor_assault_carrier_runic" }
+	tags = { weapon_type_strike_craft weapon_type_acot_runic }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" "missile" }
+	ai_weight = {
+		weight = 55
+		modifier = {
+			factor = 0
+			has_resource = {
+				type = aot_sr_runic_power
+				amount <= 5
+			}
+			has_monthly_income = {
+				resource = aot_sr_runic_power
+				value <= 2
+			}
+		}
+	}
+}
+strike_craft_component_template = {
+	key = "ACOT_PAC_HANGAR_ATTACKER_HERC_RE"
+	size = LARGE
+	entity = "phanon_precursor_strikecraft_attacker_entity"
+	icon = "GFX_ship_part_pac_attack_craft_re"
+	icon_frame = 1
+
+	weapon_type = point_defence
+	projectile_gfx = "acot_fighter_re"
+	power = -2400
+
+	count = 8
+	regeneration_per_day = 1
+	launch_time = 0.25
+	engagement_range = 350
+
+	damage = {
+		min = 21
+		max = 57
+	}
+	cooldown = 1
+	range = 30
+	accuracy = 1.0
+	health = 130
+	armor = 100
+	shield = 150
+	tracking = 1.00
+	speed = 1400
+	rotation_speed = 1.5
+	acceleration = 1.5
+	evasion = 0.90
+
+	hull_damage = 1.0
+	armor_penetration = 0.0
+	armor_damage = 1.50
+	shield_damage = 1.50
+
+	upgrades_to = ACOT_PAC_HANGAR_ATTACKER_HERC_SE
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = resources/convert_to_food
+			SCOPE = from
+			MODE = cost
+			RESOURCE = alloys
+			AMOUNT = @l_re_cost
+		}
+		cost = {
+			aot_sr_runic_power = @l_pleb_re_runic_cost
+		}
+		upkeep = {
+			energy = @l_re_upkeep_energy
+		}
+		inline_script = {
+			script = resources/convert_to_food
+			SCOPE = from
+			MODE = upkeep
+			RESOURCE = alloys
+			AMOUNT = @l_re_upkeep_energy
+		}
+	}
+
+	potential = {
+		ship_uses_acot_precursor_hangar_herculean = yes
+	}
+
+	ship_behavior = "acot_pac_fighters_behavior"
+	component_set = "ACOT_PAC_HANGAR_ATTACKER_HERC_RE"
+	prerequisites = { "tech_precursor_assault_carrier_runic" }
+	tags = { weapon_type_strike_craft weapon_type_acot_runic }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" "missile" }
+	ai_weight = {
+		weight = 55
+		modifier = {
+			factor = 0
+			has_resource = {
+				type = aot_sr_runic_power
+				amount <= 5
+			}
+			has_monthly_income = {
+				resource = aot_sr_runic_power
+				value <= 2
+			}
+		}
+	}
+}
+#################################################################
+### RE Fighter (Lancer)
+strike_craft_component_template = {
+	key = "ACOT_PAC_HANGAR_ARTILLERY_RE"
+	size = LARGE
+	entity = "phanon_precursor_strikecraft_lancer_entity"
+	icon = "GFX_ship_part_pac_artillery_craft_re"
+	icon_frame = 1
+
+	weapon_type = instant
+	projectile_gfx = "acot_energy_lance_re"
+	power = -3600
+
+	count = 1
+	regeneration_per_day = 0.05
+	launch_time = 0.25
+	engagement_range = 350
+
+	damage = {
+		min = 1268
+		max = 2535
+	}
+	cooldown = 14
+	range = 140
+	accuracy = 1.0
+	health = 220
+	armor = 110
+	shield = 300
+	tracking = 0.10
+	speed = 625
+	rotation_speed = 0.6
+	acceleration = 0.5
+	evasion = 0.40
+
+	hull_damage = 1.50
+	armor_penetration = 0.0
+	armor_damage = 1.50
+	shield_damage = 1.50
+
+	upgrades_to = ACOT_PAC_HANGAR_ARTILLERY_SE
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = resources/convert_to_food
+			SCOPE = from
+			MODE = cost
+			RESOURCE = alloys
+			AMOUNT = @al_re_cost
+		}
+		cost = {
+			aot_sr_runic_power = @al_re_sr_cost
+		}
+		upkeep = {
+			energy = @al_re_upkeep_energy
+		}
+		inline_script = {
+			script = resources/convert_to_food
+			SCOPE = from
+			MODE = upkeep
+			RESOURCE = alloys
+			AMOUNT = @al_re_upkeep_alloys
+		}
+	}
+
+	potential = {
+		ship_uses_acot_precursor_hangar_standard = yes
+	}
+
+	ship_behavior = "origin_gunship_behavior"
+	component_set = "ACOT_PAC_HANGAR_ARTILLERY_RE"
+	prerequisites = { "tech_precursor_assault_carrier_runic" }
+	tags = { weapon_type_strike_craft weapon_type_acot_runic }
+	ai_tags = { weapon_role_point_defense carrier }
+	ai_weight = {
+		weight = 55
+		modifier = {
+			factor = 0
+			has_resource = {
+				type = aot_sr_runic_power
+				amount <= 5
+			}
+			has_monthly_income = {
+				resource = aot_sr_runic_power
+				value <= 2
+			}
+		}
+	}
+}
+strike_craft_component_template = {
+	key = "ACOT_PAC_HANGAR_ARTILLERY_FULL_RE"
+	size = LARGE
+	entity = "phanon_precursor_strikecraft_lancer_entity"
+	icon = "GFX_ship_part_pac_artillery_craft_re"
+	icon_frame = 1
+
+	weapon_type = instant
+	projectile_gfx = "acot_energy_lance_re"
+	power = -3600
+
+	count = 1
+	regeneration_per_day = 0.1
+	launch_time = 0.25
+	engagement_range = 350
+
+	damage = {
+		min = 1268
+		max = 2535
+	}
+	cooldown = 14
+	range = 140
+	accuracy = 1.0
+	health = 220
+	armor = 110
+	shield = 300
+	tracking = 0.10
+	speed = 625
+	rotation_speed = 0.6
+	acceleration = 0.5
+	evasion = 0.40
+
+	hull_damage = 1.50
+	armor_penetration = 0.0
+	armor_damage = 1.50
+	shield_damage = 1.50
+
+	upgrades_to = ACOT_PAC_HANGAR_ARTILLERY_FULL_SE
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = resources/convert_to_food
+			SCOPE = from
+			MODE = cost
+			RESOURCE = alloys
+			AMOUNT = @al_re_cost
+		}
+		cost = {
+			aot_sr_runic_power = @al_re_sr_cost
+		}
+		upkeep = {
+			energy = @al_re_upkeep_energy
+		}
+		inline_script = {
+			script = resources/convert_to_food
+			SCOPE = from
+			MODE = upkeep
+			RESOURCE = alloys
+			AMOUNT = @al_re_upkeep_alloys
+		}
+	}
+
+	potential = {
+		ship_uses_acot_precursor_hangar_pac = yes
+	}
+
+	ship_behavior = "origin_gunship_behavior"
+	component_set = "ACOT_PAC_HANGAR_ARTILLERY_FULL_RE"
+	prerequisites = { "tech_precursor_assault_carrier_runic" }
+	tags = { weapon_type_strike_craft weapon_type_acot_runic }
+	ai_tags = { weapon_role_point_defense carrier }
+	ai_weight = {
+		weight = 55
+		modifier = {
+			factor = 0
+			has_resource = {
+				type = aot_sr_runic_power
+				amount <= 5
+			}
+			has_monthly_income = {
+				resource = aot_sr_runic_power
+				value <= 2
+			}
+		}
+	}
+}
+strike_craft_component_template = {
+	key = "ACOT_PAC_HANGAR_ARTILLERY_HERC_RE"
+	size = LARGE
+	entity = "phanon_precursor_strikecraft_lancer_entity"
+	icon = "GFX_ship_part_pac_artillery_craft_re"
+	icon_frame = 1
+
+	weapon_type = instant
+	projectile_gfx = "acot_energy_lance_re"
+	power = -3600
+
+	count = 2
+	regeneration_per_day = 0.1
+	launch_time = 0.25
+	engagement_range = 350
+
+	damage = {
+		min = 1268
+		max = 2535
+	}
+	cooldown = 14
+	range = 140
+	accuracy = 1.0
+	health = 220
+	armor = 110
+	shield = 300
+	tracking = 0.10
+	speed = 625
+	rotation_speed = 0.6
+	acceleration = 0.5
+	evasion = 0.40
+
+	hull_damage = 1.50
+	armor_penetration = 0.0
+	armor_damage = 1.50
+	shield_damage = 1.50
+
+	upgrades_to = ACOT_PAC_HANGAR_ARTILLERY_HERC_SE
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = resources/convert_to_food
+			SCOPE = from
+			MODE = cost
+			RESOURCE = alloys
+			AMOUNT = @al_re_cost
+		}
+		cost = {
+			aot_sr_runic_power = @al_re_sr_cost
+		}
+		upkeep = {
+			energy = @al_re_upkeep_energy
+		}
+		inline_script = {
+			script = resources/convert_to_food
+			SCOPE = from
+			MODE = upkeep
+			RESOURCE = alloys
+			AMOUNT = @al_re_upkeep_alloys
+		}
+	}
+
+	potential = {
+		ship_uses_acot_precursor_hangar_herculean = yes
+	}
+
+	ship_behavior = "origin_gunship_behavior"
+	component_set = "ACOT_PAC_HANGAR_ARTILLERY_HERC_RE"
+	prerequisites = { "tech_precursor_assault_carrier_runic" }
+	tags = { weapon_type_strike_craft weapon_type_acot_runic }
+	ai_tags = { weapon_role_point_defense carrier }
+	ai_weight = {
+		weight = 55
+		modifier = {
+			factor = 0
+			has_resource = {
+				type = aot_sr_runic_power
+				amount <= 5
+			}
+			has_monthly_income = {
+				resource = aot_sr_runic_power
+				value <= 2
+			}
+		}
+	}
+}
+
