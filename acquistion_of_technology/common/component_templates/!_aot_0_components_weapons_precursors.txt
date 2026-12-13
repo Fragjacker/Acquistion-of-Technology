@@ -1,3 +1,35 @@
+################## COMPONENT DAMAGE VALUES - START #########################
+# The Sigma tier (7S) components take their damage through the
+# weapons/aot_sigma_weapon_damage inline script, which applies the tier's
+# damage progression to the values it is handed. The values below are therefore
+# the original ACoT damage literals of the corresponding components, so only these
+# literals need touching if upstream ACoT ever changes them.
+######## POINT DEFENCE
+# PD plasma cannon
+@min_herculean_pd_weapon = 75
+@max_herculean_pd_weapon = 150
+######## INSTANT
+# Artillery cannon
+@min_herculean_l_weapon = 900
+@max_herculean_l_weapon = 2700
+# Spinal lance (XL)
+@min_herculean_xl_weapon = 975
+@max_herculean_xl_weapon = 1900
+# Spinal lance (titanic)
+@min_herculean_t_weapon = 22500
+@max_herculean_t_weapon = 45000
+######## MISSILE
+# Spirit attack (titanic)
+@min_herculean_spirit_weapon = 300000
+@max_herculean_spirit_weapon = 300000
+######## Strikecrafts
+# Escort gunship hangar
+@min_herculean_esc_hangar = 300
+@max_herculean_esc_hangar = 600
+# Battlecruiser gunship hangar
+@min_herculean_bc_hangar = 1200
+@max_herculean_bc_hangar = 2400
+################## COMPONENT DAMAGE VALUES - END #########################
 ################## HERCULEAN WEAPONS
 ### AE Plasma (8E)
 weapon_component_template = {
@@ -88,9 +120,10 @@ weapon_component_template = {
     icon = "GFX_ship_part_acot_precursor_herculean_pd_weapon_s7"
     icon_frame = 1
     type = point_defence
-    damage = {
-        min = 225
-        max = 450
+    inline_script = {
+        script = weapons/aot_sigma_weapon_damage
+        MIN_DMG = @min_herculean_pd_weapon
+        MAX_DMG = @max_herculean_pd_weapon
     }
     windup = {
         min = 0
@@ -249,9 +282,10 @@ weapon_component_template = {
     icon = "GFX_ship_part_acot_precursor_herculean_artillery_weapon_s7"
     icon_frame = 1
     type = instant
-    damage = {
-        min = 2700
-        max = 8100
+    inline_script = {
+        script = weapons/aot_sigma_weapon_damage
+        MIN_DMG = @min_herculean_l_weapon
+        MAX_DMG = @max_herculean_l_weapon
     }
     windup = {
         min = 10
@@ -413,9 +447,10 @@ weapon_component_template = {
     icon = "GFX_ship_part_acot_precursor_herculean_spinal_weapon_s7"
     icon_frame = 1
     type = instant
-    damage = {
-        min = 2925
-        max = 5700
+    inline_script = {
+        script = weapons/aot_sigma_weapon_damage
+        MIN_DMG = @min_herculean_xl_weapon
+        MAX_DMG = @max_herculean_xl_weapon
     }
     windup = {
         min = 0
@@ -580,9 +615,10 @@ weapon_component_template = {
     icon = "GFX_ship_part_acot_precursor_herculean_spinal_weapon_s7"
     icon_frame = 1
     type = instant
-    damage = {
-        min = 67500
-        max = 135000
+    inline_script = {
+        script = weapons/aot_sigma_weapon_damage
+        MIN_DMG = @min_herculean_t_weapon
+        MAX_DMG = @max_herculean_t_weapon
     }
     windup = {
         min = 200
@@ -662,9 +698,10 @@ weapon_component_template = {
     icon = "GFX_ship_part_acot_w_herculean_spirit_attack_s7"
     icon_frame = 1
     type = missile
-    damage = {
-        min = 900000
-        max = 900000
+    inline_script = {
+        script = weapons/aot_sigma_weapon_damage
+        MIN_DMG = @min_herculean_spirit_weapon
+        MAX_DMG = @max_herculean_spirit_weapon
     }
     windup = {
         min = 50
@@ -780,9 +817,10 @@ strike_craft_component_template = {
     regeneration_per_day = 0.1
     launch_time = 2
     engagement_range = 350
-    damage = {
-        min = 900
-        max = 1800
+    inline_script = {
+        script = weapons/aot_sigma_weapon_damage
+        MIN_DMG = @min_herculean_esc_hangar
+        MAX_DMG = @max_herculean_esc_hangar
     }
     cooldown = 3
     range = 80
@@ -868,9 +906,10 @@ strike_craft_component_template = {
     count = 1
     regeneration_per_day = 0.05
     launch_time = 2
-    damage = {
-        min = 3600
-        max = 7200
+    inline_script = {
+        script = weapons/aot_sigma_weapon_damage
+        MIN_DMG = @min_herculean_bc_hangar
+        MAX_DMG = @max_herculean_bc_hangar
     }
     cooldown = 5
     range = 60
