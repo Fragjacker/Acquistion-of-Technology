@@ -10,6 +10,13 @@ sigma tier": a building whose `upgrades = { ... }` chain points at a tier
 definition the base no longer provides (or that we renamed/removed). The tool
 and method below are the general version of that one-off fix.
 
+**Shader files (`gfx/FX/`) are a separate case:** they have **no partial-override
+mechanism** — the mod's `pdxmesh.shader` replaces vanilla's file wholesale, so diff
+it against **vanilla**, not against the base, to see the real change (vanilla→base =
+`+136 / -2`: one `Includes` line + 16 appended `Effect` blocks; base→fork = `96 / 94`
+pure block reorder). Grammar and workflow live in
+**`skills/acot-shader-dsl.md`**.
+
 ## CRITICAL context — read first
 This repo is a **Phanon-integration fork**, not a stale copy of ACoT. Divergence
 from the base is usually **deliberate design**, not drift.
