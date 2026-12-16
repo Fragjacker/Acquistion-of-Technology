@@ -103,15 +103,6 @@ zone_acot_ae_industry = {
         zone_aot_PE_industry
     }
 
-    unlock = {
-        # planet scope
-        hidden_trigger = {
-            exists = owner
-            owner = {
-                is_wilderness_empire = no
-            }
-        }
-    }
     resources = {
         category = planet_zones
         cost = {
@@ -182,15 +173,6 @@ zone_acot_ae_foundry = {
         zone_aot_PE_foundry
     }
 
-    unlock = {
-        # planet scope
-        hidden_trigger = {
-            exists = owner
-            owner = {
-                is_wilderness_empire = no
-            }
-        }
-    }
     resources = {
         category = planet_zones
         cost = {
@@ -253,15 +235,6 @@ zone_acot_ae_factory = {
         zone_aot_PE_factory
     }
 
-    unlock = {
-        # planet scope
-        hidden_trigger = {
-            exists = owner
-            owner = {
-                is_wilderness_empire = no
-            }
-        }
-    }
     resources = {
         category = planet_zones
         cost = {
@@ -324,15 +297,6 @@ zone_acot_ae_research = {
         zone_aot_PE_research
     }
 
-    unlock = {
-        # planet scope
-        hidden_trigger = {
-            exists = owner
-            owner = {
-                is_wilderness_empire = no
-            }
-        }
-    }
     resources = {
         category = planet_zones
         cost = {
@@ -372,6 +336,68 @@ zone_acot_ae_research = {
     ai_weight_coefficient = 1.5
 }
 # soldier
+zone_acot_dm_fortress = {
+    icon = GFX_acot_zone_dm_army
+    base_buildtime = @zone_buildtime
+
+    potential = {
+        # planet scope
+        inline_script = {
+            script = shared/aot_zone_possible_trigger
+            TIER_TYPE = delta
+            NEXT_TIER_TYPE = alpha
+            OWNER_REQ = "
+                has_technology = tech_acot_dm_stronghold
+            "
+            DESTROY_REQ = "
+                has_technology = tech_acot_ae_stronghold
+            "
+        }
+    }
+
+    convert_to = {
+        zone_acot_ae_fortress
+    }
+
+    resources = {
+        category = planet_zones
+        cost = {
+            alloys = 3000
+            sr_dark_matter = 300
+            acot_sr_dark_energy = 300
+        }
+    }
+    planet_modifier = {
+        zone_building_slots_add = 3
+    }
+    max_buildings = 3
+
+    inline_script = {
+        script = zones/acot_general_zone_job_adder
+        NORMAL_JOB = job_aot_dm_soldier_add
+        GESTALT_JOB = job_aot_dm_soldier_drone_add
+        MACHINE_JOB = job_aot_dm_soldier_drone_add
+        HIVE_JOB = job_aot_dm_soldier_drone_add
+        AMOUNT = 200 #@scaling_district_1_job
+    }
+
+    included_building_sets = {
+        fortress
+        urban_automation
+        origin
+    }
+
+    zone_sets = {
+        urban
+        habitat_urban
+    }
+
+    inline_script = {
+        script = zones/shared_city_non_urban_zone_modifiers
+    }
+
+    ai_weight_coefficient = 1.5
+}
 zone_acot_ae_fortress = {
     icon = GFX_acot_zone_ae_army
     base_buildtime = @zone_buildtime
@@ -392,16 +418,6 @@ zone_acot_ae_fortress = {
 
     convert_to = {
         zone_aot_PE_fortress
-    }
-
-    unlock = {
-        # planet scope
-        hidden_trigger = {
-            exists = owner
-            owner = {
-                is_wilderness_empire = no
-            }
-        }
     }
     resources = {
         category = planet_zones
@@ -465,15 +481,6 @@ zone_acot_ae_trade = {
         zone_aot_PE_trade
     }
 
-    unlock = {
-        # planet scope
-        hidden_trigger = {
-            exists = owner
-            owner = {
-                is_wilderness_empire = no
-            }
-        }
-    }
     resources = {
         category = planet_zones
         cost = {
@@ -550,15 +557,6 @@ zone_acot_ae_minerals = {
         zone_aot_PE_mineral
     }
 
-    unlock = {
-        # planet scope
-        hidden_trigger = {
-            exists = owner
-            owner = {
-                is_wilderness_empire = no
-            }
-        }
-    }
     resources = {
         category = planet_zones
         cost = {
@@ -627,15 +625,6 @@ zone_acot_ae_energy = {
         zone_aot_PE_energy
     }
 
-    unlock = {
-        # planet scope
-        hidden_trigger = {
-            exists = owner
-            owner = {
-                is_wilderness_empire = no
-            }
-        }
-    }
     resources = {
         category = planet_zones
         cost = {
@@ -703,15 +692,6 @@ zone_acot_ae_food = {
         zone_aot_PE_food
     }
 
-    unlock = {
-        # planet scope
-        hidden_trigger = {
-            exists = owner
-            owner = {
-                is_wilderness_empire = no
-            }
-        }
-    }
     resources = {
         category = planet_zones
         cost = {
