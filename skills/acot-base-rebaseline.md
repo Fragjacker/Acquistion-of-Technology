@@ -17,6 +17,13 @@ it against **vanilla**, not against the base, to see the real change (vanilla→
 pure block reorder). Grammar and workflow live in
 **`skills/acot-shader-dsl.md`**.
 
+**Ship-size / section-tier gaps are a different discipline:** see
+**`skills/acot-ship-size-balance.md`**. There a "missing capability" is rarely a top-level
+key gap at all — the levers are `max_hitpoints` (a base, not a cap) vs the `ship_hull_add`
+ladder, the 25-slot-per-section ceiling, per-file `target_weights` registration parity, and
+whether a `weapon_type_…` buff key or a section `prerequisites =` tech name actually
+resolves (both are silent no-ops when wrong, invisible to this tool).
+
 ## CRITICAL context — read first
 This repo is a **Phanon-integration fork**, not a stale copy of ACoT. Divergence
 from the base is usually **deliberate design**, not drift.

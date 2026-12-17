@@ -23,6 +23,11 @@ Third companion: **`skills/acot-shader-dsl.md`** — the `gfx/FX` half. `.shader
 there is a second preprocessor (`@ifdef`), `#SName` markers splice C++ structs into
 `ConstantBuffer`s, and assets bind to shaders via `shader = "EffectName"` in a `.gfx`.
 
+Fourth companion: **`skills/acot-ship-size-balance.md`** — the `common/ship_sizes/` +
+`common/section_templates/` half. Grammar stays this skill's job; the *invariants* (HP
+semantics vs `ship_hull_add` layering, the 25-slot section ceiling, `weapon_type_…` buff-key
+prefixes, `prerequisites =` tech names, `target_weights` registration parity) live there.
+
 ## The three trees (verified on this machine)
 
 | Tree | Root | Identity | Notes |
