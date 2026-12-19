@@ -1,0 +1,17 @@
+spriteTypes = {
+    # ----------------------------------------<  Starbase Outliner spritesheet override  >--------------------------------------
+    # The Outliner's starbase entry window (outliner_member_starbase_entry_window in interface/outliner.gui)
+    # hardcodes "GFX_starbase_outliner" as its iconType and the engine picks the frame at runtime from
+    # the ship_size's "icon_frame". Redefining this sprite type from a mod .gfx (loaded after base game .gfx
+    # files) replaces the base game's spritesheet definition. We extend the base 16-frame spritesheet
+    # with a 17th frame holding the mod's custom Enigmatic Fortress icon. The composite spritesheet
+    # aot_starbase_outliner.dds was built as: base game's 528x37 spritesheet (frames 1-16, verbatim)
+    # + our fortress icon at 33x37 appended as frame 17. The fortress ship_size
+    # "deep_space_enigmatic_fortress" then points at it via "icon_frame = 17". Frames 1-16 stay
+    # byte-identical to the base sheet, so every other starbase icon keeps working.
+    spriteType = {
+        name = "GFX_starbase_outliner"
+        texturefile = "gfx/interface/icons/aot_starbase_outliner.dds"
+        noOfFrames = 17
+    }
+}
