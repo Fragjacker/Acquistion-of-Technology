@@ -1,0 +1,18 @@
+# Gatekeeper-only side (shoto / mid / stern) buff ladder: exactly half the spinal
+# ladder (8000 / 1800 / 1800 x 2^EXPONENT), mirroring the precursor_titan spinal:side
+# 2:1 ratio (360000 vs 180000 hull add at omega). Unlike
+# ship_sections/common_precursor_side_section_modifiers - which carries no weapon buffs
+# and leaves shield/armor adds unhalved - here the weapon buffs apply as well and
+# every hull/shield/armor add is halved.
+# WEAPON_TYPE must be a real buff prefix: acot_enigmatic / acot_runic /
+# acot_stellarite, or light_power (unprefixed key weapon_type_light_power_weapon_*).
+modifier = {
+    weapon_type_$WEAPON_TYPE$_weapon_fire_rate_mult = @[ $WEAPON_MULT$ / 2 ]
+    weapon_type_$WEAPON_TYPE$_weapon_damage_mult = @[ $WEAPON_MULT$ / 2 ]
+    ship_hull_add = @[ 8000 * two_exp$EXPONENT$ ]
+    ship_hull_regen_add_static = @[ 1000 * two_exp$EXPONENT$ ]
+    ship_shield_add = @[ 1800 * two_exp$EXPONENT$ ]
+    ship_shield_regen_add_static = @[ 360 * two_exp$EXPONENT$ ]
+    ship_armor_add = @[ 1800 * two_exp$EXPONENT$ ]
+    ship_armor_regen_add_static = @[ 180 * two_exp$EXPONENT$ ]
+}

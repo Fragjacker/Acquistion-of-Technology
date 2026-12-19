@@ -1,0 +1,21 @@
+# Gatekeeper-only core (spinal) buff ladder: 16000 / 3600 / 3600 x 2^EXPONENT, i.e.
+# 16k/32k/64k/128k/512k hull add for delta/alpha/phanon/sigma/omega. The
+# precursor_titan ladder in ship_sections/common_precursor_core_section_modifiers is
+# irregular (30k/90k/90k/180k/360k), so this ties with it at alpha and ends ~1.4x
+# above it at omega. Unlike the shared precursor scripts, weapon buffs are also
+# generated here (and in the side script), not only on the spinal section.
+# WEAPON_TYPE must be a real buff prefix: acot_enigmatic / acot_runic /
+# acot_stellarite (key = weapon_type_acot_<x>_weapon_*), or light_power, whose
+# buff keys are NOT acot-prefixed (key = weapon_type_light_power_weapon_*).
+# WEAPON_MULT is passed already tier-scaled by the caller (0.06 / 0.12 / 0.24 /
+# 0.48 / 1.2 for delta / alpha / phanon / sigma / omega).
+modifier = {
+    weapon_type_$WEAPON_TYPE$_weapon_fire_rate_mult = $WEAPON_MULT$
+    weapon_type_$WEAPON_TYPE$_weapon_damage_mult = $WEAPON_MULT$
+    ship_hull_add = @[ 16000 * two_exp$EXPONENT$ ]
+    ship_hull_regen_add_static = @[ 2000 * two_exp$EXPONENT$ ]
+    ship_shield_add = @[ 3600 * two_exp$EXPONENT$ ]
+    ship_shield_regen_add_static = @[ 720 * two_exp$EXPONENT$ ]
+    ship_armor_add = @[ 3600 * two_exp$EXPONENT$ ]
+    ship_armor_regen_add_static = @[ 360 * two_exp$EXPONENT$ ]
+}
