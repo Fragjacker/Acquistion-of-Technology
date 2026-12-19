@@ -1,0 +1,62 @@
+# Starbase types serve two purposes (see the documentation at the top of the
+# base game's common/starbase_types/00_starbase_types.txt):
+#   1) The type's id is the loc key shown as the starbase's type in the Outliner,
+#      in the starbase UI and in tooltips - exactly like "Defensive Station" (sdeepspacecitadel),
+#      "Shipyard" (sshipyard) or "Bastion" (sfortress).
+#   2) They decide how the AI designs the starbase (weight_modifier, ai_design, ...).
+#
+# The Deep Space Enigmatic Fortress builds its own starbase level
+# (starbase_level_deep_space_enigmatic_fortress_1, ship size deep_space_enigmatic_fortress),
+# which matches none of the base game's starbase types: the base game's Space Citadel type
+# only triggers on is_space_citadel = yes. With no type found, the Outliner falls back to
+# the generic "Starbase" label. Hence the type below.
+
+# Deep Space Enigmatic Fortress
+sdeep_space_enigmatic_fortress = {
+	# The fortress gives out a large defense platform capacity, the AI only uses it with permission
+	ai_use_defense_platforms = yes
+
+	potential = {
+		is_deep_space_enigmatic_fortress = yes
+	}
+
+	# The type selection first looks for a type whose potential passes AND whose weight_modifier
+	# is positive (header of the base game's 00_starbase_types.txt). The fortress level passes the
+	# has_starbase_size tests of many base game / base ACoT types (sfortress adds +150 in a bottleneck
+	# system, sshipyard / smining_hub / sdetection_array up to +1000), so the weight here has to
+	# dominate theirs to keep the fortress starbases on this type and out of the vanilla templates.
+	weight_modifier = {
+		base = 10000
+	}
+
+	ai_design = {
+		min = {
+			base = 0
+		}
+
+		# token followed by priority, multiplied with the ai_weight of each building
+		# (every building in aot_enigmatic_fortress_buildings.txt uses ai_weight = 100,
+		# so the base values below are the whole of the fortress's own weighting)
+		buildings = {
+			crew_quarters_enigmatic_fortress = {
+				base = 1.00
+			}
+
+			target_uplink_computer_enigmatic_fortress = {
+				base = 1.00
+			}
+
+			command_center_enigmatic_fortress = {
+				base = 1.00
+			}
+
+			resource_silo_enigmatic_fortress = {
+				base = 0.75
+			}
+
+			deep_space_black_site_enigmatic_fortress = {
+				base = 0.75
+			}
+		}
+	}
+}
