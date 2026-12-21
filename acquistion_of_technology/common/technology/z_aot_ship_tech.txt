@@ -406,6 +406,329 @@ tech_omega_juggernaut = {
         }
     }
 }
+# Warlord ladder. The DM tier sections ship with tech_precursor_juggernaut (see common/ship_sizes/aot_warlord.txt), the tiers below add the rest of the ladder.
+tech_alpha_warlord = {
+    cost = @acot_tier7cost3
+    area = engineering
+    category = {
+        voidcraft
+    }
+    tier = 7
+    prerequisites = {
+        "tech_dark_matter_power_core_ae"
+        "tech_precursor_juggernaut"
+    }
+    weight = @tier5weight3
+    is_rare = yes
+    potential = {
+        has_technology = tech_dark_matter_power_core_ae
+        has_federations_dlc = yes
+        NOT = {
+            merg_is_fallen_empire = yes
+        }
+    }
+    modifier = {
+        shipsize_warlord_build_speed_mult = 0.1
+        shipsize_warlord_hull_add = 250000
+    }
+    weight_modifier = {
+        factor = 0.25
+        modifier = {
+            factor = 1.5
+            OR = {
+                has_trait_in_council = {
+                    TRAIT = leader_trait_expertise_voidcraft
+                }
+                has_trait_in_council = {
+                    TRAIT = leader_trait_curator
+                }
+                has_trait_in_council = {
+                    TRAIT = leader_trait_maniacal
+                }
+            }
+        }
+        modifier = {
+            factor = @ap_technological_ascendancy_rare_tech_draw_mult
+            has_ascension_perk = ap_technological_ascendancy
+        }
+        modifier = {
+            factor = @federation_perk_factor
+            has_federation = yes
+            federation = {
+                has_federation_perk = rare_tech_boost
+                any_member = {
+                    has_technology = tech_juggernaut
+                }
+            }
+        }
+        modifier = {
+            factor = 1.25
+            has_technology = "tech_titans"
+        }
+        modifier = {
+            factor = 1.25
+            has_trait_in_council = {
+                TRAIT = leader_trait_expertise_voidcraft
+            }
+        }
+    }
+    prereqfor_desc = {
+        hide_prereq_for_desc = component
+        ship = {
+            title = "TECH_UNLOCK_ALPHA_WARLORD_CONSTRUCTION_TITLE"
+            desc = "TECH_UNLOCK_ALPHA_WARLORD_CONSTRUCTION_DESC"
+        }
+    }
+    ai_weight = {
+        factor = 100        # higher factor due to really cool thing
+        modifier = {
+            factor = 1.25
+            has_trait_in_council = {
+                TRAIT = leader_trait_expertise_voidcraft
+            }
+        }
+    }
+}
+tech_phanon_warlord = {
+    cost = @acot_tier8cost3
+    area = engineering
+    category = {
+        voidcraft
+    }
+    tier = 8
+    prerequisites = {
+        "tech_precursor_phanon_design"
+        "tech_alpha_warlord"
+    }
+    weight = @tier5weight3
+    is_rare = yes
+    potential = {
+        has_technology = tech_precursor_phanon_design
+        has_federations_dlc = yes
+        is_fallen_empire = no
+    }
+    modifier = {
+        shipsize_warlord_build_speed_mult = 0.15
+        shipsize_warlord_hull_add = 500000
+    }
+    weight_modifier = {
+        factor = 0.25
+        modifier = {
+            factor = 1.5
+            OR = {
+                has_trait_in_council = {
+                    TRAIT = leader_trait_expertise_voidcraft
+                }
+                has_trait_in_council = {
+                    TRAIT = leader_trait_curator
+                }
+                has_trait_in_council = {
+                    TRAIT = leader_trait_maniacal
+                }
+            }
+        }
+        modifier = {
+            factor = @ap_technological_ascendancy_rare_tech_draw_mult
+            has_ascension_perk = ap_technological_ascendancy
+        }
+        modifier = {
+            factor = @federation_perk_factor
+            has_federation = yes
+            federation = {
+                has_federation_perk = rare_tech_boost
+                any_member = {
+                    has_technology = tech_juggernaut
+                }
+            }
+        }
+        modifier = {
+            factor = 1.25
+            has_technology = "tech_titans"
+        }
+        modifier = {
+            factor = 1.25
+            has_trait_in_council = {
+                TRAIT = leader_trait_expertise_voidcraft
+            }
+        }
+    }
+    prereqfor_desc = {
+        hide_prereq_for_desc = component
+        ship = {
+            title = "TECH_UNLOCK_PHANON_WARLORD_CONSTRUCTION_TITLE"
+            desc = "TECH_UNLOCK_PHANON_WARLORD_CONSTRUCTION_DESC"
+        }
+    }
+    ai_weight = {
+        factor = 100        # higher factor due to really cool thing
+        modifier = {
+            factor = 1.25
+            has_trait_in_council = {
+                TRAIT = leader_trait_expertise_voidcraft
+            }
+        }
+    }
+}
+tech_sigma_warlord = {
+    cost = @acot_tier9cost3
+    area = engineering
+    category = {
+        voidcraft
+    }
+    tier = 9
+    prerequisites = {
+        "tech_dark_matter_power_core_se"
+        "tech_phanon_warlord"
+    }
+    weight = @tier5weight3
+    is_rare = yes
+    potential = {
+        has_federations_dlc = yes
+        has_technology = tech_dark_matter_power_core_se
+        is_fallen_empire = no
+    }
+    modifier = {
+        shipsize_warlord_build_speed_mult = 0.15
+        shipsize_warlord_hull_add = 1000000
+    }
+    weight_modifier = {
+        factor = 0.25
+        modifier = {
+            factor = 1.5
+            OR = {
+                has_trait_in_council = {
+                    TRAIT = leader_trait_expertise_voidcraft
+                }
+                has_trait_in_council = {
+                    TRAIT = leader_trait_curator
+                }
+                has_trait_in_council = {
+                    TRAIT = leader_trait_maniacal
+                }
+            }
+        }
+        modifier = {
+            factor = @ap_technological_ascendancy_rare_tech_draw_mult
+            has_ascension_perk = ap_technological_ascendancy
+        }
+        modifier = {
+            factor = @federation_perk_factor
+            has_federation = yes
+            federation = {
+                has_federation_perk = rare_tech_boost
+                any_member = {
+                    has_technology = tech_juggernaut
+                }
+            }
+        }
+        modifier = {
+            factor = 1.25
+            has_technology = "tech_titans"
+        }
+        modifier = {
+            factor = 1.25
+            has_trait_in_council = {
+                TRAIT = leader_trait_expertise_voidcraft
+            }
+        }
+    }
+    prereqfor_desc = {
+        hide_prereq_for_desc = component
+        ship = {
+            title = "TECH_UNLOCK_SIGMA_WARLORD_CONSTRUCTION_TITLE"
+            desc = "TECH_UNLOCK_SIGMA_WARLORD_CONSTRUCTION_DESC"
+        }
+    }
+    ai_weight = {
+        factor = 200        # higher factor due to really cool thing
+        modifier = {
+            factor = 1.25
+            has_trait_in_council = {
+                TRAIT = leader_trait_expertise_voidcraft
+            }
+        }
+    }
+}
+tech_omega_warlord = {
+    cost = @acot_tier9cost2
+    area = engineering
+    category = {
+        voidcraft
+    }
+    tier = 9
+    prerequisites = {
+        "tech_dark_matter_power_core_oe"
+        "tech_sigma_warlord"
+    }
+    weight = @tier5weight3
+    is_rare = yes
+    potential = {
+        has_federations_dlc = yes
+        has_lightmatter_reactor_tech = yes
+        is_fallen_empire = no
+    }
+    modifier = {
+        shipsize_warlord_build_speed_mult = 0.2
+        shipsize_warlord_hull_add = 1000000
+    }
+    weight_modifier = {
+        factor = 0.25
+        modifier = {
+            factor = 1.5
+            OR = {
+                has_trait_in_council = {
+                    TRAIT = leader_trait_expertise_voidcraft
+                }
+                has_trait_in_council = {
+                    TRAIT = leader_trait_curator
+                }
+                has_trait_in_council = {
+                    TRAIT = leader_trait_maniacal
+                }
+            }
+        }
+        modifier = {
+            factor = @ap_technological_ascendancy_rare_tech_draw_mult
+            has_ascension_perk = ap_technological_ascendancy
+        }
+        modifier = {
+            factor = @federation_perk_factor
+            has_federation = yes
+            federation = {
+                has_federation_perk = rare_tech_boost
+                any_member = {
+                    has_technology = tech_juggernaut
+                }
+            }
+        }
+        modifier = {
+            factor = 1.25
+            has_technology = "tech_titans"
+        }
+        modifier = {
+            factor = 1.25
+            has_trait_in_council = {
+                TRAIT = leader_trait_expertise_voidcraft
+            }
+        }
+    }
+    prereqfor_desc = {
+        hide_prereq_for_desc = component
+        ship = {
+            title = "TECH_UNLOCK_OMEGA_WARLORD_CONSTRUCTION_TITLE"
+            desc = "TECH_UNLOCK_OMEGA_WARLORD_CONSTRUCTION_DESC"
+        }
+    }
+    ai_weight = {
+        factor = 200        # higher factor due to really cool thing
+        modifier = {
+            factor = 1.25
+            has_trait_in_council = {
+                TRAIT = leader_trait_expertise_voidcraft
+            }
+        }
+    }
+}
 tech_gatekeepers = {
     cost = @acot_tier6cost3
     area = engineering
