@@ -1,0 +1,64 @@
+# ===================================================================================== #
+#  This override became necessary to prevent Habitats, getting destroyed by ACoT bombing
+#  stances not getting turned into shattered ringworlds falsely.
+# ===================================================================================== #
+add_threat = { who = from amount = 10 }
+### FRACTURE
+owner = {
+    add_static_war_exhaustion = {
+        attacker = from
+        location = root
+        value_for_planet_destruction = 1
+    }
+}
+
+clear_colonized_planet = yes
+
+if = {
+    limit = {
+        habitable_structure = yes
+    }
+    if = {
+        limit = {
+            is_memeable_space_habitat = yes
+        }
+        spawn_habitat_cracker_effect = yes
+    }
+    else = {
+        spawn_ringworld_cracker_effect = yes
+        change_pc = pc_ringworld_habitable_damaged
+
+    }
+}
+else = {
+    hidden_effect = { clear_deposits = yes }
+    $EFFECT$ = yes
+}
+
+if = {
+    limit = {
+        has_orbital_bombardment = yes
+        any_fleet_in_orbit = {
+            exists = owner
+            owner = {
+                is_same_value = from
+            }
+        }
+    }
+    random_fleet_in_orbit = {
+        limit = {
+            exists = owner
+            owner = {
+                is_same_value = from
+            }
+        }
+        root = {
+            fire_on_action = {
+                on_action = on_fracture_planet_with_ACOT_bombardment
+                scopes = {
+                    from = prev
+                }
+            }
+        }
+    }
+}
