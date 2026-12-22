@@ -116,6 +116,7 @@ country_event = {
                 has_technology = tech_gatekeepers                # 14
                 has_technology = tech_precursor_juggernaut                # 15
                 has_technology = tech_dm_enigmatic_fortress_platform                # 16
+                has_technology = tech_delta_warlord                # 17
             }
         }
         hidden_effect = {
@@ -317,6 +318,7 @@ country_event = {
                 has_technology = tech_gatekeepers                # 14
                 has_technology = tech_precursor_juggernaut                # 15
                 has_technology = tech_dm_enigmatic_fortress_platform                # 16
+                has_technology = tech_delta_warlord                # 17
             }
         }
         hidden_effect = {
@@ -1948,6 +1950,30 @@ country_event = {
             ATTEMPTS = 5
         }
     }
+    ### DM Warlord ###
+    option = {
+        name = acot_precursor_databank.900.dm_warlord
+        custom_tooltip = acot_precursor_databank.900.dm_warlord.infodata
+        trigger = {
+            has_federations_dlc = yes
+            has_technology = tech_dark_matter_power_core_ae
+            has_technology = tech_precursor_juggernaut
+            NOR = {
+                has_tech_option = tech_delta_warlord
+                has_technology = tech_delta_warlord
+                has_country_flag = project_dm_warlord_selected
+            }
+        }
+        response_text = acot_precursor_databank.900.dm_warlord.response
+        set_country_flag = project_dm_warlord_selected
+        inline_script = {
+            script = events/precursor_databank_reimagination_option
+            SR_COST = 6000
+            QUOTA = 500
+            ATTEMPTS = 5
+        }
+    }
+
     ### Enigmatic Fortress Platform ###
     option = {
         name = acot_precursor_databank.900.enigmatic_fortress
@@ -2188,6 +2214,11 @@ country_event = {
                 last_increased_tech = tech_precursor_juggernaut
             }
             AND = {
+                has_country_flag = project_dm_warlord_selected
+                last_increased_tech = tech_delta_warlord
+            }
+
+            AND = {
                 has_country_flag = project_aot_gatekeeper_selected
                 last_increased_tech = tech_gatekeepers
             }
@@ -2381,6 +2412,13 @@ country_event = {
         }
         text = acot_precursor_databank.904.desc.dm_jugg
     }
+    desc = {
+        trigger = {
+            has_country_flag = project_dm_warlord_selected
+        }
+        text = acot_precursor_databank.904.desc.dm_warlord
+    }
+
     desc = {
         trigger = {
             has_country_flag = project_aot_gatekeeper_selected
@@ -2625,6 +2663,22 @@ country_event = {
             progress = 0.2
         }
     }
+    ### DM Warlord
+    option = {
+        trigger = {
+            has_country_flag = project_dm_warlord_selected
+        }
+        name = acot_precursor_databank.904.dm_warlord
+        remove_country_flag = project_dm_warlord_selected
+        end_event_chain = acot_precursor_design_chain
+        remove_country_flag = precuursor_design_project_active
+        add_research_option = tech_delta_warlord
+        add_tech_progress = {
+            tech = tech_delta_warlord
+            progress = 0.2
+        }
+    }
+
     ### DM Enigmatic Fortress
     option = {
         trigger = {

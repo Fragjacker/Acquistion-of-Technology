@@ -398,6 +398,31 @@ country_event = {
             remove_country_flag = acot_databank_diplomacy_engaged
         }
     }
+    ### DM Warlord ###
+    option = {
+        name = acot_precursor_databank.900.dm_warlord
+        custom_tooltip = acot_precursor_databank.900.dm_warlord.infodata
+        trigger = {
+            has_federations_dlc = yes
+            has_technology = tech_dark_matter_power_core_ae
+            has_technology = tech_precursor_juggernaut
+            NOR = {
+                has_tech_option = tech_delta_warlord
+                has_technology = tech_delta_warlord
+                has_country_flag = project_dm_warlord_selected
+            }
+        }
+        # response_text = acot_precursor_databank.900.dm_warlord.response
+        set_country_flag = project_dm_warlord_selected
+        hidden_effect = {
+            start_situation = {
+                type = situation_acot_precursor_warlord
+            }
+            set_country_flag = precuursor_design_project_active
+            remove_country_flag = acot_databank_diplomacy_engaged
+        }
+    }
+
     ### Enigmatic Fortress Platform ###
     option = {
         name = acot_precursor_databank.900.enigmatic_fortress
@@ -479,5 +504,14 @@ country_event = {
         script = events/precusor_reimagination_situation_events
         ID = "4"
         GRANTED_TECH_OPTION = "tech_dm_habitat"
+    }
+}
+country_event = {
+    id = aot_precusor_design_situation_events.5
+    is_triggered_only = yes
+    inline_script = {
+        script = events/precusor_reimagination_situation_events
+        ID = "5"
+        GRANTED_TECH_OPTION = "tech_delta_warlord"
     }
 }
