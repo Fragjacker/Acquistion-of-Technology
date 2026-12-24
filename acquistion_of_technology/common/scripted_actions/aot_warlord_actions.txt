@@ -1,0 +1,98 @@
+#################### AOT WARLORD FLEET ACTIONS - START ####################
+## Warlord-only fleet interface actions. They are exposed through the
+## `scripted_action` block in common/ship_sizes/aot_warlord.txt, so the buttons
+## are only ever offered to fleets that field a warlord hull.
+##
+## Scope notes: `user_scope = fleet` + `scope = self` means THIS/ROOT is the
+## acting fleet inside possible/button_clickable and inside the completion event,
+## exactly like the ACoT Oracle/Lumiya self-targeting actions.
+## The repair/damage amounts live in the constants at the top of
+## common/ship_sizes/aot_warlord.txt, keep the tooltips in sync by hand.
+
+aot_warlord_healing_ray = {
+    user_scope = fleet
+    scope = self
+
+    # Belt and braces: the hull exposure should already keep this warlord-only.
+    possible = {
+        any_owned_ship = {
+            is_ship_size = warlord
+        }
+    }
+
+    button_clickable = {
+        custom_tooltip = {
+            fail_text = aot_warlord_healing_ray_fail_condition
+            any_owned_ship = {
+                OR = {
+                    has_hp_percentage < 0.99
+                    has_armor_percentage < 0.99
+                    has_shield_percentage < 0.99
+                }
+            }
+        }
+    }
+
+    on_completed = on_aot_warlord_healing_ray_activated
+    tooltip = aot_warlord_healing_ray_tooltip
+    icon = GFX_ship_part_acot_healing_spore_dm
+    icon_selected = GFX_ship_part_acot_healing_spore_dm
+    activity_key = aot_warlord_healing_ray_key
+    progress_activity_key = aot_warlord_healing_ray_key
+    context_menu_name = aot_warlord_healing_ray_name
+    required_progress = 30
+    cooldown = 120
+}
+
+aot_warlord_nova_bomb = {
+    user_scope = fleet
+    scope = self
+
+    possible = {
+        any_owned_ship = {
+            is_ship_size = warlord
+        }
+    }
+
+    button_clickable = {
+        custom_tooltip = {
+            fail_text = aot_warlord_nova_bomb_fail_condition
+            solar_system = {
+                any_fleet_in_system = {
+                    limit = {
+                        # never blast ourselves, civilians, stations or other warlords
+                        NOT = { is_same_value = root }
+                        is_civilian = no
+                        NOR = {
+                            is_ship_class = shipclass_starbase
+                            is_ship_class = shipclass_military_station
+                            is_ship_class = shipclass_mining_station
+                            is_ship_class = shipclass_research_station
+                            is_ship_class = shipclass_observation_station
+                        }
+                        NOT = { any_owned_ship = { is_ship_size = warlord } }
+                        # only fleets of empires we are at war with or that hate us
+                        owner? = {
+                            NOT = { is_same_value = root.owner }
+                            OR = {
+                                is_at_war_with = root.owner
+                                is_hostile = root.owner
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    on_completed = on_aot_warlord_nova_bomb_activated
+    tooltip = aot_warlord_nova_bomb_tooltip
+    icon = GFX_ship_part_perdition_beam_dm
+    icon_selected = GFX_ship_part_perdition_beam_dm
+    activity_key = aot_warlord_nova_bomb_key
+    progress_activity_key = aot_warlord_nova_bomb_key
+    context_menu_name = aot_warlord_nova_bomb_name
+    required_progress = 60
+    cooldown = 300
+}
+#################### AOT WARLORD FLEET ACTIONS - END ####################

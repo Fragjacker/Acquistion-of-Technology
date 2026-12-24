@@ -5,6 +5,11 @@
 @warlord_build_time = 7200
 @warlord_upkeep_energy = 2500
 @warlord_upkeep_alloys = 1000
+# Fleet interface actions (see common/scripted_actions/aot_warlord_actions.txt).
+# The warlord hull is worth up to @warlord_hp plus the 1.5M per layer adds below,
+# so the healing/damage numbers have to be scaled to that size as well.
+@aot_warlord_healing_ray_repair = 250000
+@aot_warlord_nova_bomb_damage = 150000
 warlord = {
     formation_priority = @warlord_formation_priority
     max_speed = @speed_very_slow
@@ -84,6 +89,12 @@ warlord = {
     required_component_set = "ftl_components"
     required_component_set = "thruster_components"
     required_component_set = "ship_aura_components"
+    # Scripted actions enabled by this ship size, so the fleet buttons only ever
+    # show up for fleets that field a warlord hull.
+    scripted_action = {
+        aot_warlord_healing_ray
+        aot_warlord_nova_bomb
+    }
     min_upgrade_cost = {
         alloys = 50
     }

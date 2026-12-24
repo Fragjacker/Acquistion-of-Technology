@@ -1,0 +1,104 @@
+namespace = aot_warlord_action_events
+
+############### WARLORD FLEET ACTIONS
+
+# Healing Ray finished charging. THIS/ROOT = the warlord fleet.
+# The warlord hull cannot be disabled (can_disable = no), so this event only
+# mends damage. Like the ACoT runic disruptor we heal one layer per pass: hull
+# first, then armour, then shields.
+fleet_event = {
+    id = aot_warlord_action_events.1
+    is_triggered_only = yes
+    title = aot_warlord_action_events.1.name
+    desc = aot_warlord_action_events.1.desc.a
+    picture = GFX_evt_space_monster
+
+    immediate = {
+        every_owned_ship = {
+            if = {
+                limit = {
+                    has_hp_percentage < 0.99
+                }
+                repair_amount = @aot_warlord_healing_ray_repair
+            }
+            else_if = {
+                limit = {
+                    has_armor_percentage < 0.99
+                }
+                repair_armor_amount = @aot_warlord_healing_ray_repair
+            }
+            else = {
+                repair_shield_amount = @aot_warlord_healing_ray_repair
+            }
+        }
+    }
+}
+
+# Nova Bomb detonated. THIS/ROOT = the warlord fleet.
+# Every hostile, non civilian, non warlord fleet in the current system takes a
+# flat @aot_warlord_nova_bomb_damage hit on each of its ships. Friendly, neutral,
+# civilian, merchant and other warlord fleets are always spared, as is our own
+# fleet. Starbases and installations in the system are not touched.
+fleet_event = {
+    id = aot_warlord_action_events.2
+    is_triggered_only = yes
+    title = aot_warlord_action_events.2.name
+    desc = aot_warlord_action_events.2.desc.a
+    picture = GFX_evt_phanon_bombardment
+
+    immediate = {
+        solar_system = {
+            every_fleet_in_system = {
+                limit = {
+                    NOT = { is_same_value = root }
+                    is_civilian = no
+                    # stations, starbases and other installations are left alone
+                    NOR = {
+                        is_ship_class = shipclass_starbase
+                        is_ship_class = shipclass_military_station
+                        is_ship_class = shipclass_mining_station
+                        is_ship_class = shipclass_research_station
+                        is_ship_class = shipclass_observation_station
+                    }
+                    NOT = { any_owned_ship = { is_ship_size = warlord } }
+                    owner? = {
+                        NOT = { is_same_value = root.owner }
+                        OR = {
+                            is_at_war_with = root.owner
+                            is_hostile = root.owner
+                        }
+                    }
+                }
+                every_owned_ship = {
+                    damage_ship = {
+                        amount = @aot_warlord_nova_bomb_damage
+                        attacker = root.owner
+                    }
+                }
+                # Let the victim know about it, fallen stars do not get messages
+                owner = {
+                    if = {
+                        limit = {
+                            NOT = {
+                                is_fallen_empire = yes
+                            }
+                        }
+                        country_event = {
+                            id = aot_warlord_action_events.3
+                            days = 1
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+# Felt by the empire whose fleet just got shredded. THIS = victim empire.
+country_event = {
+    id = aot_warlord_action_events.3
+    is_triggered_only = yes
+    title = aot_warlord_action_events.3.name
+    desc = aot_warlord_action_events.3.desc.a
+    picture = GFX_evt_space_monster
+}
