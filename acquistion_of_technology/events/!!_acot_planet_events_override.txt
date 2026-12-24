@@ -22,18 +22,24 @@ carrier_event = {
         from = {
             switch = {
                 trigger = has_fleet_flag
-                acot_gigafortress_obelisk = { add_building = building_acot_giga_fortress_obelisk }
-                acot_gigafortress_lab = { add_building = building_acot_giga_fortress_lab }
-                acot_gigafortress_array = { add_building = building_acot_giga_fortress_array }
-                acot_gigafortress_ruined = { add_building = building_acot_ruined_giga_fortress }
-                # AoT Giga Fortresses
-                aot_phanon_gigafortress_array = { add_building = building_acot_ruined_giga_fortress }
-                aot_phanon_gigafortress_obelisk = { add_building = building_acot_ruined_giga_fortress }
-                aot_phanon_gigafortress_lab = { add_building = building_acot_ruined_giga_fortress }
-                aot_stellarite_gigafortress_obelisk = { add_building = building_acot_ruined_giga_fortress }
-                aot_stellarite_gigafortress_array = { add_building = building_acot_ruined_giga_fortress }
-                aot_stellarite_gigafortress_lab = { add_building = building_acot_ruined_giga_fortress }
-                default = { add_building = building_acot_giga_fortress }
+                acot_gigafortress_obelisk = { root = { add_building = building_acot_giga_fortress_obelisk } }
+                acot_gigafortress_lab = { root = { add_building = building_acot_giga_fortress_lab } }
+                acot_gigafortress_array = { root = { add_building = building_acot_giga_fortress_array } }
+                acot_gigafortress_ruined = { root = { add_building = building_acot_ruined_giga_fortress } }
+                # Flags are set by common/decisions/z_acot_decisions_override.txt
+                # (decision_acot_gigafortress_deploy) and by ACoT's
+                # decision_acot_ruined_gigafortress_deploy, which deploys the
+                # ruined fortress with NAME_ACOT_GIGAFORTRESS_RUINED.
+                # Each AoT case lands the matching tier building:
+                # aot_phanon_* -> building_phanon_giga_fortress_*,
+                # aot_stellarite_* -> building_stellarite_giga_fortress_* (Sigma tier).
+                aot_phanon_gigafortress_array = { root = { add_building = building_phanon_giga_fortress_array } }
+                aot_phanon_gigafortress_obelisk = { root = { add_building = building_phanon_giga_fortress_obelisk } }
+                aot_phanon_gigafortress_lab = { root = { add_building = building_phanon_giga_fortress_lab } }
+                aot_stellarite_gigafortress_obelisk = { root = { add_building = building_stellarite_giga_fortress_obelisk } }
+                aot_stellarite_gigafortress_array = { root = { add_building = building_stellarite_giga_fortress_array } }
+                aot_stellarite_gigafortress_lab = { root = { add_building = building_stellarite_giga_fortress_lab } }
+                default = { root = { add_building = building_acot_giga_fortress } }
             }
             delete_fleet = this
         }
