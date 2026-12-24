@@ -1,7 +1,7 @@
 ##########################################################################
 # Decisions
 ##########################################################################
-######################## UPGRADE DECISION ######################## 
+######################## UPGRADE DECISION ########################
 # Create Awesome Palace
 decision_transform_into_awesome = {
     owned_planets_only = yes
@@ -194,7 +194,7 @@ decision_transform_into_awesome_hive = {
     sound = acot_decision_sound
 }
 
-######################## ASCENSION UPGRADE DECISION ######################## 
+######################## ASCENSION UPGRADE DECISION ########################
 decision_upgrade_gen_growth = {
     owned_planets_only = yes
     icon = decision_microscopic_life
@@ -517,7 +517,7 @@ decision_upgrade_machine_upkeep = {
     }
 }
 
-######################## SPECIAL BUILDING MENU ######################## 
+######################## SPECIAL BUILDING MENU ########################
 # Chamber Menu
 decision_open_assembly_menu = {
     owned_planets_only = yes
@@ -854,136 +854,6 @@ decision_acot_gigafortress_deploy = {
         weight = 0
     }
 }
-decision_acot_gigafortress_land = {
-    sound = choose_ascension_perk_01
-    owned_planets_only = yes
-    resources = {
-        category = decisions
-        cost = {
-        }
-    }
-    prerequisites = {
-        tech_acot_giga_fortress
-    }
-    allow = {
-        custom_tooltip = {
-            text = acot_requires_emissary_orbit
-            any_fleet_in_orbit = {
-                is_ship_size = acot_giga_fortress
-                owner? = {
-                    is_same_value = from
-                }
-            }
-        }
-        free_building_slots >= 1
-    }
-    potential = {
-        exists = owner
-        is_colony = yes
-        NOR = {
-            has_building = building_acot_giga_fortress
-            has_building = building_fe_giga_fortress
-            has_building = building_acot_giga_fortress_array
-            has_building = building_acot_giga_fortress_lab
-            has_building = building_acot_giga_fortress_obelisk
-            has_building = building_phanon_giga_fortress_array
-            has_building = building_phanon_giga_fortress_obelisk
-            has_building = building_phanon_giga_fortress_lab
-            has_building = building_stellarite_giga_fortress_array
-            has_building = building_stellarite_giga_fortress_obelisk
-            has_building = building_stellarite_giga_fortress_lab
-            has_building_construction = building_acot_giga_fortress
-            has_building_construction = building_fe_giga_fortress
-            has_building_construction = building_acot_giga_fortress_array
-            has_building_construction = building_acot_giga_fortress_lab
-            has_building_construction = building_acot_giga_fortress_obelisk
-            has_building_construction = building_phanon_giga_fortress_array
-            has_building_construction = building_phanon_giga_fortress_obelisk
-            has_building_construction = building_phanon_giga_fortress_lab
-            has_building_construction = building_stellarite_giga_fortress_array
-            has_building_construction = building_stellarite_giga_fortress_obelisk
-            has_building_construction = building_stellarite_giga_fortress_lab
-        }
-        solar_system = {
-            any_fleet_in_system = {
-                is_ship_size = acot_giga_fortress
-                owner? = {
-                    is_same_value = from
-                }
-            }
-        }
-    }
-    effect = {
-        hidden_effect = {
-            random_fleet_in_orbit = {
-                limit = {
-                    is_ship_size = acot_giga_fortress
-                }
-                save_event_target_as = orbitting_giga
-                switch = {
-                    trigger = has_fleet_flag
-                    acot_gigafortress_array = {
-                        prev = {
-                            add_building = building_acot_giga_fortress_array
-                        }
-                    }
-                    acot_gigafortress_obelisk = {
-                        prev = {
-                            add_building = building_acot_giga_fortress_obelisk
-                        }
-                    }
-                    acot_gigafortress_lab = {
-                        prev = {
-                            add_building = building_acot_giga_fortress_lab
-                        }
-                    }
-                    aot_phanon_gigafortress_array = {
-                        prev = {
-                            add_building = building_phanon_giga_fortress_array
-                        }
-                    }
-                    aot_phanon_gigafortress_obelisk = {
-                        prev = {
-                            add_building = building_phanon_giga_fortress_obelisk
-                        }
-                    }
-                    aot_phanon_gigafortress_lab = {
-                        prev = {
-                            add_building = building_phanon_giga_fortress_lab
-                        }
-                    }
-                    aot_stellarite_gigafortress_array = {
-                        prev = {
-                            add_building = building_stellarite_giga_fortress_array
-                        }
-                    }
-                    aot_stellarite_gigafortress_obelisk = {
-                        prev = {
-                            add_building = building_stellarite_giga_fortress_obelisk
-                        }
-                    }
-                    aot_stellarite_gigafortress_lab = {
-                        prev = {
-                            add_building = building_stellarite_giga_fortress_lab
-                        }
-                    }
-                    default = {
-                        prev = {
-                            add_building = building_acot_giga_fortress
-                        }
-                    }
-                }
-            }
-            event_target:orbitting_giga = {
-                delete_fleet = this
-            }
-        }
-    }
-    ai_weight = {
-        weight = 0
-    }
-}
-
 #-------------------------------<  Override Toxic Knights consecrate  >-----------------------------
 decision_consecrate_habitat_knights = {
     important = yes

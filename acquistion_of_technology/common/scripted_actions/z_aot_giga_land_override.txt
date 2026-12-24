@@ -3,7 +3,10 @@ acot_giga_planet_land = {
     scope = planet
 
     possible = {
+        exists = owner
         is_colony = yes
+        # Either a free building slot, or the ACoT ruined-fortress marker that
+        # a landing Giga Fortress is allowed to replace.
         OR = {
             free_building_slots >= 1
             AND = {
@@ -11,7 +14,12 @@ acot_giga_planet_land = {
                 has_building = building_acot_ruined_absent_fortress
             }
         }
+        # No giga fortress of any tier already on the planet: ACoT / DM / FE
+        # plus the AoT Phanon tier and the AoT Sigma tier (stellarite buildings).
         has_aot_giga_fortress = no
+        # ...and none of those tiers queued or under construction, otherwise
+        # landing would stack a second fortress on the same planet.
+        has_aot_giga_fortress_construction = no
         owner? = {
             OR = {
                 is_same_value = from.owner
